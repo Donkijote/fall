@@ -9,3 +9,4 @@ export { PatrolSingPreview } from "./ui/components/previews/PatrolSingPreview";
 export { WatchtowerSingPreview } from "./ui/components/previews/WatchtowerSingPreview";
 export { RegisterSingPreview } from "./ui/components/previews/RegisterSingPreview";
 export { BigHouseSingPreview } from "./ui/components/previews/BigHouseSingPreview";
+export { SmallHouseSingPreview } from "./ui/components/previews/SmallHouseSingPreview";

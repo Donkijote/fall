@@ -8,9 +8,16 @@ import {
   WatchtowerSingPreview,
   RegisterSingPreview,
   BigHouseSingPreview,
+  SmallHouseSingPreview,
 } from "@/modules/match";
 
 const studies = {
+  "small-house": {
+    name: "Small House",
+    Preview: SmallHouseSingPreview,
+    description:
+      "The lodge shutters open to reveal two knights at their windows. Warm light fills the rooms and chimney smoke drifts upward. The shutters close before the lodge fades downward, with smoke moving through its final fade.",
+  },
   "big-house": {
     name: "Big House",
     Preview: BigHouseSingPreview,
@@ -42,7 +49,7 @@ const studies = {
       "A stone tower emerges through low mist. Its lookout lantern sweeps the scene, a pennant stirs, and the tower recedes into the mist.",
   },
 };
-const choices = ["pair", "patrol", "watchtower", "register", "big-house"] as const;
+const choices = ["pair", "patrol", "watchtower", "register", "big-house", "small-house"] as const;
 
 export function SingStudies() {
   const [selected, setSelected] = useState<keyof typeof studies>("pair");

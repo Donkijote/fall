@@ -232,3 +232,16 @@ own artwork/timeline and shares preview controls, asset loading and measured sea
 placement. Reduced motion holds a static open manor. Design and generation
 records are in `docs/design/sings-celebration`. The owner approved final Big House
 artwork and motion on 2026-11-30; live-match integration remains pending.
+
+## Small House declaration study (#128)
+
+Sings → Small House uses the match module's public `SmallHouseSingPreview`.
+The owner approved a modest knight-lodge storyboard: window shutters reveal two
+stationary knights in lantern-lit tavern rooms, warm light grows, chimney smoke
+drifts and the title rises.
+Shutters close before the lodge fades downward; smoke follows the chimney through
+the same shared translation while continuing to move until both fades end. The central door stays closed. Shared controls and measured seat
+placement support all formats. Reduced motion holds a static open lodge.
+Design references, standalone artwork, exact prompts and credits are recorded in
+`docs/design/sings-celebration`. The owner approved final Small House artwork and
+motion on 2026-11-30; live-match integration remains pending.

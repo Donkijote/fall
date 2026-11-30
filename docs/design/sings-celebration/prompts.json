@@ -1,6 +1,6 @@
 {
   "art_direction": "../art-direction.md",
-  "status": "The owner approved final Pair, Patrol, Watchtower, Register and Big House artwork and playground choreography on 2026-11-30. Big House approval uses stationary kings revealed behind swinging doors, separate moving cloaks, warm light and Ace crest highlight, with doors closing before downward exit. Small House and Three of a Kind have no adopted treatment. Live-match integration remains pending.",
+  "status": "The owner approved final Pair, Patrol, Watchtower, Register, Big House and Small House artwork and playground choreography on 2026-11-30. Small House approval includes smoke following the chimney through its full exit fade and warm lantern-lit tavern interiors. Three of a Kind has no adopted treatment. Live-match integration remains pending.",
   "source_reference": {
     "file": "../../artwork-provenance/pair-scroll-source-storyboard.png",
     "sha256": "09d5f1ff8d55b42627805895562b3a0bb3b77fa949c12582e7580d1887287668",
@@ -608,6 +608,149 @@
         "trim_empty_margin": false,
         "sha256": "7f2c08a66a9312c4509489f9559b649918bc41865b936079c7471dac1c202056"
       }
+    },
+    {
+      "file": "small-house-storyboard.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "prompt": "Use case: stylized-concept.\nCreate ONE polished landscape 3:2 animation storyboard mockup for SMALL HOUSE in Fall, a painterly medieval Spanish-deck card game. Draft for owner review only; not a production asset.\nRule grounding: Small House is two 11s (knights) plus an Ace (1). Express this as a modest knightly household, distinct from the grand royal manor of Big House.\nTop two thirds: large readable hero of a compact, welcoming single-storey medieval KNIGHTS' LODGE. Low thatched/slate mixed weathered roof, pale stone base and warm oak framing, simple central CLOSED oak door, two generous square shuttered windows one each side, short stone chimney. Clearly a modest small dwelling, not a palace, castle or watchtower. Both window shutters are OPEN in the hero. A stationary helmeted medieval knight is visible from chest upward inside EACH window, resting naturally near the sill, equal depth and size; no crowns, no walking, no horse or other people. Slightly different faces, practical chainmail and restrained leather, each has a small clear \"11\" on a brass collar clasp. One small carved ivory shield above the central door bears digit \"1\" and a radial ornament for the Ace. Thin soft chimney smoke curls upward. Quiet warm light in both windows. Keep the whole low silhouette, two knights, chimney and shallow doorstep visible. A small irregular grass/earth footing may soften into transparency visually over a dark tavern oak table. Avoid surrounding landscape.\nBelow the illustration: live-looking Cinzel REGULAR serif title \"SMALL HOUSE\", with quiet thin flank lines. Top header \"SMALL HOUSE · THE KNIGHTS' LODGE\".\nBottom third: FOUR consistent chronological storyboard thumbnails of the SAME lodge and knights, with thin arrows and captions: \"Arrive\", \"Open shutters\", \"Hold\", \"Close\".\nArrive: cottage settles into view, both window shutters closed, central door stays closed.\nOpen shutters: each window's wooden shutters swing outward to reveal its stationary knight; small curved motion arrows clarify hinge action. Knights do not move or slide out.\nHold: complete hero, two knights visible at their separate windows, warm window glow and softly drifting chimney smoke; SMALL HOUSE below.\nClose: shutters close over the knights, lodge and title begin to fade downward while smoke continues drifting through its final fade. No exiting or walking people.\nStyle: matte hand-painted believable medieval materials and grounded proportions, cool slate shadows, aged oak, ivory stone, restrained brass and muted earthy accents. High-quality game illustration with clear silhouettes at a compact beside-player size. No orange wash, glossy fantasy styling, magical effects, UI panels, actual card faces, suits, points, player names, badges or other Sing treatments. Keep camera, scale and design consistent across all panels. One concept, not several alternatives. This direction should feel smaller and more rustic than a royal manor, with windows and chimney providing its own motion character.",
+      "references": [],
+      "source_sha256": "36df41def0fba51390e4649b310e6c95655106aa6a9ec3877a68008d0c75d4a5",
+      "role": "Owner-approved Small House composition and choreography reference; never cropped or imported at runtime."
+    },
+    {
+      "file": "small-house-lodge.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["small-house-storyboard.png"],
+      "reference_role": "Owner-approved knight-lodge materials/composition reference; independently generated standalone layer, not a crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Matte painterly believable materials, cool slate shadows, aged oak, ivory stone, restrained brass and earthy accents, no scene-wide orange wash, bloom or glossy fantasy styling. Use case: illustration-story. ONE independent production animation layer, NOT a mockup, contact sheet, atlas or crop. The attached approved Small House storyboard is ONLY a composition/material reference. Genuine transparent RGBA outside the requested object; no table/background rectangle, title, player names, points, card suits, UI or watermark. Include entire silhouette with transparent padding. One wide 8:5 compact single-storey medieval KNIGHTS' LODGE facade from the reference. Low weathered slate-and-thatch roof, pale stone base and warm oak framing, simple central CLOSED oak door. Two generous square window openings, centred x28% and72%, spanning approximately x16%..40% and60%..84%, y40%..72%. Window interiors empty dark charcoal, NO PEOPLE or shutters, because they are separate layers. Complete timber window frames and sills, no shutters baked open or closed anywhere. Short stone chimney near x83%, opening around y10%; NO smoke. Carved ivory shield with exactly \"1\" and small radial rays above central door, matching reference. House occupies x3%..97%, y5%..94%, include shallow doorstep and a small soft irregular grass footing, no landscape or other objects. Front-on near-symmetric view, welcoming modest dwelling, not a palace/manor or tower. No lanterns or window glow baked into empty windows.",
+      "source_sha256": "e738b2b18b375677e4d372c90467b62ae65bcecd76004ac02537ff4f735088f0",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/small-house/lodge.webp",
+        "size": [1024, 640],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "d46f92d4a6a92864ad11dea348469e2aaec0de1cac427d6719f57dab82e576e2"
+      }
+    },
+    {
+      "file": "small-house-shutter.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["small-house-storyboard.png"],
+      "reference_role": "Owner-approved knight-lodge materials/composition reference; independently generated standalone layer, not a crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Matte painterly believable materials, cool slate shadows, aged oak, ivory stone, restrained brass and earthy accents, no scene-wide orange wash, bloom or glossy fantasy styling. Use case: illustration-story. ONE independent production animation layer, NOT a mockup, contact sheet, atlas or crop. The attached approved Small House storyboard is ONLY a composition/material reference. Genuine transparent RGBA outside the requested object; no table/background rectangle, title, player names, points, card suits, UI or watermark. Include entire silhouette with transparent padding. One LEFT LEAF of a simple medieval wooden window shutter in CLOSED front-on position. Tall portrait1:2 canvas; perfectly rectangular oak panel with straight top/bottom edges and all four corners visible, silhouette x5%..95%, y3%..97%. Warm aged oak vertical planks, two dark iron horizontal strap hinges attached at LEFT edge near y25% and75%. No frame, wall, window, people or background, no handle or rounded/arched top. Match rustic Small House shutters in reference. Single leaf will be reflected for the right leaf of each window.",
+      "source_sha256": "f75c61074dad899d53ac99532476bc3f685e74fd78fd9099fec6bed95ed334e8",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/small-house/shutter.webp",
+        "size": [256, 512],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "fill",
+        "transparent_padding": false,
+        "trim_empty_margin": true,
+        "trim_threshold": 10,
+        "sha256": "0d379dd0c78b372c14da8b992a48a1d1abfd37849095e9bc80bd1d91e44fc27b"
+      }
+    },
+    {
+      "file": "small-house-knight-left.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["small-house-storyboard.png"],
+      "reference_role": "Owner-approved knight-lodge materials/composition reference; independently generated standalone layer, not a crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Matte painterly believable materials, cool slate shadows, aged oak, ivory stone, restrained brass and earthy accents, no scene-wide orange wash, bloom or glossy fantasy styling. Use case: illustration-story. ONE independent production animation layer, NOT a mockup, contact sheet, atlas or crop. The attached approved Small House storyboard is ONLY a composition/material reference. Genuine transparent RGBA outside the requested object; no table/background rectangle, title, player names, points, card suits, UI or watermark. Include entire silhouette with transparent padding. One medieval knight visible from lower chest to helmet top, square1:1 canvas. Stocky bearded man in practical conical steel helmet, chainmail and brown leather shoulder armour, calm welcoming expression, facing slightly RIGHT. Both forearms rest quietly near the bottom edge as if leaning on an unseen window sill. Small brass collar clasp engraved exactly \"11\". Helmet safely inside top5%, shoulder edges inside x5%..95%, lower torso ends y96%. Standing still, no gesture or walking. No window, sill, wall, lantern, cloak, crown, background or other figure. Soft warm upper-left light and cool shadow side. Entire half-body silhouette isolated.",
+      "source_sha256": "160ea469208f1adeff6f569eb583d7f562e0c319225456ebea8a58048563d66f",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/small-house/knight-left.webp",
+        "size": [512, 512],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "311509ff211770a77af78450a17b37d697ce11e0f85d5a8c375c45222260e4d1"
+      }
+    },
+    {
+      "file": "small-house-knight-right.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["small-house-storyboard.png"],
+      "reference_role": "Owner-approved knight-lodge materials/composition reference; independently generated standalone layer, not a crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Matte painterly believable materials, cool slate shadows, aged oak, ivory stone, restrained brass and earthy accents, no scene-wide orange wash, bloom or glossy fantasy styling. Use case: illustration-story. ONE independent production animation layer, NOT a mockup, contact sheet, atlas or crop. The attached approved Small House storyboard is ONLY a composition/material reference. Genuine transparent RGBA outside the requested object; no table/background rectangle, title, player names, points, card suits, UI or watermark. Include entire silhouette with transparent padding. One medieval knight visible from lower chest to helmet top, square1:1 canvas. Clean-shaven man in practical conical steel helmet, chainmail and brown leather shoulder armour, calm welcoming expression, facing slightly LEFT. Both forearms rest quietly near the bottom edge as if leaning on an unseen window sill. Small brass collar clasp engraved exactly \"11\". Helmet safely inside top5%, shoulder edges inside x5%..95%, lower torso ends y96%. Standing still, no gesture or walking. No window, sill, wall, lantern, cloak, crown, background or other figure. Soft warm upper-left light and cool shadow side. Entire half-body silhouette isolated.",
+      "source_sha256": "2a7870fc8b840474e5ee4a2a8142882b00d4e795a3a331f3256603a04cf36e49",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/small-house/knight-right.webp",
+        "size": [512, 512],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "63543be5278e8197b9b7bbec917983ea99c9dcfc1d55b18b167d22d49f1a50a2"
+      }
+    },
+    {
+      "file": "small-house-smoke.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["small-house-storyboard.png"],
+      "reference_role": "Owner-approved knight-lodge materials/composition reference; independently generated standalone layer, not a crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Matte painterly believable materials, cool slate shadows, aged oak, ivory stone, restrained brass and earthy accents, no scene-wide orange wash, bloom or glossy fantasy styling. Use case: illustration-story. ONE independent production animation layer, NOT a mockup, contact sheet, atlas or crop. The attached approved Small House storyboard is ONLY a composition/material reference. Genuine transparent RGBA outside the requested object; no table/background rectangle, title, player names, points, card suits, UI or watermark. Include entire silhouette with transparent padding. One thin gently curling CHIMNEY SMOKE wisp isolated on actual transparency, portrait1:2 canvas. Soft pale warm grey and ivory, wispy layered S-shaped curls rising upward from a narrow base at x40%,y96% toward an airy diffuse curl at x58%,y15%. Fine translucent natural smoke, lightweight, no heavy white fog mass, dramatic storm, sparkles or glow. Fade smoothly to completely transparent around all edges. No chimney, fire, building, sky, ground or other object. Match quiet drifting cottage smoke in reference. No dark rectangle or shadow backing.",
+      "source_sha256": "4c3869945b2d1fe87be724e54c6490989ae5f852ccdef2052995e3919b5b83ec",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/small-house/smoke.webp",
+        "size": [256, 512],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "2f41f1d441fcaeb97f46fab45d1df7e59fef94032819b82eaa41a5aa41070164"
+      }
+    },
+    {
+      "file": "small-house-interior.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["small-house-storyboard.png"],
+      "reference_role": "Warm tavern interiors behind the knights in the approved storyboard only. Independently generated standalone image; not a crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Matte painterly medieval materials: aged oak, ivory plaster and stone, cool shadows, restrained warm lantern light near its source, no glossy fantasy styling or orange wash.\nUse case: illustration-story. ONE standalone production BACKGROUND LAYER for the SMALL HOUSE window interiors. The attached approved storyboard is a reference for the warm tavern rooms behind the knights ONLY, not a crop target.\nGenerate a square 1:1, intended 512×512, full-bleed interior view as seen through a small medieval tavern window: dark oak ceiling beams receding into a cozy shallow room, warm plaster/stone back wall, a small hanging iron-and-brass lantern with amber flame glow clearly visible near the LEFT quarter, simple wooden shelf and another tiny warm candle far to the RIGHT. Room detail restrained and a little soft so foreground knights remain readable. Strong but quiet sense of interior depth, illuminated brown/amber walls rather than black emptiness. Keep central half calm behind a separate chest-up knight figure. The entire square is filled by the room; NO alpha, black letterbox, exterior building, window frame, shutter, knight, person, table in foreground, card, text, digit, title, UI or watermark. No modern electric bulbs or fixtures, no magical light beams. Do not copy the full storyboard or embed another image. This is a new independent runtime illustration, NOT a mockup, contact sheet or crop.",
+      "source_sha256": "df6f0f882f1dc661dc8950b82b93b7604ff1ae679111bc3a28c3c348734c7065",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/small-house/interior.webp",
+        "size": [512, 512],
+        "format": "webp",
+        "quality": 88,
+        "fit": "contain",
+        "transparent_padding": false,
+        "trim_empty_margin": false,
+        "sha256": "76f7e48f264b6ae7cd5d492490afe99a385d7e8f8133789095b2713589bd2e67"
+      }
     }
   ],
   "presentation_refinements": [
@@ -655,6 +798,16 @@
       "date": "2026-11-30",
       "reason": "Owner approved Big House manor but requested an approach without walking the kings.",
       "changes": "Generate separate stationary royal figures and cloth layers; opening doors reveal their planted poses. Animate only hinged doors, cloth, warm light and Ace crest highlight, with the live title below. Close doors over the still-visible kings before a downward manor fade. Keep a static reduced-motion option."
+    },
+    {
+      "date": "2026-11-30",
+      "reason": "Small House initial runtime composition and smoke continuity verification.",
+      "changes": "Measure the painted window openings on the independent lodge export; use separate masked knight/light interiors with four normalized shutter leaves swinging outward. Keep the central illustrated door closed. Position the lodge above its live title. Anchor both smoke layers at the chimney mouth and animate upward scaling and sideways skew around the bottom origin through the full 6.9-second exit, avoiding a detached base or a frozen late fade. No image edits."
+    },
+    {
+      "date": "2026-11-30",
+      "reason": "Owner review: smoke floated above the retreating house; restore the warm tavern-room detail behind the knights from the approved mockup.",
+      "changes": "Generate one standalone square tavern interior with timber beams, lit hanging lantern, shelf and distant candle; reuse behind both stationary knights inside the existing window masks. Replace the flat dark window background. Place lodge and smoke under one GSAP-translated parent, expressing smoke anchoring in lodge coordinates. Synchronize lodge and smoke fade completion at 6.9 seconds. Independent smoke growth/lean continues through full transparency, with static reduced motion retained."
     }
   ]
 }

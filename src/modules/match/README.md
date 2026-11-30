@@ -604,3 +604,26 @@ closing before retreat, planted bodies, separate cloth, highlight cleanup,
 reduced motion, speed and cancellation. `BigHouseSingPreview.test.tsx` covers
 Strict Mode, preloading, recoverable asset errors, replay/reset and unmount.
 Generation records belong to `docs/design/sings-celebration`.
+
+## Small House declaration study (#128)
+
+Public `SmallHouseSingPreview` composes the shared study host with
+`SmallHouseReveal` and `smallHousePlayback`. Six standalone layers form the
+modest lodge, two stationary half-body knights, four mirrored shutter leaves and
+two smoke wisps, with warm tavern interiors behind the knights. UI-owned window light and live title complete the scene. The
+illustrated 11 clasps/Ace crest are fixed combination iconography; eligibility
+and scoring remain authoritative in the shared domain catalog. Live integration
+is pending.
+
+The scene owns aperture composition; its GSAP timeline owns shutter hinges,
+window light, title, downward lodge fade and independent continuous smoke drift.
+Shutters close before the lodge exits. Smoke moves through its whole fade until
+6.9 seconds. Lodge and smoke inherit one shared parent translation, with opacity
+envelopes finishing together. Reduced motion is a static 2.5-second open-lodge hold. One context
+reversion cancels every effect on replay/reset/unmount. `singStudies` provides
+the preload list and 4:3 geometry to the existing shared placement/lifecycle owner.
+`smallHousePlayback.test.ts` verifies reveal/close/retreat ordering, stationary
+knights, late smoke motion/fade, reduced motion, speed and cancellation.
+`SmallHouseSingPreview.test.tsx` covers Strict Mode, preloading, recoverable asset
+errors, replay/reset/unmount and title-only content. Generation and credits
+records belong to `docs/design/sings-celebration`.

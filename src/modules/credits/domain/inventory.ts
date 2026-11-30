@@ -16,6 +16,7 @@ const evidencePages: Record<string, string> = {
   "watchtower-lookout": "docs/design/sings-celebration/prompts.json",
   "register-board": "docs/design/sings-celebration/prompts.json",
   "big-house-manor": "docs/design/sings-celebration/prompts.json",
+  "small-house-lodge": "docs/design/sings-celebration/prompts.json",
   archive: "docs/design/how-to-play/prompts.json",
   sings: "docs/design/sings-reference/prompts.json",
   controls: "src/components/README.md",
@@ -219,6 +220,18 @@ const artworkRecords: ArtworkRecord[] = [
       "Generated 2026-11-30 with built-in OpenAI image_gen; exact model ID not exposed. The owner approved the Big House manor storyboard and revised the choreography to stationary kings revealed behind swinging doors before runtime generation. Seven standalone layers use that storyboard as a reference: manor, door leaf, two kings, two cloaks and Ace crest. Exact prompts, reference roles, source/export hashes and export settings are recorded in docs/design/sings-celebration/prompts.json. The owner approved final Big House artwork and motion on 2026-11-30. Live integration and separate provider-term review remain pending.",
     modifications:
       "Complete independent masters exported as transparent WebP at quality 88 and alpha quality 100: manor 1024×640, door 320×640, kings 384×768 each, cloaks 384×640 each and crest 320×320. Only the standalone door's empty alpha margin is trimmed and its full silhouette normalized to the hinged frame; other exports proportionally fit transparent canvases. No mockup crops. One door leaf is mirrored for its counterpart; GSAP animates hinged doors, separate cloaks, doorway light, masked crest highlight, live Cinzel title and the manor's downward exit. King bodies remain stationary.",
+  },
+  {
+    id: "small-house-lodge",
+    name: "Small House lodge, knights, shutter and chimney smoke",
+    creator: "Generated with OpenAI image_gen for Fall",
+    files: ["src/assets/sings-celebration/small-house/*.webp"],
+    provenance: "generated",
+    licenseStatus: "provider-terms-pending",
+    evidence:
+      "Generated 2026-11-30 with built-in OpenAI image_gen; exact model ID not exposed. The owner approved Small House's knight-lodge storyboard before runtime generation: stationary knights revealed by window shutters, warm light and drifting chimney smoke. Six independent standalone layers use that storyboard as a reference, including a warm lantern-lit tavern interior added after owner review. Exact prompts, reference roles, source/export hashes and settings are recorded in docs/design/sings-celebration/prompts.json. The owner approved final Small House artwork and motion on 2026-11-30, including smoke following the chimney and lantern-lit tavern interiors. Live integration and separate provider-term review remain pending.",
+    modifications:
+      "Complete independent masters exported as transparent WebP at quality 88 and alpha quality 100: lodge 1024×640, shutter 256×512, knights 512×512 each, smoke 256×512 and an opaque tavern interior at 512×512. Only the standalone shutter's empty alpha margin is trimmed and its full silhouette normalized to the hinged frame; other exports proportionally fit transparent canvases. No storyboard crops. One shutter leaf is mirrored for four hinges. GSAP animates shutters, window light, live title, downward lodge fade and two smoke wisps that continue moving through their complete exit fade. Knight figures stay stationary. Owner refinement: window interiors show timber beams, a lantern and distant candle; smoke inherits the lodge’s shared translation and both finish fading together.",
   },
   {
     id: "matching-card-frame",

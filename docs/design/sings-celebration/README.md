@@ -267,11 +267,11 @@ tables. These are browser checks, not native-device certification.
 
 ## Shared study hosting
 
-Pair, Patrol, Watchtower, Register and Big House retain separate illustration components and choreography. Their
+Pair, Patrol, Watchtower, Register, Big House and Small House retain separate illustration components and choreography. Their
 format/seat/speed/reduced-motion controls, preload/error handling, table seats,
 measurement and disposal are shared under the match module's
 `ui/components/previews/sings`. `singPlacement` accepts each illustration's
-aspect ratio; Pair and Watchtower use 4:5 compositions, while Patrol, Register and Big House use 4:3. The playground
+aspect ratio; Pair and Watchtower use 4:5 compositions, while Patrol, Register, Big House and Small House use 4:3. The playground
 owns the Sing selector and imports the previews through the match public entry
 point. No feature presentation is promoted into shared core primitives.
 
@@ -412,3 +412,59 @@ all three formats, light/dark themes, reduced motion, completion, resize/reset a
 tab leave. Desktop captures at 3× inspect the closed arch, intermediate door
 poses, matched king depth/footing, title and exit. No page errors or retained
 decoration were found. These are browser checks, not physical-device certification.
+
+## Small House: the knights' lodge (2026-11-30)
+
+The owner approved [the Small House storyboard](small-house-storyboard.png)
+for implementation: a modest stone-and-timber lodge, closed central door, two
+stationary knights at separate windows and an Ace crest. Illustrated 11 clasps
+and the crest reference Small House's fixed 11–11–1 pattern, without revealing
+actual suits, player names or point awards. The front door remains closed.
+
+Four mirrored shutter leaves swing outward to reveal the knights. Warm window
+light grows and live Cinzel **Small House** rises below the lodge. The shutters
+close over the still-present figures before the lodge and title fade downward.
+Two independent copies of the chimney-smoke layer keep rising and drifting
+through the entire final fade, ending only at full transparency.
+
+Six independent layers were generated from the approved composition: lodge,
+one shutter leaf, two knights, smoke and a warm tavern-room interior. Masters are `small-house-*.png`;
+optimized transparent WebP exports live under
+`src/assets/sings-celebration/small-house`. The Ace crest is part of the lodge.
+Storyboard panels are never cropped for runtime use. The single shutter export
+removes only empty alpha margin and is normalized to its hinged frame. Other
+complete masters fit transparent canvases. Exact prompts, reference roles,
+source/export hashes and settings are in the shared manifest; credits retain
+provider information with separate provider-term review pending.
+
+`SmallHouseReveal` owns the lodge, measured window apertures, stationary figures,
+shutters, tavern interiors, window light, smoke and live title. Lodge and smoke
+share one moving parent, with separate opacity envelopes ending together. `smallHousePlayback` owns a single
+GSAP context for opening/closing, light, title, downward lodge exit and smoke.
+The shared preview host handles asset loading/errors, formats, seat measurement,
+speed, replay/reset and disposal. Normal duration is 6.9 seconds at 1×. Reduced
+motion holds the fully revealed lodge, static smoke and warm windows for 2.5
+seconds without hinge motion or drifting. The owner approved final Small House
+artwork and motion on 2026-11-30, including smoke following the chimney and the
+lantern-lit tavern interiors. Live-game integration remains pending.
+
+Initial Small House verification: 83 focused tests across 17 files, `pnpm check`, and
+`pnpm build` (including shipped license-notice checks) pass. Browser review covers
+all ten supported landscape sizes, all six seats across all three formats,
+light/dark themes, reduced motion, completion, resize/reset and tab leave. Extra
+desktop/phone checks sample both smoke layers at 6.1, 6.35, 6.65 and 6.85 seconds:
+their upward growth and lateral lean continue while opacity falls, followed by
+complete disposal. No page errors or retained decoration were found. Smoke
+scales/skews around the chimney base to stay connected during the hold; the lodge
+sits above the title with clear spacing. These are browser checks, not native or
+physical-device certification.
+
+Small House owner refinement: replace the flat dark window interiors with a
+standalone timber-and-stone tavern room, lit by a hanging lantern and a distant
+candle, behind each knight. The interior is an independent generated layer, not
+a crop from the mockup. Smoke now inherits the lodge’s translation from a shared
+parent, while its own upward growth/lean continues independently. Synchronize
+lodge and smoke fade completion at 6.9 seconds so no plume remains after the house.
+Seven targeted playback/lifecycle tests pass. Desktop/phone browser samples at
+6.1, 6.35, 6.65 and 6.85 seconds confirm both smoke bases follow exactly the same
+vertical travel as the chimney while their motion and opacity fades continue.
