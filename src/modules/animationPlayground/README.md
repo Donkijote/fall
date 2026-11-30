@@ -194,3 +194,19 @@ separate. Patrol's reduced-motion mode is static, with a reading interval and
 no gait or dust. Reset/replay/settings and scene/tab leave cancel every channel.
 The owner approved its final artwork and movement on 2026-11-30; live integration
 is pending.
+
+## Watchtower declaration study (#128)
+
+Sings now also offers Watchtower, using the match module's public
+`WatchtowerSingPreview` in the shared study host. The separate owner-authorized
+vignette reveals a stone tower through low mist, lights its lookout lantern,
+sweeps a soft beam, stirs a pennant and settles back into mist with its name.
+Only Watchtower appears in the illustration; the active seat supplies identity.
+
+The tower, mist and pennant preload as three independent runtime images. All
+6.5 seconds of reveal, glow, sweep, cloth, mist and title motion share one GSAP
+context. The static reduced-motion composition keeps its lit lantern for a
+reading interval. Existing format/seat/speed/reset controls and preload/error
+handling are reused. Leaving the study, switching Sing, replaying or changing
+settings cancels the prior scene; resize remeasures placement. The owner approved
+the final Watchtower artwork/motion on 2026-11-30; live integration is pending.

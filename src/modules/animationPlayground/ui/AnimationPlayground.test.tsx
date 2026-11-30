@@ -58,6 +58,26 @@ function open() {
 }
 
 describe("Animation playground", () => {
+  it("opens Watchtower and disposes its lookout when switching to another Sing", () => {
+    open();
+    fireEvent.click(screen.getByRole("tab", { name: "Sings" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Watchtower$/ }));
+    expect(screen.getByRole("heading", { name: "Watchtower declaration" })).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Play / replay" }));
+    document
+      .querySelectorAll("[data-watchtower-stage] .hidden img")
+      .forEach((img) => fireEvent.load(img));
+    expect(document.querySelector("[data-watchtower-reveal]")).toHaveTextContent(/^Watchtower$/);
+    fireEvent.click(screen.getByRole("button", { name: /^Patrol$/ }));
+    expect(document.querySelector("[data-watchtower-stage]")).toBeNull();
+    expect(screen.getByRole("heading", { name: "Patrol declaration" })).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Play / replay" }));
+    document
+      .querySelectorAll("[data-patrol-stage] .hidden img")
+      .forEach((img) => fireEvent.load(img));
+    expect(document.querySelectorAll("[data-patrol-guard]")).toHaveLength(3);
+  });
+
   it("switches between the distinct Pair and Patrol studies and cancels the departing scene", () => {
     open();
     fireEvent.click(screen.getByRole("tab", { name: "Sings" }));

@@ -196,8 +196,7 @@ are unchanged. Existing artwork is reused.
 
 The owner approved the final Patrol artwork and motion on 2026-11-30,
 including the steady pass, slower steps, rising title and trailing title/floor
-fade. No additional Sing is generated, and this does
-not connect either study to live-match timing or scoring.
+fade. This does not connect either study to live-match timing or scoring.
 
 Verification on 2026-11-30: 64 focused tests across nine files pass, along with
 scoped lint, formatting and the production build/license-notice checks. Patrol
@@ -208,14 +207,72 @@ cleared after playback; no page errors were reported. The Pair regression pass
 also retained its paper/roller alignment through 22 intermediate desktop/phone
 poses, reset and reduced motion. Native-device certification remains separate.
 
+## Watchtower direction authorized for the playground
+
+The owner selected Watchtower after approving Patrol and authorized its own
+concept before generation: a stone tower emerges through low mist, a lantern
+lights at its upper lookout and sweeps a soft beam across the scene, a small
+pennant stirs, and the tower recedes into mist as its light dims. The live
+**Watchtower** name appears beneath the vignette beside the active seat. It has
+no parchment, player caption, cards, ranks or points.
+
+`Animation playground → Sings → Watchtower` implements that direction for review.
+The tower eases upward through two slowly drifting mist layers. The lantern
+glow and beam share an anchor at the actual illustrated glass aperture; the
+beam sweeps smoothly from left to right, dims, and the tower settles back into
+the mist. The separate pennant is attached to the painted bare pole and stirs
+around its left seam. Its cloth is generated independently, not cut from the
+tower. The beam has a clipped inner light shape and an outer softening layer.
+The name rises below the tower and recedes with it.
+
+The complete GSAP timeline lasts 6.5 seconds at 1×. The tower, glow, sweep,
+pennant, title and both mist copies share one cancellation context and playback
+speed. Reduced motion shows a static tower, lit lantern, pennant, mist and title
+for 2.5 seconds with no sweeping light, drifting fog, waving cloth or reveal
+movement. Reset/replay, settings, switching Sing and leaving Sings dispose all
+channels. Resize repositions the scene beside its measured declaring seat.
+
+The first owner review identified fog stopping before its last fade completed.
+Both fog layers now keep drifting and expanding through the final transparent
+frame at 6.5 seconds. Their previous movement rate is preserved; only the travel
+continues farther. The fade timing, total sequence and reduced-motion behavior
+are unchanged. The eight focused playback/preview tests pass, including late
+fade position/opacity checks. Browser checks at 1440×900 and 568×320 confirm both
+layers still move at 6.45 seconds, then clear on completion with no page errors.
+
+Three standalone RGBA masters are retained here as `watchtower-*.png`: tower
+with unlit lantern/bare pole, low mist, and pennant. The Pair companion is only
+a painterly materials reference; the newly generated tower guides the pennant's
+cloth treatment and attachment. The earlier rejected Watchtower batch is not
+reused. Full alpha-preserving runtime exports live in
+[`src/assets/sings-celebration/watchtower`](../../../src/assets/sings-celebration/watchtower)
+and total about 121 KB. The [single manifest](prompts.json) preserves exact
+prompts, reference roles, source/export hashes and export settings. Inventory
+entry `watchtower-lookout` records built-in OpenAI image_gen provenance and the
+separate pending provider-term review; the exact model ID was not exposed.
+
+The owner approved the final Watchtower artwork and motion on 2026-11-30,
+including fog movement continuing through the full exit fade. Live-match
+integration remains pending. No further Sing design is inferred or generated.
+
+Verification on 2026-11-30: 73 focused tests across eleven files pass, along with
+scoped lint, formatting and the production build/license-notice checks. Browser
+review on port 3000 covered all ten supported landscape sizes, all six seat
+positions across the three formats, light/dark themes, reduced motion,
+resize/reset and tab leave. Sampled vignettes stayed within the table and cleared
+after completion; no page errors were reported. Intermediate desktop poses
+were inspected for mist entry, beam attachment/sweep, pennant and retreat.
+The tower and title were reframed to keep neighboring seats clear on small team
+tables. These are browser checks, not native-device certification.
+
 ## Shared study hosting
 
-Pair and Patrol retain separate illustration components and choreography. Their
+Pair, Patrol and Watchtower retain separate illustration components and choreography. Their
 format/seat/speed/reduced-motion controls, preload/error handling, table seats,
 measurement and disposal are shared under the match module's
 `ui/components/previews/sings`. `singPlacement` accepts each illustration's
-aspect ratio; Pair keeps its 4:5 composition and Patrol uses 4:3. The playground
-owns the Sing selector and imports both previews through the match public entry
+aspect ratio; Pair and Watchtower use 4:5 compositions and Patrol uses 4:3. The playground
+owns the Sing selector and imports the previews through the match public entry
 point. No feature presentation is promoted into shared core primitives.
 
 ## Implementation audit

@@ -13,6 +13,7 @@ const evidencePages: Record<string, string> = {
   "matching-card-frame": "docs/design/tavern-match/prompts.json",
   "pair-scroll": "docs/design/sings-celebration/prompts.json",
   "patrol-march": "docs/design/sings-celebration/prompts.json",
+  "watchtower-lookout": "docs/design/sings-celebration/prompts.json",
   archive: "docs/design/how-to-play/prompts.json",
   sings: "docs/design/sings-reference/prompts.json",
   controls: "src/components/README.md",
@@ -180,6 +181,18 @@ const artworkRecords: ArtworkRecord[] = [
       "Generated 2026-11-30 with built-in OpenAI image_gen; exact model ID was not exposed. The owner approved the Patrol-only side-on marching direction before generation: three guards, staggered steps, swaying cloaks, light dust and the Sing name. Six standalone layers were generated using the approved Pair companion as a materials reference and the lead guard as the matching guard reference. Exact prompts, source references, hashes and exports are in docs/design/sings-celebration/prompts.json. Final Patrol artwork and playground motion were approved by the owner on 2026-11-30, including the steady pass and trailing title/floor fade. Live-match adoption and separate provider-term review remain pending.",
     modifications:
       "Proportionally fitted complete standalone masters to transparent runtime canvases: three torsos at 512×768, one reusable leg at 256×1024, one reusable cloak at 384×512 and the path at 1024×256. WebP quality 88, alpha quality 100. No mockup crops, recoloring or painted labels. GSAP composes opposed leg swings, staggered body lift, cloak sway, marching traversal and decorative DOM dust. Patrol is live Cinzel text.",
+  },
+  {
+    id: "watchtower-lookout",
+    name: "Watchtower stonework, low mist and pennant",
+    creator: "Generated with OpenAI image_gen for Fall",
+    files: ["src/assets/sings-celebration/watchtower/*.webp"],
+    provenance: "generated",
+    licenseStatus: "provider-terms-pending",
+    evidence:
+      "Generated 2026-11-30 with built-in OpenAI image_gen; exact model ID was not exposed. The owner approved Watchtower's own mist reveal, lookout lantern sweep and stirring pennant before generation. Three independent standalone RGBA layers use the approved Pair companion only as a painterly materials reference; the pennant uses the new tower for materials/attachment reference. Actual prompts, reference roles, source/export hashes and settings are recorded in docs/design/sings-celebration/prompts.json. Final Watchtower artwork and playground motion were approved by the owner on 2026-11-30, including fog drift through the complete exit fade. Live integration and separate provider-term review remain pending.",
+    modifications:
+      "Proportionally fitted complete masters to transparent WebP canvases at quality 88 and alpha quality 100: tower 640×800, mist 1024×256 and pennant 384×128. No cropping, recoloring or painted text. Two copies of the mist drift independently; GSAP animates the tower, pennant, live Watchtower title, and DOM lantern glow/sweep anchored to the illustrated aperture.",
   },
   {
     id: "matching-card-frame",

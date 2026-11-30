@@ -1,6 +1,6 @@
 {
   "art_direction": "../art-direction.md",
-  "status": "The owner approved the final Pair and Patrol artwork and playground choreography on 2026-11-30. Patrol approval includes the constant passing pace, slower steps, rising name and trailing title/floor fade. No other Sing treatment is adopted. Live-match adoption remains pending.",
+  "status": "The owner approved the final Pair, Patrol and Watchtower artwork and playground choreography on 2026-11-30. Watchtower approval includes the mist continuing to drift through its complete exit fade. No other Sing treatment is adopted. Live-match integration remains pending.",
   "source_reference": {
     "file": "../../artwork-provenance/pair-scroll-source-storyboard.png",
     "sha256": "09d5f1ff8d55b42627805895562b3a0bb3b77fa949c12582e7580d1887287668",
@@ -256,6 +256,72 @@
         "trim_empty_margin": false,
         "sha256": "b97791b6c0b2a1904537803d7c6556fc74d3b38f028ab17249bc816983f429a5"
       }
+    },
+    {
+      "file": "watchtower-tower.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["pair-figure-left.png"],
+      "reference_role": "Medieval matte painterly materials and brushwork only; do not reuse Pair composition",
+      "prompt": "Use case: illustration-story. Generate ONE standalone runtime animation layer for the owner-approved WATCHTOWER vignette in Fall, a medieval Spanish-deck card game. Attached image is ONLY a reference for the game's matte painterly materials, restrained medieval realism and brushwork; do not reuse its character, pose, scroll or composition. Cool slate/blue-gray shadows, believable aged stone or cloth, restrained muted brass, no glossy fantasy styling or orange wash. Genuine transparent RGBA outside the requested layer. No text, lettering, digits, card faces or suits, score badges, UI, frame, parchment, scroll, watermark, or rectangular backdrop. This is a production layer, not a mockup, contact sheet, sprite atlas or crop. One small solitary medieval STONE WATCHTOWER, nearly front-on with a subtle view of its right side, portrait4:5 canvas intended runtime640x800. Simple strong recognisable silhouette, cylindrical grey stone shaft, modest square crenellated lookout crown, wooden door and a few slit windows, shallow worn masonry detail. Tower occupies approximately x20% to78%, y14% to94%; include a small irregular rocky footing, but NO ground plane, fog, sky, trees, landscape, people, second tower or building. A plain unlit glass-and-brass watch lantern sits in the FRONT of the upper lookout at x50%, y27% of the canvas: its small dark glass aperture should be visible so code can add a light and beam from there later. Keep the lantern unlit with NO baked glow, flame or light rays. A thin bare wooden pennant pole rises beside the right battlement at x67%, extending from y20% up to y6%; NO FLAG OR CLOTH on it, because the pennant will be a separate animated layer. Soft cool top-left illumination, charcoal crevices and slightly warmer neutral stone faces. Keep generous transparent margin around all parts, including the bare pole and the footing.",
+      "source_sha256": "54fafc468433ce21ece80dcba99319c01755259080e2efb3fadc9431af2de40d",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/watchtower/tower.webp",
+        "size": [640, 800],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "1507d41a2e48072350292013bdbc13a2d101f7c7d6b085b8118974101118cb6b"
+      }
+    },
+    {
+      "file": "watchtower-mist.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["pair-figure-left.png"],
+      "reference_role": "Medieval matte painterly materials and brushwork only; do not reuse Pair composition",
+      "prompt": "Use case: illustration-story. Generate ONE standalone runtime animation layer for the owner-approved WATCHTOWER vignette in Fall, a medieval Spanish-deck card game. Attached image is ONLY a reference for the game's matte painterly materials, restrained medieval realism and brushwork; do not reuse its character, pose, scroll or composition. Cool slate/blue-gray shadows, believable aged stone or cloth, restrained muted brass, no glossy fantasy styling or orange wash. Genuine transparent RGBA outside the requested layer. No text, lettering, digits, card faces or suits, score badges, UI, frame, parchment, scroll, watermark, or rectangular backdrop. This is a production layer, not a mockup, contact sheet, sprite atlas or crop. One shallow horizontal wisp of LOW GROUND MIST, isolated on actual alpha. Very wide landscape4:1 canvas intended runtime1024x256. Quiet painterly grey-blue and pale ivory fog, several low overlapping soft curls with slightly irregular wispy edges, medium transparency at the centre and smoothly fading to completely transparent on all sides. Only the mist itself; no tower, people, ground, stones, objects or scenery. No dark rectangle, radial spotlight, opaque white cloud mass or dramatic storm. The fog should look like a thin natural ankle-high bank drifting across a small medieval tower's base, with enough subtle texture to see movement at low opacity. Keep it lightweight and restrained.",
+      "source_sha256": "69b9a573734ae521f23b3f2b8b17494a69ad99977bc83daeeed19a2b426936a6",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/watchtower/mist.webp",
+        "size": [1024, 256],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "faf0c6fcf0fe938a5d5f41277c3ecdd4f49547c389285032863264bcb43ad5ad"
+      }
+    },
+    {
+      "file": "watchtower-pennant.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["watchtower-tower.png"],
+      "reference_role": "Tower materials and bare pole attachment reference; do not include the tower in this cloth layer",
+      "prompt": "Use case: illustration-story. Generate ONE standalone cloth PENNANT layer for the Watchtower animation in Fall. The attached tower is a style and attachment reference only; DO NOT include the tower or its pole. Real transparent RGBA background. Wide landscape3:1 canvas intended runtime384x128. One small plain muted oxblood wool pennant, seen nearly straight-on with two shallow soft folds from a gentle breeze. Its vertical attachment seam is at x5%, from y20% to80%, and the cloth tapers to a pointed trailing end at x94%, y50%, flying toward the RIGHT. Keep the entire cloth silhouette and a little transparent padding on all sides. Restrained matte painterly medieval brushwork, cool shadow folds, quiet warm edge highlights. No coat of arms, printed symbols, lettering, digits, UI, frame, flagpole, rope, stone, tower, lantern, mist, landscape, people or watermark. The cloth will be attached to the top of the existing bare pole and animated subtly around its left edge in code. This is one production layer, not a mockup or crop.",
+      "source_sha256": "331e36ced863d8ca04917ab27fed581d33b3ed941bc5714b2c01a56b8ee417a6",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/watchtower/pennant.webp",
+        "size": [384, 128],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "ebe86afcc3bcd1b635d0df678f033db38ac2eecbec4f1a249faaad4663c35dc7"
+      }
     }
   ],
   "presentation_refinements": [
@@ -283,6 +349,11 @@
       "date": "2026-11-30",
       "reason": "Owner likes the steady pass and requested the title/floor fade to follow the departing guard artwork.",
       "changes": "No new or edited images. A single GSAP-controlled --patrol-pass coordinate drives guard translation and a shared soft left-to-right title/path mask, feathered behind the rear guard. Remove the uniform opacity fades and title exit translation; retain constant passing speed, 6.4-second duration, slower steps, rising title entrance and static reduced-motion presentation. Continue offscreen until the soft mask has cleared the vignette."
+    },
+    {
+      "date": "2026-11-30",
+      "reason": "Owner review: fog stopped moving before its final opacity fade completed.",
+      "changes": "No image changes. Continue both mist layers’ linear drift and expansion through the 6.5-second endpoint instead of stopping at 5.5 seconds, preserving their original movement/scale rates. Initialize their transforms independently from staggered opacity entry. Total duration, exit fade, other motion and static reduced-motion presentation are unchanged."
     }
   ]
 }

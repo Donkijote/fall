@@ -76,6 +76,36 @@ supported landscape sizes, all seats/formats, light/dark themes, reduced motion,
 resize/reset and tab leave with no page errors or retained effects. Pair's
 intermediate opening/closing regression checks also pass after shared hosting.
 
+## Watchtower declaration study (#128)
+
+The public `WatchtowerSingPreview` reuses the study host with its own
+`WatchtowerReveal` illustration and `watchtowerPlayback` timeline. The scene
+composes three standalone image layers (tower, mist and pennant), a DOM lookout
+glow/soft beam anchored to the lantern, and live Watchtower text. Two mist copies
+drift independently; the pennant stirs around the painted pole. All motion runs
+in one 6.5-second GSAP timeline/context. Reduced motion is a static lit lookout
+for 2.5 seconds without mist drift, cloth movement or sweep.
+Mist drift/expansion runs through the full 6.5-second exit fade at its original
+rate, so fog never freezes while still visible. The playback regression samples
+both layers immediately before and during the last fade, then verifies complete
+transparency and handoff at the unchanged end time.
+
+The UI `singStudies` mapping adds Watchtower's preload list, scene and 4:5 aspect
+ratio. The playground selector imports its preview through this module's public
+entry point. Existing Pair and Patrol renderers and timings are unchanged.
+`watchtowerPlayback.test.ts` verifies reveal/light/retreat ordering, beam sweep,
+independent cloth/mist poses, reduced motion, speed and cancellation.
+`WatchtowerSingPreview.test.tsx` covers preload, Strict Mode, title-only content,
+replay/reset, errors, reduced motion and unmount. The playground integration test
+switches from an active lookout to Patrol. This is a presentation study only;
+the live match does not yet consume it. The owner approved the final visuals
+and motion on 2026-11-30, including the complete fog exit.
+Verification: 73 focused tests across eleven files, scoped lint, formatting and
+the production build/license-notice checks pass. Browser review covers all ten
+supported landscape sizes, every seat position and the three formats, light/dark
+themes, reduced motion, resize/reset and tab leave with no page errors or retained
+vignettes. The checked mid-sequence poses include reveal, sweep and retreat.
+
 ## Live match
 
 Landscape presentation (#137): use the small landscape layout as the unprefixed Tailwind base and standard width breakpoints for larger layouts. There are no portrait layout branches or compact-orientation variants. See [the supported viewport policy](../../../docs/design/README.md#supported-viewport-policy) for verification targets. Orientation enforcement is deferred to #140; historical portrait reviews below do not imply current support.
