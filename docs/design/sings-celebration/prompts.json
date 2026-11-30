@@ -1,6 +1,6 @@
 {
   "art_direction": "../art-direction.md",
-  "status": "The owner approved the final Pair, Patrol and Watchtower artwork and playground choreography on 2026-11-30. Watchtower approval includes the mist continuing to drift through its complete exit fade. No other Sing treatment is adopted. Live-match integration remains pending.",
+  "status": "The owner approved final Pair, Patrol, Watchtower and Register artwork and playground choreography on 2026-11-30. Watchtower approval includes mist drifting through the full exit fade. Register approval includes individually aligned plaques and the downward background exit fade. No other Sing treatments are adopted. Live-match integration remains pending.",
   "source_reference": {
     "file": "../../artwork-provenance/pair-scroll-source-storyboard.png",
     "sha256": "09d5f1ff8d55b42627805895562b3a0bb3b77fa949c12582e7580d1887287668",
@@ -322,6 +322,127 @@
         "trim_empty_margin": false,
         "sha256": "ebe86afcc3bcd1b635d0df678f033db38ac2eecbec4f1a249faaad4663c35dc7"
       }
+    },
+    {
+      "file": "register-storyboard.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by tool",
+      "generated_on": "2026-11-30",
+      "prompt": "Use case: stylized-concept.\nCreate ONE polished landscape storyboard mockup for the medieval card game Fall, proposing an alternative REGISTER Sing animation. Preview only, not a runtime asset.\nConcept: \"The royal register\": the defining combination 12, 11, 1 is visibly entered into an official registration board. This is NOT an open book or quill illustration. A small aged parchment register sheet hangs within a simple dark oak and worn brass frame. Three matching tall ivory rank plaques sit side by side in fitted registration slots on the parchment. Left plaque: clear number \"12\" and a small engraved royal crown. Middle plaque: clear number \"11\" and engraved horse-head emblem evoking the knight. Right plaque: clear number \"1\" and a single elegant ornamental radial mark for the Ace, no card suit. Each plaque has its own small red wax approval seal at the bottom. This is illustrative iconography of the fixed combination, not actual player cards. NO suits, points, player names, bonus values.\nLayout: top two thirds large beautiful hero of this compact official register with the three plaques and seals, sitting over dark tavern oak. Clear Cinzel-like regular-weight serif word \"REGISTER\" below the illustration, not inside a HUD. Bottom third: four small chronological storyboard frames with thin arrows and concise captions: \"Arrive\", \"Enter ranks\", \"Seal\", \"Withdraw\". Frame1 empty register frame/parchment, rank plaques arriving nearby; frame2 three plaques 12 11 1 sliding upward into their slots (small directional arrows); frame3 all three registered with red seals and REGISTER below; frame4 plaques sliding down and board lifting away. Show motion through the frames, not through smudgy blurred artwork. Keep all frames consistent with hero.\nStyle: sophisticated painterly medieval game illustration, warm parchment, worn wood, restrained antique brass and red wax, tactile hand-painted materials, soft directional light. Match the artisanal medieval mood of the previous Register ledger mockup but give this alternative a clearly different silhouette and action. Beautiful readable illustration with believable compact scale next to a player at a card table. No sprawling UI or other sing designs. No glows or magical beams, no extra props or clutter. Only header \"REGISTER · RANK REGISTRATION\" at top; hero word REGISTER and the four frame captions. The large hero should make the 12–11–1 combination immediately understandable.",
+      "references": [],
+      "source_sha256": "94db539373130d5af6d260f329d798759e4c25a29f9033e5d704cd8018de939e",
+      "role": "Owner-approved storyboard and runtime generation reference only; never imported or cropped at runtime."
+    },
+    {
+      "file": "register-board.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["register-storyboard.png"],
+      "reference_role": "Owner-approved composition/material reference only; independently generated standalone layer, no crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Paint matte believable materials with broad value groups and selective detail: cool shadows, aged oak, warm ivory parchment and muted aged brass, small oxblood accents. Avoid orange wash, saturated yellow gold, bloom and glossy surfaces.\nUse case: illustration-story. Standalone production animation layer, NOT a mockup, contact sheet or crop. The attached approved Register storyboard is a composition/material reference only. Generate just the requested isolated object, front-on orthographic view, with REAL transparent RGBA everywhere outside its silhouette, no backdrop/table/drop shadow, UI, title or watermark. Keep entire object visible with narrow transparent padding. One landscape 5:3 wooden registration board with parchment backing, dark aged oak rectangular frame, worn muted brass corners and two small top hanging hooks, matching the hero. Parchment inside has THREE empty recessed tall arched registration slots aligned horizontally, equally spaced at x=28%,50%,72%, spanning y=23% to87%. Little faded crown and botanical flourish above. NO rank plaques, numbers, seals or writing, no protruding plaque retaining clips. Board fills x3%-97%, y3%-97%. Slots are quiet slightly darker parchment flat recesses, not holes; only outside board is transparent.",
+      "source_sha256": "1a0224d9af3d39108bbdd2c007dfdc471b198d18fd9e3aa165fb6c046d1f2864",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/register/board.webp",
+        "size": [960, 576],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "4c000b8c8ca24748a1f2bda403e490837927996ab9394476cbcdee384308379b"
+      }
+    },
+    {
+      "file": "register-plaque-12.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["register-storyboard.png"],
+      "reference_role": "Owner-approved composition/material reference only; independently generated standalone layer, no crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Paint matte believable materials with broad value groups and selective detail: cool shadows, aged oak, warm ivory parchment and muted aged brass, small oxblood accents. Avoid orange wash, saturated yellow gold, bloom and glossy surfaces.\nUse case: illustration-story. Standalone production animation layer, NOT a mockup, contact sheet or crop. The attached approved Register storyboard is a composition/material reference only. Generate just the requested isolated object, front-on orthographic view, with REAL transparent RGBA everywhere outside its silhouette, no backdrop/table/drop shadow, UI, title or watermark. Keep entire object visible with narrow transparent padding. One single tall portrait 5:9 ivory parchment rank plaque with shaped shallow arched top and subtle bevel, dark brown engraved number \"12\" in top third, small engraved crown centred below in middle third. Lower quarter blank for a separate seal later. No wax seal, brass hardware, frame, second plaque or other object. Entire plaque x5%-95%, y3%-97%, straight vertical sides; matching the left plaque in approved hero. Number must be exactly 12.",
+      "source_sha256": "7a7398e2eb05ad18e17865c5bc46cee63b97ee3f3a77ea81c810e7e83f5a40fb",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/register/plaque-12.webp",
+        "size": [200, 360],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "515482cb5a4cd82ed09c7ca18d100548b90dbd03a45344d39fc3c7bb2a07fd3d"
+      }
+    },
+    {
+      "file": "register-plaque-11.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["register-storyboard.png"],
+      "reference_role": "Owner-approved composition/material reference only; independently generated standalone layer, no crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Paint matte believable materials with broad value groups and selective detail: cool shadows, aged oak, warm ivory parchment and muted aged brass, small oxblood accents. Avoid orange wash, saturated yellow gold, bloom and glossy surfaces.\nUse case: illustration-story. Standalone production animation layer, NOT a mockup, contact sheet or crop. The attached approved Register storyboard is a composition/material reference only. Generate just the requested isolated object, front-on orthographic view, with REAL transparent RGBA everywhere outside its silhouette, no backdrop/table/drop shadow, UI, title or watermark. Keep entire object visible with narrow transparent padding. One single tall portrait 5:9 ivory parchment rank plaque with shaped shallow arched top and subtle bevel, dark brown engraved number \"11\" in top third, small engraved horse-head emblem centred below in middle third. Lower quarter blank for a separate seal later. No wax seal, brass hardware, frame, second plaque or other object. Entire plaque x5%-95%, y3%-97%, straight vertical sides; matching the middle plaque in approved hero. Number must be exactly 11.",
+      "source_sha256": "252b8c9f3ab71ba569fdb45f2cc801dbb321a0f01d688977cf5af70ae2aec5f9",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/register/plaque-11.webp",
+        "size": [200, 360],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "04aee11d317c4b72ca02d6778115ea5c57cab89123f00cad9ff39443b9149e76"
+      }
+    },
+    {
+      "file": "register-plaque-1.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["register-storyboard.png"],
+      "reference_role": "Owner-approved composition/material reference only; independently generated standalone layer, no crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Paint matte believable materials with broad value groups and selective detail: cool shadows, aged oak, warm ivory parchment and muted aged brass, small oxblood accents. Avoid orange wash, saturated yellow gold, bloom and glossy surfaces.\nUse case: illustration-story. Standalone production animation layer, NOT a mockup, contact sheet or crop. The attached approved Register storyboard is a composition/material reference only. Generate just the requested isolated object, front-on orthographic view, with REAL transparent RGBA everywhere outside its silhouette, no backdrop/table/drop shadow, UI, title or watermark. Keep entire object visible with narrow transparent padding. One single tall portrait 5:9 ivory parchment rank plaque with shaped shallow arched top and subtle bevel, dark brown engraved number \"1\" in top third, small engraved radial star ornament centred below in middle third. Lower quarter blank for a separate seal later. No wax seal, brass hardware, frame, second plaque or other object. Entire plaque x5%-95%, y3%-97%, straight vertical sides; matching the right plaque in approved hero. Number must be exactly 1.",
+      "source_sha256": "50d5d39a1ec97f136abca930f1017aa05bd04962d14438d73f8900ae5d7115f4",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/register/plaque-1.webp",
+        "size": [200, 360],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "2bf51ed2ba92419e9bfc76e5a0a38ce2490cf2f1b2c3d429b09a31c1a41322ce"
+      }
+    },
+    {
+      "file": "register-seal.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["register-storyboard.png"],
+      "reference_role": "Owner-approved composition/material reference only; independently generated standalone layer, no crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Paint matte believable materials with broad value groups and selective detail: cool shadows, aged oak, warm ivory parchment and muted aged brass, small oxblood accents. Avoid orange wash, saturated yellow gold, bloom and glossy surfaces.\nUse case: illustration-story. Standalone production animation layer, NOT a mockup, contact sheet or crop. The attached approved Register storyboard is a composition/material reference only. Generate just the requested isolated object, front-on orthographic view, with REAL transparent RGBA everywhere outside its silhouette, no backdrop/table/drop shadow, UI, title or watermark. Keep entire object visible with narrow transparent padding. One single round oxblood red wax seal with small embossed crown, slightly uneven handmade perimeter, restrained wax highlights. Square canvas, seal occupies central90% of canvas, entire silhouette visible. No parchment, plaque, strings, brass or other object. Match red seals below the rank plaques in approved hero.",
+      "source_sha256": "4a64674ff1db0b9b91f93759ae639b2e916a13c7128f3b8c21254c441ed3b949",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/register/seal.webp",
+        "size": [160, 160],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "d899bcc50b502e9a1ecc3cacd6fe2df795cc1cc3b8305f3fb3364a5a6ebd3287"
+      }
     }
   ],
   "presentation_refinements": [
@@ -354,6 +475,16 @@
       "date": "2026-11-30",
       "reason": "Owner review: fog stopped moving before its final opacity fade completed.",
       "changes": "No image changes. Continue both mist layers’ linear drift and expansion through the 6.5-second endpoint instead of stopping at 5.5 seconds, preserving their original movement/scale rates. Initialize their transforms independently from staggered opacity entry. Total duration, exit fade, other motion and static reduced-motion presentation are unchanged."
+    },
+    {
+      "date": "2026-11-30",
+      "reason": "Owner review: align all three rank plaques to the illustrated board slots and make the background descend while fading out instead of lifting.",
+      "changes": "No generated image changes. RegisterBoard measures individual slot interiors in the 960×576 board and normalizes each plaque using its own visible-alpha bounds in the 200×360 export, eliminating unequal transparent padding. Each slot clips its own sliding plaque. After sealed withdrawal, the board translates downward 15% while fading over 0.6 seconds, keeping the 5.8-second endpoint and static reduced-motion alternative."
+    },
+    {
+      "date": "2026-11-30",
+      "reason": "Owner requested a neater fit after the first Register placement correction.",
+      "changes": "Runtime composition only. Inspect the illustrated recess shadows and a 3× browser capture. Fit visible plaque silhouettes to board-pixel rectangles (198,160,157,311), (402,160,156,311), and (606,160,157,311) on the 960×576 board. This slightly narrows and recenters each plaque, with a shared baseline and a consistent inset around recess edges. Preserve individual alpha normalization, independent slot clipping and the downward fade exit. No image changes."
     }
   ]
 }

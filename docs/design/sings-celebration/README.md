@@ -267,11 +267,11 @@ tables. These are browser checks, not native-device certification.
 
 ## Shared study hosting
 
-Pair, Patrol and Watchtower retain separate illustration components and choreography. Their
+Pair, Patrol, Watchtower and Register retain separate illustration components and choreography. Their
 format/seat/speed/reduced-motion controls, preload/error handling, table seats,
 measurement and disposal are shared under the match module's
 `ui/components/previews/sings`. `singPlacement` accepts each illustration's
-aspect ratio; Pair and Watchtower use 4:5 compositions and Patrol uses 4:3. The playground
+aspect ratio; Pair and Watchtower use 4:5 compositions, while Patrol and Register use 4:3. The playground
 owns the Sing selector and imports the previews through the match public entry
 point. No feature presentation is promoted into shared core primitives.
 
@@ -330,3 +330,49 @@ events, reconnect and cancellation. Exercise duel, free-for-all and teams,
 reduced motion, and the supported landscape sizes in
 [the viewport policy](../README.md#supported-viewport-policy). Portrait match
 layouts in the original issue are superseded by #137's landscape policy.
+
+## Register: rank registration (2026-11-30)
+
+The owner approved [the rank-registration storyboard](register-storyboard.png)
+for implementation. It connects Register's fixed 12–11–1 combination with three
+entries in an official parchment register: crown, horse and radial Ace emblems.
+The earlier open-ledger/quill concept is retained as a backup outside the
+approved tree, in the chat's artwork drafts; it is not used at runtime.
+
+The board arrives, three independent plaques slide upward into their slots,
+and three red wax seals stamp in sequence. Live Cinzel **Register** rises below.
+After the hold, sealed plaques withdraw downward, then the empty board descends and fades
+away. No player-name caption, actual card suits or point amount is shown. This
+is fixed combination iconography, not a reveal of the player's card faces.
+
+Five standalone layers were generated from the storyboard, never cropped from
+it. Masters are `register-*.png`; transparent runtime WebP exports live under
+`src/assets/sings-celebration/register`. The approved storyboard is a generation
+reference only. Exact built-in prompts and exports are in the shared manifest;
+provider-term review remains separate and pending.
+
+`RegisterBoard` and `registerPlayback` own the illustration and GSAP choreography.
+The shared study host supplies preload/error handling, all supported formats and
+seat positions, replay/reset, speed and measured responsive placement. Standard
+playback lasts 5.8 seconds at 1×; reduced motion holds the fully registered board
+for 2.5 seconds without sliding, scaling or stamping. The owner approved the
+final artwork and motion, including refined plaque alignment and the downward
+board fade, on 2026-11-30. Live-game integration remains pending.
+
+Verification: 69 focused tests across 13 files, `pnpm check`, and `pnpm build`
+(including shipped license notices) pass. Browser review on port 3000 covers all
+ten supported landscape sizes, all six seat positions across all three formats,
+light/dark themes, static reduced motion, completion, resize/reset and tab leave.
+Sampled entry/hold/exit poses keep plaques aligned inside the board, retaining
+their seals through withdrawal. No page errors or retained decoration were found.
+
+Register owner refinement: align each plaque’s visible alpha bounds to its own
+measured slot interior, rather than spacing its padded canvas uniformly. Slots
+now clip independently. The empty board descends 15% while fading over the last
+0.6 seconds; it no longer lifts on exit. Artwork exports are unchanged.
+
+Second Register placement review: inspect the recess shadow boundaries and a
+3× browser capture, narrow each plaque to its individual slot, and recenter the
+visible silhouettes. All three use the same top/baseline, leaving an even inset
+inside the illustrated recess borders. Independent alpha normalization and the
+downward background exit remain in place. No artwork was regenerated.

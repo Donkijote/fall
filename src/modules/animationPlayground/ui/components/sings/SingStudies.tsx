@@ -2,9 +2,20 @@ import { useState } from "react";
 
 import { ActionButton } from "@/components";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { PairSingPreview, PatrolSingPreview, WatchtowerSingPreview } from "@/modules/match";
+import {
+  PairSingPreview,
+  PatrolSingPreview,
+  WatchtowerSingPreview,
+  RegisterSingPreview,
+} from "@/modules/match";
 
 const studies = {
+  register: {
+    name: "Register",
+    Preview: RegisterSingPreview,
+    description:
+      "The 12, 11 and Ace plaques slide into a royal register. Three wax seals mark their entries before the plaques withdraw and the board descends and fades away.",
+  },
   pair: {
     name: "Pair",
     Preview: PairSingPreview,
@@ -24,7 +35,7 @@ const studies = {
       "A stone tower emerges through low mist. Its lookout lantern sweeps the scene, a pennant stirs, and the tower recedes into the mist.",
   },
 };
-const choices = ["pair", "patrol", "watchtower"] as const;
+const choices = ["pair", "patrol", "watchtower", "register"] as const;
 
 export function SingStudies() {
   const [selected, setSelected] = useState<keyof typeof studies>("pair");

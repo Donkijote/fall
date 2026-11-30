@@ -7,3 +7,4 @@ export { CleanTablePreview } from "./ui/components/previews/CleanTablePreview";
 export { PairSingPreview } from "./ui/components/previews/PairSingPreview";
 export { PatrolSingPreview } from "./ui/components/previews/PatrolSingPreview";
 export { WatchtowerSingPreview } from "./ui/components/previews/WatchtowerSingPreview";
+export { RegisterSingPreview } from "./ui/components/previews/RegisterSingPreview";

@@ -14,6 +14,7 @@ const evidencePages: Record<string, string> = {
   "pair-scroll": "docs/design/sings-celebration/prompts.json",
   "patrol-march": "docs/design/sings-celebration/prompts.json",
   "watchtower-lookout": "docs/design/sings-celebration/prompts.json",
+  "register-board": "docs/design/sings-celebration/prompts.json",
   archive: "docs/design/how-to-play/prompts.json",
   sings: "docs/design/sings-reference/prompts.json",
   controls: "src/components/README.md",
@@ -193,6 +194,18 @@ const artworkRecords: ArtworkRecord[] = [
       "Generated 2026-11-30 with built-in OpenAI image_gen; exact model ID was not exposed. The owner approved Watchtower's own mist reveal, lookout lantern sweep and stirring pennant before generation. Three independent standalone RGBA layers use the approved Pair companion only as a painterly materials reference; the pennant uses the new tower for materials/attachment reference. Actual prompts, reference roles, source/export hashes and settings are recorded in docs/design/sings-celebration/prompts.json. Final Watchtower artwork and playground motion were approved by the owner on 2026-11-30, including fog drift through the complete exit fade. Live integration and separate provider-term review remain pending.",
     modifications:
       "Proportionally fitted complete masters to transparent WebP canvases at quality 88 and alpha quality 100: tower 640×800, mist 1024×256 and pennant 384×128. No cropping, recoloring or painted text. Two copies of the mist drift independently; GSAP animates the tower, pennant, live Watchtower title, and DOM lantern glow/sweep anchored to the illustrated aperture.",
+  },
+  {
+    id: "register-board",
+    name: "Register board, rank plaques and wax seal",
+    creator: "Generated with OpenAI image_gen for Fall",
+    files: ["src/assets/sings-celebration/register/*.webp"],
+    provenance: "generated",
+    licenseStatus: "provider-terms-pending",
+    evidence:
+      "Generated 2026-11-30 with built-in OpenAI image_gen; exact model ID not exposed. The owner approved the rank-registration storyboard before implementation. Five standalone RGBA layers were generated from that reference: empty board, 12/crown, 11/horse and 1/radial plaques, and wax seal. Exact prompts, reference, source/export hashes and settings are in docs/design/sings-celebration/prompts.json. The owner approved final Register artwork and motion on 2026-11-30, including refined plaque alignment and the downward exit fade. Live integration and separate provider-term review remain pending.",
+    modifications:
+      "Proportionally fitted complete standalone masters to transparent WebP canvases at quality 88 and alpha quality 100: board 960×576, plaques 200×360 each and seal 160×160. No mockup crops or recoloring. GSAP animates plaque registration, three seal stamps, withdrawal and downward board fade. REGISTER is live Cinzel text; illustrated ranks are fixed combination iconography, without player suits or scores.",
   },
   {
     id: "matching-card-frame",

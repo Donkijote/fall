@@ -210,3 +210,14 @@ reading interval. Existing format/seat/speed/reset controls and preload/error
 handling are reused. Leaving the study, switching Sing, replaying or changing
 settings cancels the prior scene; resize remeasures placement. The owner approved
 the final Watchtower artwork/motion on 2026-11-30; live integration is pending.
+
+## Register declaration study (#128)
+
+Sings → Register uses the match module's public `RegisterSingPreview`. The owner
+approved a rank-registration storyboard: three 12/11/1 plaques enter a parchment
+board, wax seals stamp each entry, Register rises below, then plaques withdraw
+and the board descends and fades away. It reuses study controls and seat placement, with its
+own standalone artwork and GSAP timeline. The reduced-motion view is static.
+Design reference, exact prompts and credits are recorded with the other approved
+studies in `docs/design/sings-celebration`. The owner approved the final Register
+artwork and motion on 2026-11-30. Live-match adoption remains pending.

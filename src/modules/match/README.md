@@ -567,3 +567,21 @@ static frame geometry, and score arrival clears persistent decoration. Focused
 measurement, motion, playback and interruption tests cover these boundaries.
 
 Card skins (#132): board/hand images and all Three.js flight, bonus and counting textures resolve the current visual pack through shared artwork adapters. Full generated card images already contain their paper and frames; the renderer adds no inset or replacement card face. Hidden piles share the selected pack's single back. Game rules and card keys are unchanged.
+
+## Register declaration study (#128)
+
+Public `RegisterSingPreview` composes the shared study host with `RegisterBoard`
+and `registerPlayback`. Its five preloaded artwork layers form an empty register,
+three independently moving fixed 12/11/1 plaques and a reused wax seal. This is
+presentation iconography of Register's fixed pattern, not actual private cards;
+there are no suits, points or player-name captions. Domain rules remain in the
+shared catalog, and live gameplay integration remains pending.
+
+The GSAP timeline owns arrival, staggered entries, seal stamps, the live title,
+withdrawal and downward fade. Context reversion cancels all parts on reset/replay/unmount.
+Normal duration is 5.8 seconds; reduced motion is a static 2.5-second hold.
+`singStudies` supplies the scene, assets and 4:3 placement to the unchanged shared
+host. `registerPlayback.test.ts` verifies phase ordering, sealed withdrawal,
+speed, completion, cancellation and reduced motion; `RegisterSingPreview.test.tsx`
+verifies Strict Mode, preload/errors, replay/reset/unmount and title-only content.
+Artwork and generation evidence belong to `docs/design/sings-celebration`.
