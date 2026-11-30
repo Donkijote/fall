@@ -267,11 +267,11 @@ tables. These are browser checks, not native-device certification.
 
 ## Shared study hosting
 
-Pair, Patrol, Watchtower and Register retain separate illustration components and choreography. Their
+Pair, Patrol, Watchtower, Register and Big House retain separate illustration components and choreography. Their
 format/seat/speed/reduced-motion controls, preload/error handling, table seats,
 measurement and disposal are shared under the match module's
 `ui/components/previews/sings`. `singPlacement` accepts each illustration's
-aspect ratio; Pair and Watchtower use 4:5 compositions, while Patrol and Register use 4:3. The playground
+aspect ratio; Pair and Watchtower use 4:5 compositions, while Patrol, Register and Big House use 4:3. The playground
 owns the Sing selector and imports the previews through the match public entry
 point. No feature presentation is promoted into shared core primitives.
 
@@ -376,3 +376,39 @@ Second Register placement review: inspect the recess shadow boundaries and a
 visible silhouettes. All three use the same top/baseline, leaving an even inset
 inside the illustrated recess borders. Independent alpha normalization and the
 downward background exit remain in place. No artwork was regenerated.
+
+## Big House: stationary royal household (2026-11-30)
+
+The owner approved [the manor storyboard](big-house-storyboard.png), then revised
+its motion before implementation: **the kings remain standing inside the doorway**.
+The original storyboard's walking arrows are superseded by this decision. Doors
+open to reveal them; only their separate cloaks stir. Warm doorway light grows,
+the Ace crest catches a restrained highlight, and live Cinzel **Big House** rises
+below. Doors close over the still-present kings before the manor fades downward.
+
+Two illustrated 12 clasps and the Ace crest reference Big House's fixed 12–12–1
+pattern. They do not reveal actual player suits or award points. This study
+reuses controls and seat placement, with its own manor, doors, kings, cloaks,
+crest and GSAP choreography; it does not establish a treatment for Small House.
+
+Seven independent standalone layers were generated using the approved storyboard
+as reference. `big-house-*.png` are masters; runtime WebP exports live under
+`src/assets/sings-celebration/big-house`. The single door leaf is mirrored for the
+other side. The storyboard is never cropped into a runtime asset. Exact prompts,
+source references, export settings and hashes are in the shared manifest; credits
+record the built-in provider with separate provider-term review pending.
+
+`BigHouseReveal` owns illustration composition and `bigHousePlayback` owns a
+single GSAP context for doors, cloaks, light, crest highlight, title and manor.
+Normal playback lasts 6.5 seconds at 1×. Reduced motion holds a fully revealed
+static household for 2.5 seconds, without door swing, cloth motion or highlight.
+The owner approved final Big House artwork and motion on 2026-11-30.
+Live-game integration remains pending.
+
+Verification: 76 focused tests across 15 files, `pnpm check`, and `pnpm build`
+(including shipped license-notice checks) pass. Browser review on the existing
+port 3000 covers all ten supported landscape sizes, all six seat positions across
+all three formats, light/dark themes, reduced motion, completion, resize/reset and
+tab leave. Desktop captures at 3× inspect the closed arch, intermediate door
+poses, matched king depth/footing, title and exit. No page errors or retained
+decoration were found. These are browser checks, not physical-device certification.

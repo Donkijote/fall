@@ -221,3 +221,14 @@ own standalone artwork and GSAP timeline. The reduced-motion view is static.
 Design reference, exact prompts and credits are recorded with the other approved
 studies in `docs/design/sings-celebration`. The owner approved the final Register
 artwork and motion on 2026-11-30. Live-match adoption remains pending.
+
+## Big House declaration study (#128)
+
+Sings → Big House uses the match module's public `BigHouseSingPreview`. The owner
+approved the royal-manor direction with stationary kings: the doors reveal two
+crowned figures, their cloaks stir, doorway light grows and the Ace crest catches
+a soft highlight. Doors close before the house fades downward. The scene has its
+own artwork/timeline and shares preview controls, asset loading and measured seat
+placement. Reduced motion holds a static open manor. Design and generation
+records are in `docs/design/sings-celebration`. The owner approved final Big House
+artwork and motion on 2026-11-30; live-match integration remains pending.

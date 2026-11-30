@@ -585,3 +585,22 @@ host. `registerPlayback.test.ts` verifies phase ordering, sealed withdrawal,
 speed, completion, cancellation and reduced motion; `RegisterSingPreview.test.tsx`
 verifies Strict Mode, preload/errors, replay/reset/unmount and title-only content.
 Artwork and generation evidence belong to `docs/design/sings-celebration`.
+
+## Big House declaration study (#128)
+
+Public `BigHouseSingPreview` composes the shared study host with `BigHouseReveal`
+and `bigHousePlayback`. The scene owns seven standalone illustrated layers and
+DOM light/crest effects. Two stationary kings stand behind mirrored hinged doors;
+separate cloth layers move while their bodies and feet remain planted. Doors
+close before the manor fades downward. Fixed 12 clasps and the Ace crest refer
+to the catalog pattern, without revealing actual card suits or awarding points.
+The shared domain catalog remains authoritative; live integration is pending.
+
+`singStudies` supplies preload assets, the scene and a 4:3 aspect ratio to the
+unchanged shared placement/lifecycle owner. One GSAP context cancels every effect
+on replay/reset/unmount. Normal duration is 6.5 seconds; reduced motion is a static
+2.5-second open-house presentation. `bigHousePlayback.test.ts` verifies doors
+closing before retreat, planted bodies, separate cloth, highlight cleanup,
+reduced motion, speed and cancellation. `BigHouseSingPreview.test.tsx` covers
+Strict Mode, preloading, recoverable asset errors, replay/reset and unmount.
+Generation records belong to `docs/design/sings-celebration`.

@@ -15,6 +15,7 @@ const evidencePages: Record<string, string> = {
   "patrol-march": "docs/design/sings-celebration/prompts.json",
   "watchtower-lookout": "docs/design/sings-celebration/prompts.json",
   "register-board": "docs/design/sings-celebration/prompts.json",
+  "big-house-manor": "docs/design/sings-celebration/prompts.json",
   archive: "docs/design/how-to-play/prompts.json",
   sings: "docs/design/sings-reference/prompts.json",
   controls: "src/components/README.md",
@@ -206,6 +207,18 @@ const artworkRecords: ArtworkRecord[] = [
       "Generated 2026-11-30 with built-in OpenAI image_gen; exact model ID not exposed. The owner approved the rank-registration storyboard before implementation. Five standalone RGBA layers were generated from that reference: empty board, 12/crown, 11/horse and 1/radial plaques, and wax seal. Exact prompts, reference, source/export hashes and settings are in docs/design/sings-celebration/prompts.json. The owner approved final Register artwork and motion on 2026-11-30, including refined plaque alignment and the downward exit fade. Live integration and separate provider-term review remain pending.",
     modifications:
       "Proportionally fitted complete standalone masters to transparent WebP canvases at quality 88 and alpha quality 100: board 960×576, plaques 200×360 each and seal 160×160. No mockup crops or recoloring. GSAP animates plaque registration, three seal stamps, withdrawal and downward board fade. REGISTER is live Cinzel text; illustrated ranks are fixed combination iconography, without player suits or scores.",
+  },
+  {
+    id: "big-house-manor",
+    name: "Big House manor, kings, cloaks, door and Ace crest",
+    creator: "Generated with OpenAI image_gen for Fall",
+    files: ["src/assets/sings-celebration/big-house/*.webp"],
+    provenance: "generated",
+    licenseStatus: "provider-terms-pending",
+    evidence:
+      "Generated 2026-11-30 with built-in OpenAI image_gen; exact model ID not exposed. The owner approved the Big House manor storyboard and revised the choreography to stationary kings revealed behind swinging doors before runtime generation. Seven standalone layers use that storyboard as a reference: manor, door leaf, two kings, two cloaks and Ace crest. Exact prompts, reference roles, source/export hashes and export settings are recorded in docs/design/sings-celebration/prompts.json. The owner approved final Big House artwork and motion on 2026-11-30. Live integration and separate provider-term review remain pending.",
+    modifications:
+      "Complete independent masters exported as transparent WebP at quality 88 and alpha quality 100: manor 1024×640, door 320×640, kings 384×768 each, cloaks 384×640 each and crest 320×320. Only the standalone door's empty alpha margin is trimmed and its full silhouette normalized to the hinged frame; other exports proportionally fit transparent canvases. No mockup crops. One door leaf is mirrored for its counterpart; GSAP animates hinged doors, separate cloaks, doorway light, masked crest highlight, live Cinzel title and the manor's downward exit. King bodies remain stationary.",
   },
   {
     id: "matching-card-frame",
