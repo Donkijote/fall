@@ -1,0 +1,146 @@
+{
+  "art_direction": "../art-direction.md",
+  "status": "Owner-approved final Pair artwork and playground choreography on 2026-11-30, including mirrored character placement and closure without character fades. Live-match adoption remains pending. Patrol is selected next; its design is not yet approved.",
+  "source_reference": {
+    "file": "../../artwork-provenance/pair-scroll-source-storyboard.png",
+    "sha256": "09d5f1ff8d55b42627805895562b3a0bb3b77fa949c12582e7580d1887287668",
+    "role": "Generation input evidence only. The owner selected A (left parchment). B and C are unapproved and unused. This source storyboard is not a runtime asset.",
+    "creator": "Generated with OpenAI image_gen for Fall on 2026-11-30"
+  },
+  "outputs": [
+    {
+      "file": "pair-paper.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["../../artwork-provenance/pair-scroll-source-storyboard.png"],
+      "prompt": "Use case: illustration-story. Create a standalone production animation layer for PAIR ONLY in Fall, a medieval Spanish-deck card game. The attached storyboard is a reference ONLY: match OPTION A, the parchment scroll in the LEFT column. Do not use B or C. Matte painterly aged parchment, subdued brass, cool blue-gray mountain shadows, warm ivory; selective detail, no glossy bevels or excessive orange. Genuine transparent RGBA outside the requested object. No text, lettering, numbers, cards, points, player names, UI, background rectangle, shadow plane or watermark. The asset will be composited in code with separately generated layers and live Cinzel title. Do not produce a mockup or contact sheet. Asset: ONE FLAT unfurled parchment sheet viewed straight on, portrait 4:5 canvas, intended runtime 640x800. Occupy approximately x=5%-95%, y=2%-98%, with gently irregular worn vertical edges and flat top and bottom edges. NO rollers, rods, finials, seal, cords, people or figures. Paint the quiet cool mountain valley and distant medieval hill settlement from option A into the upper 74% of the parchment, fading organically into blank ivory paper at bottom. Leave bottom 23% blank parchment to receive the live word PAIR. Keep the left and right foreground of the landscape quiet so two separately composited cloaked men can stand there. Match option A's parchment colour and brushwork. All four outer corners of the canvas must be transparent.",
+      "source_sha256": "631cce9c4b626877c53905c05cc2cf8c4a3baca0469e4006d5d59e6fdd877205",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/pair/paper.webp",
+        "size": [640, 800],
+        "format": "webp",
+        "quality": 90,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "2f0b87a0363f145e9743fffd2c3f4b3b48b647e47b9a8177c14d71470812783a"
+      }
+    },
+    {
+      "file": "pair-roller-top.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["../../artwork-provenance/pair-scroll-source-storyboard.png"],
+      "prompt": "Use case: illustration-story. Create a standalone production animation layer for PAIR ONLY in Fall, a medieval Spanish-deck card game. The attached storyboard is a reference ONLY: match OPTION A, the parchment scroll in the LEFT column. Do not use B or C. Matte painterly aged parchment, subdued brass, cool blue-gray mountain shadows, warm ivory; selective detail, no glossy bevels or excessive orange. Genuine transparent RGBA outside the requested object. No text, lettering, numbers, cards, points, player names, UI, background rectangle, shadow plane or watermark. The asset will be composited in code with separately generated layers and live Cinzel title. Do not produce a mockup or contact sheet. Asset: ONE horizontal rolled parchment cylinder on a dark wooden rod with small aged-brass finials at BOTH ends, matching the TOP roller of option A. Very wide shallow landscape canvas 8:1, intended runtime 800x100. The cylinder runs perfectly horizontally from x=5% to95%, full finials included. Narrow translucent empty margins all sides. NO unrolled paper hanging down, NO seal, tassels, characters, mountains or any other object. Front view. Neutral soft illumination, parchment wrapping textured and slightly irregular. This is just the single top roller for a scroll animation.",
+      "source_sha256": "c06f0cbe005e5dbb99a14197b4dc0e5b52813933dec4458a1fe18e3cd797cc36",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/pair/roller-top.webp",
+        "size": [800, 120],
+        "format": "webp",
+        "quality": 90,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": true,
+        "trim_threshold": 10,
+        "sha256": "5180b471367f50abc62d89edb6800dd45d2ed467171f725ab63cb67b79bb948a"
+      }
+    },
+    {
+      "file": "pair-roller-bottom.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": [
+        "pair-roller-top.png",
+        "../../artwork-provenance/pair-scroll-source-storyboard.png"
+      ],
+      "prompt": "Use case: illustration-story. Generate ONE standalone BOTTOM ROLLER animation layer for the PAIR scroll in Fall. The FIRST image is the production top roller: match its exact horizontal parchment cylinder, dark wood axle, small aged brass finials, matte painterly texture and colour. The SECOND image is a style/composition reference ONLY: use ONLY option A in the LEFT column. Produce just one horizontal bottom roller with an attached small oxblood wax seal and two short hanging ochre cords at its centre, like option A. Genuine transparent RGBA background. Wide landscape 5:1 canvas, intended runtime 800x160. Roller spans x=4% to96%, cylinder is centred vertically in the upper half, seal hangs just below centre and cords reach the lower edge leaving safe transparent padding. No unrolled paper above or below the cylinder, no mountains, figures, scenery, cast shadow, text, lettering, digits, title, badges or UI. The wax seal may have a tiny neutral botanical embossing, no readable symbols. The whole object must fit with transparent margins. This is a standalone runtime layer, not a storyboard crop.",
+      "source_sha256": "4e7380a8b042b8eac5a3442772314a23ccb7b80a91d5f4a52327a18f1f2a2959",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/pair/roller-bottom.webp",
+        "size": [800, 240],
+        "format": "webp",
+        "quality": 90,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": true,
+        "trim_threshold": 10,
+        "sha256": "3244f2790a74afdb3ccc1f1ddbe48de85a3f5d22891a0a12841c166cc281a5f0"
+      }
+    },
+    {
+      "file": "pair-figure-left.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["../../artwork-provenance/pair-scroll-source-storyboard.png"],
+      "prompt": "Use case: illustration-story. Create a standalone production animation layer for PAIR ONLY in Fall, a medieval Spanish-deck card game. The attached storyboard is a reference ONLY: match OPTION A, the parchment scroll in the LEFT column. Do not use B or C. Matte painterly aged parchment, subdued brass, cool blue-gray mountain shadows, warm ivory; selective detail, no glossy bevels or excessive orange. Genuine transparent RGBA outside the requested object. No text, lettering, numbers, cards, points, player names, UI, background rectangle, shadow plane or watermark. The asset will be composited in code with separately generated layers and live Cinzel title. Do not produce a mockup or contact sheet. Asset: ONE waist-up hooded medieval male companion, occupying most of a portrait 2:3 canvas, intended runtime 480x720, fully isolated on transparency. The LEFT man from option A, facing RIGHT in clear three-quarter profile, looking toward another man's eyes at the same height. Mid-30s, short brown beard, hood lowered over forehead, muted brown hood and restrained oxblood cloak, simple round brass clasp on shoulder. His outer left shoulder and lower cloak included in frame; head has ample transparent margin. Feather ONLY lower torso into transparency with painterly brush edges, keep face and hood silhouette clear. No floor, scenery, parchment, frame, text or second person. Relaxed neutral respectful expression. Light comes softly from upper-left. Must face RIGHT.",
+      "source_sha256": "3d0c3186e0396488d017c3453861c2b9166887dc8820a6896317dd8500cc02bc",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/pair/figure-left.webp",
+        "size": [480, 720],
+        "format": "webp",
+        "quality": 90,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "89f40f3adb413a7e4e54e720376057b14425895b3ad19ca66c8431a693e65bb7"
+      }
+    },
+    {
+      "file": "pair-figure-right.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": [
+        "pair-figure-left.png",
+        "../../artwork-provenance/pair-scroll-source-storyboard.png"
+      ],
+      "prompt": "Use case: illustration-story. Create ONE standalone figure layer for the PAIR scroll in Fall. FIRST attached image is the LEFT companion production layer; match its exact matte painterly brushwork, hood and cloak materials, realistic understated proportions and soft illumination. SECOND image is composition reference ONLY, use the RIGHT-HAND MAN INSIDE OPTION A in the LEFT COLUMN of that storyboard. This new man must face LEFT toward the first man, not right. One waist-up hooded medieval male companion, fully isolated on genuine transparent RGBA, portrait 2:3 canvas intended runtime480x720. Slightly older distinct face, short dark beard, muted brown hood, slate-brown cloak with a subtle oxblood shoulder fold and a simple round muted brass clasp; equal social standing to the first companion. Clear left-facing three-quarter profile, eyes horizontal, calm respectful expression, no crown, rank insignia or different status. Include shoulders and chest with soft painterly feathering at the lower torso only; keep head and hood silhouette crisp and fully inside transparent margins. No second character, scenery, parchment, scroll, frame, cards, words, text, numbers, UI, shadow plane or watermark. Match the first man's relative head height and scale on the canvas to make them meet eye-to-eye in composition. This is an independently generated animation layer, not a crop from a mockup.",
+      "refinements": [
+        "Precise object edit / background removal. Edit FIRST image only. Preserve this right-hand companion exactly: same face, leftward gaze, hood, brass clasp, cloak, scale and placement. Remove ALL of the brown/gray radial haze and smoky background surrounding the figure. Output a clean isolated character with real transparent alpha immediately outside his hood and shoulders, like the clean isolation in the SECOND image. Do not remove fabric. Keep ONLY a small painterly feather at the bottom of his torso; no halo or fog around his head, no black background, no colour plane or scenery. The second image is a cutout-quality reference only, not an identity to copy. Keep portrait2:3 canvas and full silhouette. Do not add text, frames, glow or objects. This right-facing-on-screen figure must continue to face LEFT."
+      ],
+      "notes": "Final master is the background-removal refinement of the initially generated right figure, with the left figure as isolation reference. The intermediate output remains outside the approved tree.",
+      "source_sha256": "c6afbb42511659b573558e007ccf6bc3e3b47a1027d1551182febab677a3fca9",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/pair/figure-right.webp",
+        "size": [480, 720],
+        "format": "webp",
+        "quality": 90,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "65d96363097b038ac34913317bcf8d5c307573b9542d414eb23c12658a472607"
+      }
+    }
+  ],
+  "presentation_refinements": [
+    {
+      "date": "2026-11-30",
+      "reason": "Owner review: paper appeared below the descending roller; right figure was not seated naturally inside the painting.",
+      "changes": "No regenerated assets. A single GSAP-controlled roller offset drives both roller positions and a paper-height-corrected aperture. The right figure uses the same bounded layer as the left, with an inner-image eye-line adjustment; both figures receive a shared lower gradient mask to blend into the parchment."
+    },
+    {
+      "date": "2026-11-30",
+      "reason": "Owner review: the right companion appeared closer to the viewer than the left.",
+      "changes": "Runtime composition only: scale the right inner image to 88% around its lower origin and translate it upward 1% of its layer, matching head/shoulder size and eye line. Keep both entrance layers and their shared lower blend. Generated masters and exported artwork are unchanged."
+    },
+    {
+      "date": "2026-11-30",
+      "reason": "Owner review: reflect the left character placement onto the right and keep the characters present during roll-up.",
+      "changes": "Both entrance containers now mirror one another. Normalize the right source image to the reflected left eye line and shoulder-clasp height using upper-left-origin 90% scale, +1.5% horizontal and +6.5% vertical translation, superseding the prior 88% bottom-origin adjustment. Remove the pre-close character/title opacity fade: the paper aperture and rollers conceal them while closing. Existing generated assets and exports are unchanged."
+    }
+  ]
+}

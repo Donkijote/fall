@@ -10,7 +10,12 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { RULES } from "@/domain/constants/rules";
-import { ScoreAwardsPreview, TableBonusPreview, CleanTablePreview } from "@/modules/match";
+import {
+  ScoreAwardsPreview,
+  TableBonusPreview,
+  CleanTablePreview,
+  PairSingPreview,
+} from "@/modules/match";
 import { HOME_PATH } from "@/routes/Routes";
 
 import { createHowlerAudio } from "../adapters/audio/howlerAudio";
@@ -87,13 +92,13 @@ function createPreview(
 
 export function AnimationPlayground() {
   const [audio] = useState(createHowlerAudio);
-  const [study, setStudy] = useState<Study | "points">("card");
+  const [study, setStudy] = useState<Study | "points" | "sings">("card");
   const [selected, setSelected] = useState<PlaygroundExperiment>("flip");
   const [settings, setSettings] = useState(defaults);
   const [preview, setPreview] = useState(() => createPreview(audio, 0, settings.effect));
   const { lab } = preview;
   const state = useSyncExternalStore(lab.subscribe, lab.getState);
-  const lessons = study === "points" ? [] : lessonsByStudy[study];
+  const lessons = study === "points" || study === "sings" ? [] : lessonsByStudy[study];
 
   useEffect(() => () => audio.dispose(), [audio]);
 
@@ -139,9 +144,10 @@ export function AnimationPlayground() {
           value={study}
           onValueChange={(value) => {
             audio.stop();
-            const nextStudy = value as Study | "points";
+            const nextStudy = value as Study | "points" | "sings";
             setStudy(nextStudy);
-            if (nextStudy !== "points") setSelected(lessonsByStudy[nextStudy][0].experiment);
+            if (nextStudy !== "points" && nextStudy !== "sings")
+              setSelected(lessonsByStudy[nextStudy][0].experiment);
             setPreview((current) => createPreview(audio, current.revision + 1, settings.effect));
           }}
           className="gap-6"
@@ -157,9 +163,25 @@ export function AnimationPlayground() {
               </TabsTrigger>
             ))}
             <TabsTrigger value="points">Points</TabsTrigger>
+            <TabsTrigger value="sings">Sings</TabsTrigger>
           </TabsList>
           <TabsContent value={study} keepMounted>
-            {study === "points" ? (
+            {study === "sings" ? (
+              <Card>
+                <CardHeader>
+                  <CardTitle className="title-type font-normal">
+                    <h2>Pair declaration</h2>
+                  </CardTitle>
+                  <p className="text-sm text-muted-foreground">
+                    A parchment scroll opens beside the active player. Two companions emerge from
+                    its edges and meet face to face before the scroll rolls closed.
+                  </p>
+                </CardHeader>
+                <CardContent>
+                  <PairSingPreview />
+                </CardContent>
+              </Card>
+            ) : study === "points" ? (
               <Card>
                 <CardHeader>
                   <CardTitle className="title-type font-normal">

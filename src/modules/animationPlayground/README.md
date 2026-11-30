@@ -149,3 +149,24 @@ diamonds now use a brighter, larger GSAP burst and second twinkle around the coi
 recipient attribution remains available through the existing score announcement.
 
 Card skins (#132): the shared artwork provider and active-pack preloader use the selected complete card faces and back. The playground adds no paper, frame or type to those images.
+
+## Pair declaration study (#128)
+
+The Sings tab embeds the match module's public `PairSingPreview`. It implements
+only the owner-selected Pair scroll direction: vertical unfurl, two independent
+companions fading/sliding inward, live Pair title, reading hold and roll-up
+that conceals the still-visible illustration.
+The popup is positioned beside the active declaring seat, using actual measured
+seat bounds in duel, free-for-all and team layouts. It contains no player name,
+rank, cards or points. All four Pair variants share this presentation.
+
+The study preloads all five runtime layers before playback. Its format, seat,
+speed and reduced-motion controls reset the scene. Replay, reset and leaving
+Sings dispose the GSAP context; resize only remeasures placement. Reduced motion
+retains the open artwork and title without movement, then clears after a reading
+interval. Failed loads show a recoverable message with replay/reset available.
+This study owns no audio, game turns, awards or rule resolution.
+
+Artwork direction, prompt provenance and implementation boundaries live in
+[`docs/design/sings-celebration`](../../../docs/design/sings-celebration/README.md)
+and the [match module](../match/README.md#pair-declaration-study-128).

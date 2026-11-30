@@ -58,6 +58,22 @@ function open() {
 }
 
 describe("Animation playground", () => {
+  it("isolates the Pair declaration study and disposes it when leaving Sings", () => {
+    open();
+    fireEvent.click(screen.getByRole("tab", { name: "Sings" }));
+    expect(screen.getByRole("heading", { name: "Pair declaration" })).toBeVisible();
+    expect(screen.queryByLabelText("Scene state")).not.toBeInTheDocument();
+    expect(screen.queryByRole("spinbutton", { name: "Timeline speed" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Play / replay" }));
+    document
+      .querySelectorAll("[data-pair-stage] .hidden img")
+      .forEach((img) => fireEvent.load(img));
+    expect(document.querySelector("[data-pair-scroll]")).toHaveTextContent(/^Pair$/);
+    fireEvent.click(screen.getByRole("tab", { name: /^Card/ }));
+    expect(document.querySelector("[data-pair-stage]")).toBeNull();
+    expect(screen.getByLabelText("Scene state")).toBeVisible();
+  });
+
   it("isolates the shared points animation and resets or leaves an active flight", () => {
     open();
     fireEvent.click(screen.getByRole("tab", { name: "Points" }));

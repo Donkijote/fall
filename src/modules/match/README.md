@@ -1,5 +1,49 @@
 # Local Tavern match
 
+## Pair declaration study (#128)
+
+The public `PairSingPreview` entry point is used only by the animation
+playground's Sings tab. Supporting controls/stage live under
+`ui/components/previews`; reusable feature presentation lives under
+`ui/components/flow/sings`. `PairScroll` composes five standalone artwork layers
+and live Pair text. `pairScrollPlayback` owns the 4.45-second GSAP timeline and
+static reduced-motion interval; its caller reverts the context on cancellation.
+One GSAP-controlled roller offset also drives the paper aperture, converting
+between scroll and paper height so the paper cannot advance ahead of either
+roll. The figures share a feathered lower mask; the right figure's inner-image
+alignment is separate from its animated entrance.
+The component receives no player name, cards, rank or score. The surrounding
+board identifies the declaring seat through the existing active-seat marker.
+`application/pairPlacement` computes bounded placement beside measured seat
+rectangles; browser measurement and ResizeObserver stay in the UI adapter.
+
+The study deliberately introduces no live-match timing or scoring change.
+Standalone `domain/services/singDeclarations` helpers retain original evaluated
+hands for explicit declarations and once-only empty-hand settlement, reusing
+the same `bestHand` and `selectWinningSing` rules as the legacy resolver. They
+are groundwork, not a wired replacement for `localMatch` or `GameService`.
+`application/singPresentation` maps ten catalog entries to seven public families
+and constructs allowlisted declaration payloads; all Pair variants serialize
+identically. Selecting incorrect Sings and penalties remain deferred.
+
+`pairScrollPlayback.test.ts` covers ordering, inward movement, hold, close,
+reduced motion, speed and cancellation. `pairPlacement.test.ts` covers bounds
+and seat separation across supported landscape sizes. `PairSingPreview.test.tsx`
+covers preload, title-only content, Strict Mode, reset/replay, failed loads,
+reduced motion and disposal. The playground test covers entering and leaving
+the Sings study. Domain declaration and presentation tests cover deferred
+settlement and hidden Pair metadata separately.
+
+Artwork direction and reproducible exports are in
+[`docs/design/sings-celebration`](../../../docs/design/sings-celebration/README.md).
+The 54 focused tests and production build pass. Browser review on port 3000
+covered all ten supported landscape sizes, all seat positions across the three
+formats, light/dark themes, reduced motion, resize/reset and tab leave, with no
+page errors or retained scrolls. Full-issue gameplay/multiplayer acceptance
+criteria and native-device certification remain pending.
+
+## Live match
+
 Landscape presentation (#137): use the small landscape layout as the unprefixed Tailwind base and standard width breakpoints for larger layouts. There are no portrait layout branches or compact-orientation variants. See [the supported viewport policy](../../../docs/design/README.md#supported-viewport-policy) for verification targets. Orientation enforcement is deferred to #140; historical portrait reviews below do not imply current support.
 
 `index.ts` exports `MatchScreen` at `/game/:matchId`. The local table uses

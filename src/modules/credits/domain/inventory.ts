@@ -11,6 +11,7 @@ const evidencePages: Record<string, string> = {
   tavern: "docs/design/tavern-match/prompts.json",
   "clean-table-plaque": "docs/design/tavern-match/prompts.json",
   "matching-card-frame": "docs/design/tavern-match/prompts.json",
+  "pair-scroll": "docs/design/sings-celebration/prompts.json",
   archive: "docs/design/how-to-play/prompts.json",
   sings: "docs/design/sings-reference/prompts.json",
   controls: "src/components/README.md",
@@ -154,6 +155,18 @@ const artworkRecords: ArtworkRecord[] = [
       "Generated and approved 2026-11-23 using built-in image_gen; model ID is not exposed. The edit used the shipped brass frame, seat plaque and primary-button artwork as direct style references. Original prompt, final refinement, references, selected master and export: docs/design/tavern-match/prompts.json. The rejected first draft is not shipped. The same approved plaque is reused for perfect-table awards without a new generation. Provider-term review is separate and pending.",
     modifications:
       "Resized the selected standalone 1536 × 1024 master to 768 × 512 WebP at quality 87 with alpha quality 100; preserved the full composition and transparency without cropping, recoloring or painted labels.",
+  },
+  {
+    id: "pair-scroll",
+    name: "Pair declaration scroll and two companions",
+    creator: "Generated with OpenAI image_gen for Fall",
+    files: ["src/assets/sings-celebration/pair/*.webp"],
+    provenance: "generated",
+    licenseStatus: "provider-terms-pending",
+    evidence:
+      "Generated 2026-11-30 with built-in OpenAI image_gen; exact model ID was not exposed. The owner selected storyboard A for Pair and authorized separate layers and the unfurl/meeting/roll-up choreography, with only the Sing name. Final Pair artwork and playground motion were approved by the owner on 2026-11-30, including mirrored figure placement and roll-up without a character fade. Live-match adoption remains pending. Exact prompts, source references, right-figure background-removal refinement, master hashes and exports are recorded in docs/design/sings-celebration/prompts.json. Provider-term review remains separate and pending.",
+    modifications:
+      "Five independently generated standalone RGBA layers: parchment/landscape, upper roller, sealed lower roller and two companions. Runtime exports proportionally fit transparent 640×800, 800×120, 800×240 and 480×720 canvases as WebP quality 90, alpha quality 100. Only empty margins of standalone roller assets are trimmed; no illustration is cropped from a mockup. Figures and rollers are composed and animated with GSAP; the Pair title is live Cinzel text.",
   },
   {
     id: "matching-card-frame",
