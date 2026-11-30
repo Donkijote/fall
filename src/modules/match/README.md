@@ -627,3 +627,41 @@ knights, late smoke motion/fade, reduced motion, speed and cancellation.
 `SmallHouseSingPreview.test.tsx` covers Strict Mode, preloading, recoverable asset
 errors, replay/reset/unmount and title-only content. Generation and credits
 records belong to `docs/design/sings-celebration`.
+
+## Three of a Kind value studies (#128)
+
+Public `ThreeOfAKindSingPreview` selects between two independent UI scenes:
+`KindCounters`/`kindCountersPlayback` for five points and
+`KindHeraldry`/`kindHeraldryPlayback` for match-winning value. The shared `singStudies`
+UI registry has two study IDs for this one domain family: `three-of-a-kind` (4:3,
+360 px maximum) and `three-of-a-kind-match` (4:5, 320 px maximum). The authoritative
+catalog and public declaration family mapping remain unchanged. No ranks, suits,
+awards or result transitions are emitted by either preview; configured match wins
+still settle after all hands are empty. Live integration remains pending.
+
+The framework-independent `application/counterMotion` samples physical poses and
+owns the row-to-stack choreography. `adapters/three/sings/counterPhysics` bakes a
+repeatable Rapier drop with the Drop chip experiment's settings and frees its
+world/event queue. The lazy `CounterPhysicsCanvas` renders textured cylinders,
+wooden edges, brass rims and contact shadows against one seekable GSAP clock.
+`adapters/audio/counterClacks` synthesizes contact taps with live mute/volume
+preferences; the preview's `CounterAudioProvider` prepares audio on gestures and
+owns visibility and disposal. Cancellation stops pending cues and active voices.
+Reduced motion or renderer failure uses the original static counter image.
+
+The heraldic scene owns three shields, separately composed poles/standards,
+laurels behind the shield faces, masked face/border/laurel glints and small motes.
+One parent opacity tween fades the complete composition in place; standards stay
+unfurled and cloth keeps moving until transparent. Each scene uses one reverting
+GSAP context. Durations are 7.3/6.8 seconds, with static 2.5-second alternatives.
+Value changes unmount the previous host and reset controls; preloading/errors and
+measured seat placement remain owned by that host.
+
+Colocated tests verify the real Rapier trace, grounded contacts, nonintersecting
+stack geometry, sound lifecycle and preferences, timeline timing, whole-crest
+stationary exit, completion, reduced motion, speed and cancellation.
+`ThreeOfAKindSingPreview.test.tsx` verifies both values, Strict Mode, value-change
+cancellation, preload/error recovery, renderer fallback, replay/reset/unmount and
+reduced motion. Its SelectField test adapter isolates lifecycle wiring from Base
+UI pointer geometry; browser review uses the real control and WebGL renderer.
+Artwork and provenance belong to `docs/design/sings-celebration`.

@@ -1,6 +1,6 @@
 {
   "art_direction": "../art-direction.md",
-  "status": "The owner approved final Pair, Patrol, Watchtower, Register, Big House and Small House artwork and playground choreography on 2026-11-30. Small House approval includes smoke following the chimney through its full exit fade and warm lantern-lit tavern interiors. Three of a Kind has no adopted treatment. Live-match integration remains pending.",
+  "status": "The owner approved final Pair, Patrol, Watchtower, Register, Big House and Small House artwork and playground choreography on 2026-11-30. Both Three of a Kind concepts are approved for implementation: five-point wooden counters and match-winning heraldic shields/standards/laurels. Their independent runtime layers are adopted for playground review; final motion approval and live-match integration remain pending.",
   "source_reference": {
     "file": "../../artwork-provenance/pair-scroll-source-storyboard.png",
     "sha256": "09d5f1ff8d55b42627805895562b3a0bb3b77fa949c12582e7580d1887287668",
@@ -751,6 +751,163 @@
         "trim_empty_margin": false,
         "sha256": "76f7e48f264b6ae7cd5d492490afe99a385d7e8f8133789095b2713589bd2e67"
       }
+    },
+    {
+      "file": "three-kind-counters-storyboard.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "prompt": "Use case: stylized-concept.\nCreate ONE polished landscape 3:2 storyboard mockup for ONLY the FIVE-POINT THREE OF A KIND declaration in Fall, a painterly medieval Spanish-deck card game. Preview for owner approval, not a runtime asset.\nThe owner already approved a grand heraldic-shields/standards/laurel design for the MATCH-WINNING variation. This normal five-point variation MUST have a completely different subject, silhouette and motion, not a reduced copy of that design. Do not depict shields, banners, wreaths, laurels, crowns or heraldry.\nNEW CONCEPT: \"Three matching tavern counters\". Three identical chunky hand-carved dark oak gaming counters, round wooden disks with shallow bevelled edges, slightly irregular handcrafted texture, fine worn brass rings around their rims, and the SAME simple carved interlocking-knot mark in each face. No oak-leaf emblem. No digits, pips, card suits, actual cards or score symbols. These are illustrated game counters, not UI buttons or seals. Their identical appearance expresses matching rank without revealing actual player cards. Tactile playful low-key tavern-table moment rather than a victory emblem.\nTop two thirds: large beautiful hero composition, three equally sized counters settled in a clean horizontal row on a dark oak table, viewed in shallow three-quarter perspective so their thick rims and softly lit carved faces are readable. Small restrained contact shadows and a faint trail of table dust. Keep the disk faces upright toward the viewer enough to read matching knot marks. Same design and visible size for all three; no central elevated hero counter, no fan-shaped heraldic grouping. Calm cool shadows, warm wood, quiet muted brass highlights. Plenty of space around the three small objects. Live-looking Cinzel REGULAR serif title \"THREE OF A KIND\" below, two lines if needed. No points badge. Review-only top heading \"FIVE-POINT VALUE · THE TAVERN COUNTERS\".\nBottom third: FOUR consistent chronological storyboard thumbnails of the SAME objects with thin arrows and captions: \"Roll in\", \"Settle\", \"Hold\", \"Gather\".\nRoll in: three wooden counters enter across the table from different nearby directions, each briefly tilted on its thick edge; tiny curved arrows explain a gentle short spin, not flying coins.\nSettle: counters rock once and settle face-up into their neat row, with subtle dust at contact.\nHold: matching knot faces clear, title THREE OF A KIND below, no glow beams or grand celebration.\nGather: counters slide inward into a small tidy overlapping stack, then fade downward together; small inward arrows.\nStyle: refined matte hand-painted medieval game illustration, believable oak grain and aged brass, broad value groups with selective detail. Avoid gold wash, cartoon, glossy casino chips, plastic, modern printed tokens, wax seals, parchment, buildings, characters, fireworks, magic, UI frames or other Sing treatments. Not a contact sheet of alternative concepts: one five-point design and its sequence only. No player name, readable numbers, value badge, scoreboard or actual award. Consistent camera, scale and materials in every frame.",
+      "references": [],
+      "source_sha256": "fc3b8be89a9e74b3bf0697fc03795a13e9c815f441d3e5f2445612cb1d1863ea",
+      "role": "Owner-approved five-point counter composition/choreography reference only; never cropped or imported at runtime."
+    },
+    {
+      "file": "three-kind-counter.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["three-kind-counters-storyboard.png"],
+      "reference_role": "Approved counter composition/materials only. Independent standalone layer.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Matte painterly believable materials: cool shadows, aged oak, ivory, restrained aged brass and muted oxblood accents, no orange wash or glossy fantasy styling. Use case: illustration-story. ONE standalone production animation layer, NOT a mockup, contact sheet, atlas or crop. The attached approved storyboard is a style/composition reference ONLY. Genuine transparent RGBA outside the requested object; include entire silhouette with narrow transparent padding. No table/backdrop, title, caption, points, player name, card ranks, suits, UI or watermark. Only ONE thick round hand-carved dark oak gaming counter with worn thin brass ring around its rim and a simple carved interlocking-knot mark on its face. Square1:1 canvas. Match one counter from the hero: shallow three-quarter view with face nearly round but slightly foreshortened, thick wooden lower edge visible, soft upper-left light. Counter occupies central85% of canvas, isolated fully on alpha, no cast shadow plane or dust. No second counter, heraldic shield, leaf emblem, wax seal, lettering or digits. Single complete object will be reused three times and animated rolling/settling in code.",
+      "source_sha256": "546aae3c83772a84409bca78c463c530f71fbbbe261fc6c3b713d027445f1974",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/three-of-a-kind/counter.webp",
+        "size": [512, 512],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "99e7dccec9c73c6bdfeee8a00d71ad137cfd348affa9bc21951f61fd79de6668"
+      }
+    },
+    {
+      "file": "three-kind-shield.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["../../artwork-provenance/three-kind-match-source-storyboard.png"],
+      "reference_role": "Approved RIGHT match-winning column only, not the rejected left treatment. Independent standalone layer, not a crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Matte painterly believable materials: cool shadows, aged oak, ivory, restrained aged brass and muted oxblood accents, no orange wash or glossy fantasy styling. Use case: illustration-story. ONE standalone production animation layer, NOT a mockup, contact sheet, atlas or crop. The attached approved storyboard is a style/composition reference ONLY. Genuine transparent RGBA outside the requested object; include entire silhouette with narrow transparent padding. No table/backdrop, title, caption, points, player name, card ranks, suits, UI or watermark. Use ONLY the RIGHT column's approved match-winning treatment as reference. Only ONE upright medieval kite shield, viewed straight-on, portrait3:4 canvas. Oxblood worn leather/enamel face over dark oak, restrained aged brass rim with small rivets, same neutral embossed oak-leaf sprig crest as hero. Nearly symmetric curved top and pointed lower tip. Entire shield x8%..92%, y5%..95%. No angle/tilt baked in, second shield, glint, glow, banner, laurel, pole, caption, digits or card suits. One complete isolated shield will be reused three times in a shallow fan.",
+      "source_sha256": "5adc5ccc6c62feef3480f399ee56c768703b276691e55670a2357d4f840da202",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/three-of-a-kind/shield.webp",
+        "size": [384, 512],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "6df025f1af5597b45b28949015d806369256862b528e951bcdcd620eefb27ae8"
+      }
+    },
+    {
+      "file": "three-kind-standard.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["../../artwork-provenance/three-kind-match-source-storyboard.png"],
+      "reference_role": "Approved RIGHT match-winning column only, not the rejected left treatment. Independent standalone layer, not a crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Matte painterly believable materials: cool shadows, aged oak, ivory, restrained aged brass and muted oxblood accents, no orange wash or glossy fantasy styling. Use case: illustration-story. ONE standalone production animation layer, NOT a mockup, contact sheet, atlas or crop. The attached approved storyboard is a style/composition reference ONLY. Genuine transparent RGBA outside the requested object; include entire silhouette with narrow transparent padding. No table/backdrop, title, caption, points, player name, card ranks, suits, UI or watermark. Use ONLY the RIGHT column's approved match-winning treatment as reference. Only ONE long hanging deep oxblood cloth standard/banner, portrait3:5 canvas, near straight-on. Full width top seam x10%..90% at y5%, long soft vertical folds down to a shallow pointed trailing hem around y94%; tiny plain hanging loops along top are allowed. Plain unmarked cloth, aged brass stitching at edges, restrained matte highlights. No pole or rod, shields, leaf crest, laurel, stone, words or scenery. Fully isolated alpha. It will hang below a separately generated horizontal pole and gently stir in code.",
+      "source_sha256": "1dab22f3c0cd619023be14fdfa2e82359d3fc5c197454b1701a91797886d29fd",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/three-of-a-kind/standard.webp",
+        "size": [384, 640],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "fill",
+        "transparent_padding": false,
+        "trim_empty_margin": true,
+        "sha256": "9ccff297ac5b61aad4c14a2fa000d42b2931c97c9515d3abf74db710e3b0125f",
+        "trim_threshold": 10
+      },
+      "refinements": [
+        {
+          "method": "recorded",
+          "provider": "OpenAI image_gen (built-in)",
+          "model": "Not exposed by the tool",
+          "generated_on": "2026-11-30",
+          "references": ["../../artwork-provenance/three-kind-standard-pre-clean.png"],
+          "prompt": "Edit this SINGLE standalone cloth standard layer for Fall. Preserve the exact existing oxblood banner, its full shape, hanging loops, folds, brass edge stitching, color, size, camera and placement. Remove ONLY the entire brown/black blurry background haze and cast-shadow surround outside the cloth silhouette. Every pixel outside the actual cloth and loops must be genuine fully transparent alpha; no soft brown halo or rectangle whatsoever. Do not remove any cloth, crop the object or introduce new objects, lighting, text or markings. The banner edges should remain clean and naturally antialiased against transparency. This is a production transparent cutout, not a mockup.",
+          "source_sha256": "bc4e439ef0d235304ce96dbdbe65a74cd32869b923e8e5ab1e4599f2cb55cdfa",
+          "output_sha256": "1dab22f3c0cd619023be14fdfa2e82359d3fc5c197454b1701a91797886d29fd"
+        }
+      ]
+    },
+    {
+      "file": "three-kind-pole.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["../../artwork-provenance/three-kind-match-source-storyboard.png"],
+      "reference_role": "Approved RIGHT match-winning column only, not the rejected left treatment. Independent standalone layer, not a crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Matte painterly believable materials: cool shadows, aged oak, ivory, restrained aged brass and muted oxblood accents, no orange wash or glossy fantasy styling. Use case: illustration-story. ONE standalone production animation layer, NOT a mockup, contact sheet, atlas or crop. The attached approved storyboard is a style/composition reference ONLY. Genuine transparent RGBA outside the requested object; include entire silhouette with narrow transparent padding. No table/backdrop, title, caption, points, player name, card ranks, suits, UI or watermark. Use ONLY the RIGHT column's approved match-winning treatment as reference. Only ONE horizontal dark oak standard pole with small aged-brass spearhead finials at BOTH ends. Very wide shallow 6.4:1 canvas. Perfectly horizontal front-on rod, central90% of canvas with transparent margins. No cloth, banner, ribbons, shield, wreath, glow, text or other object. Standalone complete horizontal pole, matching the banner rods in right hero.",
+      "source_sha256": "e342b6a8e6f92515ad5ccc9a13d051bb0acc061c40ab0090486fdaf5ff7717c7",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/three-of-a-kind/pole.webp",
+        "size": [512, 80],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": true,
+        "trim_threshold": 10,
+        "sha256": "384b5168cebc97dd2832029fe2580b3fe1703692d27a881ee4e9aafc99b477d7"
+      }
+    },
+    {
+      "file": "three-kind-laurel.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["../../artwork-provenance/three-kind-match-source-storyboard.png"],
+      "reference_role": "Approved RIGHT match-winning column only, not the rejected left treatment. Independent standalone layer, not a crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Matte painterly believable materials: cool shadows, aged oak, ivory, restrained aged brass and muted oxblood accents, no orange wash or glossy fantasy styling. Use case: illustration-story. ONE standalone production animation layer, NOT a mockup, contact sheet, atlas or crop. The attached approved storyboard is a style/composition reference ONLY. Genuine transparent RGBA outside the requested object; include entire silhouette with narrow transparent padding. No table/backdrop, title, caption, points, player name, card ranks, suits, UI or watermark. Use ONLY the RIGHT column's approved match-winning treatment as reference. Only ONE LEFT HALF of a substantial aged-brass LAUREL wreath, portrait1:2 canvas. Curved botanical branch starts at x88%,y94% bottom-right and bows left toward x15%,y62%, ending at x28%,y6% near top-left. Many layered pointed laurel leaves, broad natural tapered silhouette, restrained matte brass highlights and cool crevice shadows, not glossy saturated gold. This is the LEFT branch only, open space on its right for the three shields; one complete isolated branch, no right branch, full wreath, ribbon, crown, shield, cloth, text or background. Will be mirrored in code for right half.",
+      "source_sha256": "9eafdd374cfcee3ba6ccbf804c7f26621e510829186b07d0defb6c67f140992e",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/three-of-a-kind/laurel.webp",
+        "size": [384, 768],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "9010bac398435254230e82974eb52461d9c084dfe4942dd8eeaf612aadf0f729"
+      }
+    },
+    {
+      "file": "three-kind-counter-top.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["three-kind-counter.png"],
+      "reference_role": "Original approved counter material/knot reference only; independently generated orthographic top texture for physical 3D cylinder, not a crop.",
+      "prompt": "Create ONE standalone production top-face texture for a 3D wooden gaming counter in Fall. The attached counter is a material and carved-knot identity reference ONLY. Reconstruct the SAME dark aged oak face, fine restrained brass perimeter ring and carved interlocking-knot mark viewed EXACTLY straight down / orthographic top view, perfectly circular, centered in a square 1:1 canvas intended 512×512. The disk face occupies x3%..97%, y3%..97%; actual fully transparent RGBA outside the circle. No perspective foreshortening, thickness, side wall, tabletop, cast shadow, halo or other object. Preserve believable matte painterly wood grain and shallow carved knot; gentle neutral illumination suitable for additional real-time lighting. No text, numbers, pips, card suits, UI or watermark. This is a new independent runtime texture, not a crop from a mockup. The texture will be mapped onto a physical 3D cylinder so it can visibly tumble, roll, land and stack.",
+      "source_sha256": "3c5d577587f9cf614833626dec81228f86e506883c025a633f1428899718b2af",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/three-of-a-kind/counter-top.webp",
+        "size": [512, 512],
+        "format": "webp",
+        "quality": 90,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "6d35223cef6881311887ef0901e9ef2df0f2fc1ad0c793dc048ac8489d848688"
+      }
     }
   ],
   "presentation_refinements": [
@@ -808,6 +965,23 @@
       "date": "2026-11-30",
       "reason": "Owner review: smoke floated above the retreating house; restore the warm tavern-room detail behind the knights from the approved mockup.",
       "changes": "Generate one standalone square tavern interior with timber beams, lit hanging lantern, shelf and distant candle; reuse behind both stationary knights inside the existing window masks. Replace the flat dark window background. Place lodge and smoke under one GSAP-translated parent, expressing smoke anchoring in lodge coordinates. Synchronize lodge and smoke fade completion at 6.9 seconds. Independent smoke growth/lean continues through full transparency, with static reduced motion retained."
+    },
+    {
+      "date": "2026-11-30",
+      "reason": "Owner requested convincing Drop chip-like counter physics, clear laurels, brighter shield borders and one stationary fade for the complete match-value crest.",
+      "changes": "Reuse Drop chip Rapier settings in a match-owned adapter; sample real cylinder drops with contact-triggered procedural clacks and play through one GSAP clock in a lazy R3F canvas. Independently generate an orthographic counter top; keep original raster for reduced motion and renderer fallback. Align the row, lift and drop separate counters into a nonintersecting three-high stack, then slide the stack away. Move laurels behind shield faces and add repeated masked border/laurel shines. Replace folding/downward heraldic exit with one parent opacity fade; keep cloth moving through transparency. No gameplay award or winner-screen integration change."
+    }
+  ],
+  "three_kind_source_references": [
+    {
+      "file": "../../artwork-provenance/three-kind-match-source-storyboard.png",
+      "sha256": "5a0320ccfce51a524f69d55e5f96da4eec8a2420d3a7ca6133445f319b46b844",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "method": "recorded",
+      "prompt": "Use case: stylized-concept.\nCreate ONE polished landscape 3:2 two-column storyboard mockup for THREE OF A KIND in Fall, a painterly medieval Spanish-deck card game. This is a draft for owner review, not runtime artwork.\nThe user requires TWO public animation variations depending on the match setting: a normal five-point combination, and a combination with match-winning value. Both are declarations and do NOT actually award points or end the match at declaration. Those results resolve at end of deal.\nDesign ONE shared visual idea with two levels of ceremony: THREE MATCHING HERALDIC SHIELDS joining together. Grounded medieval illustration, clear painterly silhouettes, detailed but restrained matte brass, worn dark oak and muted oxblood enamel. Each shield has the SAME neutral embossed oak-leaf crest. These are decorative shields, not actual card faces: no card suits, rank numerals, strength or score labels on them. No people.\nLayout: two balanced columns with large hero artwork in the top two thirds, and a short four-frame chronological storyboard underneath each hero. Dark quiet tavern oak backdrop. Review-only headings above the columns: left \"FIVE-POINT VALUE\", right \"MATCH-WINNING VALUE\". These headings are design annotations, not labels in the actual game animation.\nLEFT: three matching compact worn medieval kite shields in a shallow symmetrical fan, central shield forward, side shields slightly behind, all same size and same oak-leaf crest, simple muted brass edging and believable leather/wood materials. A small restrained glint marks them locking into their joined formation, no large banner, crown or laurel. Below artwork only the live-looking Cinzel REGULAR serif title \"THREE OF A KIND\", split across two lines if needed. No points badge.\nLeft storyboard captions: \"Gather\" → \"Lock\" → \"Hold\" → \"Withdraw\". Three shields converge gently, lock into the matching formation, hold briefly, then separate/fade downward. Tiny arrows to explain movement.\nRIGHT: the SAME three shield designs, slightly larger and more ceremonially presented. Two tall deep oxblood cloth standards unfurl behind them, a substantial aged-brass laurel wreath grows around their sides, and a modest warm highlight travels around the completed heraldic crest. A few faint warm dust motes, no fireworks. The shields and neutral leaf emblems are still unmistakably the same three-of-a-kind motif. Beneath the artwork the SAME live-looking title \"THREE OF A KIND\", no 'Victory' wording, player names, points, numeric ranks or actual result announcement. No crowns resembling extra rank symbols.\nRight storyboard captions: \"Gather\" → \"Unfurl\" → \"Hold\" → \"Close\". Shields join, the standards unfurl and laurel is revealed, the completed crest holds with softly moving cloth, then standards fold away and shields descend/fade together. No game-over screen or scoreboard.\nThe right should feel like a grander declaration with more space and richer motion, the left like a concise scoring declaration. Avoid a generic parchment frame, ledger, building, window, scroll, wax seal, UI card, mockup crop, glossy gold, orange wash, magic beams or another Sing. Keep the two shield motifs consistent. Wide enough spacing to inspect both modes, readable restrained annotation typography. One mockup comparing the two requested variations, not multiple unrelated design proposals.",
+      "role": "Source evidence only. Owner approved RIGHT match-winning column only; LEFT five-point shield concept rejected and unused. No storyboard crop is used at runtime."
     }
   ]
 }

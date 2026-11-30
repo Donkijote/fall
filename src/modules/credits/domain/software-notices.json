@@ -15,6 +15,10 @@
       "version": "0.5.0"
     },
     {
+      "name": "@dimforge/rapier3d-compat",
+      "version": "0.19.2"
+    },
+    {
       "name": "@floating-ui/core",
       "version": "1.8.0"
     },
@@ -41,6 +45,10 @@
     {
       "name": "@react-three/fiber",
       "version": "9.8.2"
+    },
+    {
+      "name": "@react-three/rapier",
+      "version": "2.2.0"
     },
     {
       "name": "@tauri-apps/api",
@@ -109,6 +117,10 @@
     {
       "name": "three",
       "version": "0.187.0"
+    },
+    {
+      "name": "three-stdlib",
+      "version": "2.36.1"
     },
     {
       "name": "three.quarks",
@@ -213,6 +225,23 @@
           "text": "MIT License\n\nCopyright (c) 2019 Material-UI SAS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
         }
       ]
+    },
+    {
+      "id": "@dimforge/rapier3d-compat@0.19.2",
+      "name": "@dimforge/rapier3d-compat",
+      "versions": [
+        "0.19.2"
+      ],
+      "includedBy": [
+        "production JavaScript chunks"
+      ],
+      "creator": "See the retained copyright notices.",
+      "source": "https://rapier.rs",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://spdx.org/licenses/Apache-2.0.html",
+      "noticeStatus": "upstream-review-pending",
+      "modifications": "Used as an installed dependency; Fall does not edit the upstream package sources.",
+      "notices": []
     },
     {
       "id": "@floating-ui/core@1.8.0",
@@ -354,6 +383,23 @@
       "source": "https://github.com/pmndrs/react-three-fiber#readme",
       "license": "MIT",
       "licenseUrl": "https://spdx.org/licenses/MIT.html",
+      "noticeStatus": "upstream-review-pending",
+      "modifications": "Used as an installed dependency; Fall does not edit the upstream package sources.",
+      "notices": []
+    },
+    {
+      "id": "@react-three/rapier@2.2.0",
+      "name": "@react-three/rapier",
+      "versions": [
+        "2.2.0"
+      ],
+      "includedBy": [
+        "production JavaScript chunks"
+      ],
+      "creator": "See the retained copyright notices.",
+      "source": "https://github.com/pmndrs/react-three-rapier/tree/master#readme",
+      "license": "Unknown",
+      "licenseUrl": "",
       "noticeStatus": "upstream-review-pending",
       "modifications": "Used as an installed dependency; Fall does not edit the upstream package sources.",
       "notices": []
@@ -772,6 +818,28 @@
         {
           "file": "0.187.0/LICENSE",
           "text": "The MIT License\n\nCopyright © 2010-2026 three.js authors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in\nall copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN\nTHE SOFTWARE."
+        }
+      ]
+    },
+    {
+      "id": "three-stdlib@2.36.1",
+      "name": "three-stdlib",
+      "versions": [
+        "2.36.1"
+      ],
+      "includedBy": [
+        "production JavaScript chunks"
+      ],
+      "creator": "Paul Henschel",
+      "source": "https://github.com/pmndrs/three-stdlib",
+      "license": "MIT",
+      "licenseUrl": "https://spdx.org/licenses/MIT.html",
+      "noticeStatus": "packaged-notices-retained",
+      "modifications": "Used as an installed dependency; Fall does not edit the upstream package sources.",
+      "notices": [
+        {
+          "file": "2.36.1/LICENSE",
+          "text": "MIT License\n\nCopyright (c) 2021-2023 Poimandres\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
         }
       ]
     },

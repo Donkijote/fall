@@ -17,6 +17,8 @@ const evidencePages: Record<string, string> = {
   "register-board": "docs/design/sings-celebration/prompts.json",
   "big-house-manor": "docs/design/sings-celebration/prompts.json",
   "small-house-lodge": "docs/design/sings-celebration/prompts.json",
+  "three-kind-counters": "docs/design/sings-celebration/prompts.json",
+  "three-kind-heraldry": "docs/design/sings-celebration/prompts.json",
   archive: "docs/design/how-to-play/prompts.json",
   sings: "docs/design/sings-reference/prompts.json",
   controls: "src/components/README.md",
@@ -232,6 +234,38 @@ const artworkRecords: ArtworkRecord[] = [
       "Generated 2026-11-30 with built-in OpenAI image_gen; exact model ID not exposed. The owner approved Small House's knight-lodge storyboard before runtime generation: stationary knights revealed by window shutters, warm light and drifting chimney smoke. Six independent standalone layers use that storyboard as a reference, including a warm lantern-lit tavern interior added after owner review. Exact prompts, reference roles, source/export hashes and settings are recorded in docs/design/sings-celebration/prompts.json. The owner approved final Small House artwork and motion on 2026-11-30, including smoke following the chimney and lantern-lit tavern interiors. Live integration and separate provider-term review remain pending.",
     modifications:
       "Complete independent masters exported as transparent WebP at quality 88 and alpha quality 100: lodge 1024×640, shutter 256×512, knights 512×512 each, smoke 256×512 and an opaque tavern interior at 512×512. Only the standalone shutter's empty alpha margin is trimmed and its full silhouette normalized to the hinged frame; other exports proportionally fit transparent canvases. No storyboard crops. One shutter leaf is mirrored for four hinges. GSAP animates shutters, window light, live title, downward lodge fade and two smoke wisps that continue moving through their complete exit fade. Knight figures stay stationary. Owner refinement: window interiors show timber beams, a lantern and distant candle; smoke inherits the lodge’s shared translation and both finish fading together.",
+  },
+  {
+    id: "three-kind-counters",
+    name: "Three of a Kind wooden tavern counter",
+    creator: "Generated with OpenAI image_gen for Fall",
+    files: [
+      "src/assets/sings-celebration/three-of-a-kind/counter.webp",
+      "src/assets/sings-celebration/three-of-a-kind/counter-top.webp",
+    ],
+    provenance: "generated",
+    licenseStatus: "provider-terms-pending",
+    evidence:
+      "Generated 2026-11-30 with built-in OpenAI image_gen; exact model ID not exposed. The owner rejected a smaller version of the heraldic treatment for five points, then approved the separate wooden-counter storyboard before implementation. An independently generated counter supplies the static fallback; a separate orthographic top-face generation supplies the three rendered cylinders. Exact prompt, approved storyboard reference, source/export hashes and settings are in docs/design/sings-celebration/prompts.json. Final motion review, live integration and separate provider-term review remain pending.",
+    modifications:
+      "Complete standalone masters proportionally fitted to transparent 512×512 WebP with alpha quality 100: original counter quality 88, top-face quality 90. No mockup crops. R3F cylinders reuse the top texture with procedural wooden side grain and brass rim geometry. A Rapier drop trace supplies rolling, bouncing and floor contacts; one GSAP clock drives the trace, row alignment, three-counter stack and shared sliding exit. Procedural Web Audio clacks accompany contacts and stack landings; no external sound asset. The Sing title is live Cinzel text. No actual card ranks, suits or points are painted or awarded.",
+  },
+  {
+    id: "three-kind-heraldry",
+    name: "Three of a Kind match-value shields, standards and laurels",
+    creator: "Generated with OpenAI image_gen for Fall",
+    files: [
+      "src/assets/sings-celebration/three-of-a-kind/shield.webp",
+      "src/assets/sings-celebration/three-of-a-kind/standard.webp",
+      "src/assets/sings-celebration/three-of-a-kind/pole.webp",
+      "src/assets/sings-celebration/three-of-a-kind/laurel.webp",
+    ],
+    provenance: "generated",
+    licenseStatus: "provider-terms-pending",
+    evidence:
+      "Generated 2026-11-30 with built-in OpenAI image_gen; exact model ID not exposed. The owner approved only the right match-winning column of the initial storyboard; its left five-point shield concept is rejected and unused. Four standalone layers were independently generated: matching shield, cloth standard, pole and left laurel branch. The cloth received a separate image_gen alpha-cleanup edit. Exact generation/edit prompts, reference roles, source/export hashes and settings are in docs/design/sings-celebration/prompts.json. Final motion review, live integration and separate provider-term review remain pending.",
+    modifications:
+      "Transparent WebP at quality 88 and alpha quality 100: shield 384×512, cloth 384×640, pole 512×80 and laurel 384×768. Only empty alpha margin is trimmed from pole and cloth; the cloth silhouette is normalized to its hanging frame, while other full masters fit proportionally. No storyboard crops. Reuse shield three times and mirror laurel for the right side. GSAP composes unfurling/stirring cloth, laurels behind the shields, repeated masked face/border/laurel shines and DOM motes. The entire composition fades together in place with cloth still moving; no folding or downward exit. Live Cinzel title only; no match result is awarded by the preview.",
   },
   {
     id: "matching-card-frame",

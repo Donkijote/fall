@@ -267,11 +267,13 @@ tables. These are browser checks, not native-device certification.
 
 ## Shared study hosting
 
-Pair, Patrol, Watchtower, Register, Big House and Small House retain separate illustration components and choreography. Their
+All seven Sing families retain their own illustration components and choreography.
+Three of a Kind has separate counter and heraldic value treatments. Their
 format/seat/speed/reduced-motion controls, preload/error handling, table seats,
 measurement and disposal are shared under the match module's
 `ui/components/previews/sings`. `singPlacement` accepts each illustration's
-aspect ratio; Pair and Watchtower use 4:5 compositions, while Patrol, Register, Big House and Small House use 4:3. The playground
+aspect ratio; Pair, Watchtower and match-value Three of a Kind use 4:5 compositions;
+the remaining studies use 4:3. The playground
 owns the Sing selector and imports the previews through the match public entry
 point. No feature presentation is promoted into shared core primitives.
 
@@ -468,3 +470,64 @@ lodge and smoke fade completion at 6.9 seconds so no plume remains after the hou
 Seven targeted playback/lifecycle tests pass. Desktop/phone browser samples at
 6.1, 6.35, 6.65 and 6.85 seconds confirm both smoke bases follow exactly the same
 vertical travel as the chimney while their motion and opacity fades continue.
+
+## Three of a Kind: two value treatments (2026-11-30)
+
+The owner approved two distinct directions, then authorized both implementations:
+
+- **Five points:** [three carved tavern counters](three-kind-counters-storyboard.png)
+  tumble onto the table with physical bounces and wooden clacks, align into a row,
+  then lift and drop into a three-counter stack before sliding away together.
+- **Match-winning value:** three matching oak-leaf shields gather, two oxblood
+  standards unfurl behind them, and substantial brass laurels reveal around the
+  sides. Laurels sit behind the shields, leaving their faces clear. Moving cloth,
+  repeated masked shield-border and laurel shines, and small motes add emphasis.
+  The entire composition and title fade together in place; cloth continues moving
+  throughout. This owner refinement supersedes the storyboard's folding exit.
+
+The owner approved only the **right** column of the
+[source storyboard](../../artwork-provenance/three-kind-match-source-storyboard.png).
+Its left five-point shield treatment was rejected and is unused. That sheet is
+source evidence outside the approved feature folder; no panel is cropped for
+runtime use. The independently approved counter storyboard replaces the rejected
+five-point idea. Exact generation prompts are recorded in [the manifest](prompts.json).
+
+Both scenes display only live Cinzel **Three of a Kind**, without actual ranks,
+suits, score badges or player names. Value selection is a playground setting.
+Every award, including a configured match win, still resolves at the end of the
+deal when all hands are empty. These studies do not trigger a result screen.
+
+Six standalone images were generated: a counter, an orthographic counter top,
+a shield, a cloth standard, a pole and a left laurel branch. Masters are
+`three-kind-*.png`; runtime exports live under
+`src/assets/sings-celebration/three-of-a-kind`. The counter top supplies the 3D
+faces; the original counter is retained for static fallback. Cloth received a
+separate alpha-cleanup edit and empty-margin normalization to meet the pole.
+Other images fit their runtime canvases proportionally. No mockup crops or
+painted labels are used. Credits retain separate provider-term review pending.
+
+In Animation playground → Sings → Three of a Kind, **Combination value** selects
+Five points or Match-winning value. Counter playback lasts 7.3 seconds at 1×;
+heraldic playback lasts 6.8 seconds. Both have a static 2.5-second reduced-motion
+hold. Renderer failure also falls back to the static counter illustration.
+The shared host owns preload/errors, format/seat/speed controls, measured
+placement, replay/reset and cancellation. Final owner motion review and live-game
+integration remain pending.
+
+The counter adapter reuses the Drop chip experiment's Rapier gravity, restitution,
+friction and damping. It samples a real three-cylinder drop at 120 Hz, frees the
+physics world, then plays its repeatable trace through a lazy R3F canvas using one
+GSAP clock. The authored row-to-stack phase has separate lifts and gravity-shaped
+landings, with no intersecting counters. Actual floor contacts and stack landings
+trigger short procedural wooden clacks. Sound respects mute, volume and document
+visibility, stops on cancellation, and disposes with the preview. No external
+sound assets are introduced.
+
+Verification covers real physics contacts, nonintersecting stacking, audio mute/
+volume/disposal, both timelines, static fallback, preview lifecycle and the prior
+Sing regression suite. Browser review uses the real shared SelectField and WebGL,
+both values at all ten supported landscape sizes, formats/seats, themes, reduced
+motion, speed, reset/resize and keyboard selection. Additional desktop/phone
+checks inspect the tumble, row and stack, sound cancellation, shield spacing,
+border shines and the stationary parent fade. Native-device certification and
+live-match integration remain outside this playground iteration.

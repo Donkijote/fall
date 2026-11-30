@@ -1,4 +1,6 @@
 import { BigHouseReveal, bigHouseArtwork } from "../../flow/sings/BigHouseReveal";
+import { KindCounters, kindCountersArtwork } from "../../flow/sings/KindCounters";
+import { KindHeraldry, kindHeraldryArtwork } from "../../flow/sings/KindHeraldry";
 import { PairScroll, pairScrollArtwork } from "../../flow/sings/PairScroll";
 import { PatrolMarch, patrolArtwork } from "../../flow/sings/PatrolMarch";
 import { RegisterBoard, registerArtwork } from "../../flow/sings/RegisterBoard";
@@ -6,6 +8,20 @@ import { SmallHouseReveal, smallHouseArtwork } from "../../flow/sings/SmallHouse
 import { WatchtowerReveal, watchtowerArtwork } from "../../flow/sings/WatchtowerReveal";
 
 export const singStudies = {
+  "three-of-a-kind": {
+    name: "Three of a Kind",
+    Scene: KindCounters,
+    artwork: kindCountersArtwork,
+    aspectRatio: 4 / 3,
+    maxWidth: 360,
+  },
+  "three-of-a-kind-match": {
+    name: "Three of a Kind",
+    Scene: KindHeraldry,
+    artwork: kindHeraldryArtwork,
+    aspectRatio: 0.8,
+    maxWidth: 320,
+  },
   "small-house": {
     name: "Small House",
     Scene: SmallHouseReveal,

@@ -9,9 +9,16 @@ import {
   RegisterSingPreview,
   BigHouseSingPreview,
   SmallHouseSingPreview,
+  ThreeOfAKindSingPreview,
 } from "@/modules/match";
 
 const studies = {
+  "three-of-a-kind": {
+    name: "Three of a Kind",
+    Preview: ThreeOfAKindSingPreview,
+    description:
+      "Choose five points for matching wooden counters that roll, settle and gather into a stack, or match-winning value for shields, unfurling standards and a laurel flourish. Both declare the Sing; awards resolve at the end of the deal.",
+  },
   "small-house": {
     name: "Small House",
     Preview: SmallHouseSingPreview,
@@ -49,7 +56,15 @@ const studies = {
       "A stone tower emerges through low mist. Its lookout lantern sweeps the scene, a pennant stirs, and the tower recedes into the mist.",
   },
 };
-const choices = ["pair", "patrol", "watchtower", "register", "big-house", "small-house"] as const;
+const choices = [
+  "pair",
+  "patrol",
+  "watchtower",
+  "register",
+  "big-house",
+  "small-house",
+  "three-of-a-kind",
+] as const;
 
 export function SingStudies() {
   const [selected, setSelected] = useState<keyof typeof studies>("pair");

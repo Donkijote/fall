@@ -245,3 +245,20 @@ placement support all formats. Reduced motion holds a static open lodge.
 Design references, standalone artwork, exact prompts and credits are recorded in
 `docs/design/sings-celebration`. The owner approved final Small House artwork and
 motion on 2026-11-30; live-match integration remains pending.
+
+## Three of a Kind value studies (#128)
+
+Sings → Three of a Kind uses public `ThreeOfAKindSingPreview`. **Combination value**
+chooses two owner-approved, distinct treatments: matching wooden counters for
+Five points, or shields, standards and laurels for Match-winning value. Value
+changes dispose the previous playback and reset its controls. Both display only
+the Sing name and use the shared stage, asset loader, format/seat/speed controls,
+responsive placement and lifecycle. Reduced motion is a static hold for each.
+Five-point counters use a lazy R3F/Rapier drop trace based on Card → Drop chip,
+then align and physically stack with procedural wooden clacks. Mute, volume and
+visibility preferences apply. The match-value crest keeps its laurels behind the
+shields, adds border shines and fades as one stationary composition. Reduced
+motion and renderer failure keep static alternatives.
+The preview declares the Sing; it does not award points or end a match. End-of-deal
+settlement and live integration remain pending. Exact prompts, independent
+masters, runtime exports and credits are in `docs/design/sings-celebration`.
