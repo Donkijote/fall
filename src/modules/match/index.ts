@@ -5,3 +5,4 @@ export { CaptureCountingPreview } from "./ui/components/previews/CaptureCounting
 export { TableBonusPreview } from "./ui/components/previews/TableBonusPreview";
 export { CleanTablePreview } from "./ui/components/previews/CleanTablePreview";
 export { PairSingPreview } from "./ui/components/previews/PairSingPreview";
+export { PatrolSingPreview } from "./ui/components/previews/PatrolSingPreview";

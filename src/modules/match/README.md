@@ -14,7 +14,7 @@ roll. The figures share a feathered lower mask; the right figure's inner-image
 alignment is separate from its animated entrance.
 The component receives no player name, cards, rank or score. The surrounding
 board identifies the declaring seat through the existing active-seat marker.
-`application/pairPlacement` computes bounded placement beside measured seat
+`application/singPlacement` computes bounded placement beside measured seat
 rectangles; browser measurement and ResizeObserver stay in the UI adapter.
 
 The study deliberately introduces no live-match timing or scoring change.
@@ -27,7 +27,7 @@ and constructs allowlisted declaration payloads; all Pair variants serialize
 identically. Selecting incorrect Sings and penalties remain deferred.
 
 `pairScrollPlayback.test.ts` covers ordering, inward movement, hold, close,
-reduced motion, speed and cancellation. `pairPlacement.test.ts` covers bounds
+reduced motion, speed and cancellation. `singPlacement.test.ts` covers bounds
 and seat separation across supported landscape sizes. `PairSingPreview.test.tsx`
 covers preload, title-only content, Strict Mode, reset/replay, failed loads,
 reduced motion and disposal. The playground test covers entering and leaving
@@ -41,6 +41,40 @@ covered all ten supported landscape sizes, all seat positions across the three
 formats, light/dark themes, reduced motion, resize/reset and tab leave, with no
 page errors or retained scrolls. Full-issue gameplay/multiplayer acceptance
 criteria and native-device certification remain pending.
+
+## Patrol declaration study (#128)
+
+The public `PatrolSingPreview` owns the owner-authorized side-on procession in
+the playground. `ui/components/flow/sings/PatrolMarch.tsx` composes three distinct
+torso images, reusable front/back leg and cloak layers, a short cobbled path,
+live Patrol text and decorative dust. `patrolPlayback.ts` owns all 6.4 seconds
+of constant-speed traversal, slower opposing leg swings, staggered body lift,
+cloak sway, dust pulses and a title rising from below in one GSAP context. A shared
+GSAP-controlled pass coordinate positions the guards and a soft trailing mask
+over the title/path, clearing both left to right behind the rear guard. Reduced
+motion shows a static scene for 2.5 seconds. No audio or scoring is introduced.
+
+Both public preview wrappers now delegate to `previews/sings/SingStudyPreview`
+and `SingStudyStage`. The small `singStudies` UI mapping supplies each scene,
+preload list and aspect ratio. `application/singPlacement` is framework-free;
+the stage owns measurement, ResizeObserver and window listeners. Pair retains
+its existing artwork, timing and position. Switching scene, replaying, changing
+settings or leaving the tab unmounts and disposes the prior owner. The
+playground's `SingStudies` component owns the selector and feature description.
+
+`patrolPlayback.test.ts` checks traversal, distinct gait phases, opposing legs,
+body/cloth/dust motion, static reduced motion, speed and interruption.
+`PatrolSingPreview.test.tsx` covers six-layer preload, Strict Mode, title-only
+content, replay/reset, failed loads, reduced motion and disposal. The shared
+placement tests check both aspect ratios across supported landscape sizes.
+The playground integration test switches between Pair and Patrol during motion.
+The owner approved the final Patrol visuals and motion on 2026-11-30;
+live-match adoption remains pending.
+Verification: 64 focused tests across nine files, scoped lint, formatting and
+the production build/license-notice checks pass. Browser review covered all ten
+supported landscape sizes, all seats/formats, light/dark themes, reduced motion,
+resize/reset and tab leave with no page errors or retained effects. Pair's
+intermediate opening/closing regression checks also pass after shared hosting.
 
 ## Live match
 

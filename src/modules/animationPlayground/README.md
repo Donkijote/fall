@@ -170,3 +170,27 @@ This study owns no audio, game turns, awards or rule resolution.
 Artwork direction, prompt provenance and implementation boundaries live in
 [`docs/design/sings-celebration`](../../../docs/design/sings-celebration/README.md)
 and the [match module](../match/README.md#pair-declaration-study-128).
+
+## Patrol declaration study (#128)
+
+Sings now offers Pair and Patrol as individually designed studies. The selection
+and description live in `ui/components/sings/SingStudies.tsx`; it imports the
+match module's public previews. Switching between them disposes the departing
+scene, and returning to Card/Deck/Table restores the existing lab controls.
+
+Patrol is a separate open vignette: three guards pass from left to right at a
+constant pace while the Patrol name rises from below. A soft fade follows the
+rear guard, clearing the name and cobbled path progressively from left to right. The steps, body lift,
+cloak sway and dust use the slower half-second cadence. GSAP controls opposing leg swings,
+staggered steps/body lift, cloak sway and discrete dust puffs. A short standalone
+cobblestone strip grounds the formation. The scene contains only the Sing name,
+with identity supplied by the existing active-seat marker. No cards, ranks,
+points or audio are added. Six generated layers preload before playback.
+
+Pair and Patrol share the existing format/seat/speed/reduced-motion controls,
+preload/error handling and measured placement through the match preview host.
+Their illustration components, aspect ratios and animation timelines remain
+separate. Patrol's reduced-motion mode is static, with a reading interval and
+no gait or dust. Reset/replay/settings and scene/tab leave cancel every channel.
+The owner approved its final artwork and movement on 2026-11-30; live integration
+is pending.

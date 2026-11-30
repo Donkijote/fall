@@ -10,12 +10,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { RULES } from "@/domain/constants/rules";
-import {
-  ScoreAwardsPreview,
-  TableBonusPreview,
-  CleanTablePreview,
-  PairSingPreview,
-} from "@/modules/match";
+import { ScoreAwardsPreview, TableBonusPreview, CleanTablePreview } from "@/modules/match";
 import { HOME_PATH } from "@/routes/Routes";
 
 import { createHowlerAudio } from "../adapters/audio/howlerAudio";
@@ -25,6 +20,7 @@ import { MotionContext } from "../adapters/three/MotionSettings";
 import { lessonsByStudy, studies, type PlaygroundExperiment } from "../application/catalog";
 import { createLab } from "../application/lab";
 import type { CardDropEffect, Experiment, Study } from "../application/lab";
+import { SingStudies } from "./components/sings/SingStudies";
 
 type Settings = {
   speed: number;
@@ -167,20 +163,7 @@ export function AnimationPlayground() {
           </TabsList>
           <TabsContent value={study} keepMounted>
             {study === "sings" ? (
-              <Card>
-                <CardHeader>
-                  <CardTitle className="title-type font-normal">
-                    <h2>Pair declaration</h2>
-                  </CardTitle>
-                  <p className="text-sm text-muted-foreground">
-                    A parchment scroll opens beside the active player. Two companions emerge from
-                    its edges and meet face to face before the scroll rolls closed.
-                  </p>
-                </CardHeader>
-                <CardContent>
-                  <PairSingPreview />
-                </CardContent>
-              </Card>
+              <SingStudies />
             ) : study === "points" ? (
               <Card>
                 <CardHeader>

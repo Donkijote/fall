@@ -58,6 +58,28 @@ function open() {
 }
 
 describe("Animation playground", () => {
+  it("switches between the distinct Pair and Patrol studies and cancels the departing scene", () => {
+    open();
+    fireEvent.click(screen.getByRole("tab", { name: "Sings" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Patrol$/ }));
+    expect(screen.getByRole("heading", { name: "Patrol declaration" })).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Play / replay" }));
+    document
+      .querySelectorAll("[data-patrol-stage] .hidden img")
+      .forEach((img) => fireEvent.load(img));
+    expect(document.querySelectorAll("[data-patrol-guard]")).toHaveLength(3);
+    fireEvent.click(screen.getByRole("button", { name: /^Pair$/ }));
+    expect(document.querySelector("[data-patrol-stage]")).toBeNull();
+    expect(screen.getByRole("heading", { name: "Pair declaration" })).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Play / replay" }));
+    document
+      .querySelectorAll("[data-pair-stage] .hidden img")
+      .forEach((img) => fireEvent.load(img));
+    expect(document.querySelector("[data-pair-scroll]")).toHaveTextContent(/^Pair$/);
+    fireEvent.click(screen.getByRole("tab", { name: "Points" }));
+    expect(document.querySelector("[data-pair-stage]")).toBeNull();
+  });
+
   it("isolates the Pair declaration study and disposes it when leaving Sings", () => {
     open();
     fireEvent.click(screen.getByRole("tab", { name: "Sings" }));

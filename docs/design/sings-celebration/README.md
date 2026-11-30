@@ -111,8 +111,8 @@ declaration/artwork study, not a complete deal simulation. The popup contains
 only the Sing name. Seat labels remain part of the normal table UI. No sound
 has been selected or added. The owner approved the final Pair artwork and motion
 on 2026-11-30 after reviewing the mirrored placement and closure without character
-fades. Live-match adoption remains pending. Patrol is selected for the next design
-conversation; no Patrol artwork or choreography is approved yet.
+fades. Live-match adoption remains pending. The owner subsequently approved
+Patrol's separate marching concept, described below.
 
 ### Artwork and provenance
 
@@ -137,6 +137,86 @@ Follow [Fall art direction](../art-direction.md), the
 popup omits a player caption.
 Use GSAP for popup entry, accents and exit, respecting reduced motion and
 cancellation. Do not reuse ordinary played-card audio for the declaration.
+
+## Patrol direction authorized for the playground
+
+After approving Pair, the owner selected Patrol and approved a separate side-on
+procession: three medieval guards march along a short cobbled path beside the
+active player, with staggered footsteps, swaying cloaks and light dust. Only the
+live **Patrol** title appears beneath them. This is an open vignette with its
+own artwork and movement. It has no parchment, player caption, cards or points.
+
+`Animation playground → Sings → Patrol` now previews that direction. Each guard
+has independently animated opposing leg layers, a slight body lift and a cloak
+attached behind the torso. Their strides are offset from one another. The
+procession crosses from left to right at a constant pace throughout entry, title
+reveal and exit. There is no slowed centre section or accelerated departure. Discrete dust puffs accompany the footsteps. A small
+DOM shaft continuation joins the torso artwork's spear to the ground.
+
+The GSAP sequence lasts 6.4 seconds at 1×. All gait, cloth, translation, dust and
+title channels belong to the same timeline/context, including speed control and
+interruption. Reduced motion presents the three guards and title as a static
+vignette for 2.5 seconds, without stepping, drifting, cloth motion or dust.
+Reset, replay, switching Sing, settings changes and tab leave dispose the scene.
+Resize remeasures the adjacent seat position without restarting the march.
+
+Six independently generated RGBA masters live here as `patrol-*.png`: three
+matching torso/helmet/spear figures, a reusable leg, a reusable cloak and a short
+cobblestone strip. They were generated only after this Patrol direction was
+approved. The Pair companion was a materials/brushwork reference, and the lead
+guard was the proportion/equipment reference for the other two guards. These
+assets are unrelated to the earlier rejected batch. Runtime exports live in
+[`src/assets/sings-celebration/patrol`](../../../src/assets/sings-celebration/patrol)
+and total approximately 313 KB. The [same manifest](prompts.json) records exact
+prompts, references, dates, hashes and alpha-preserving export settings. Credits
+entry `patrol-march` records adoption for playground review and the separate
+pending provider-term review. The tool did not expose an exact model ID.
+
+The owner's first Patrol motion review requested a more fluid pass rather than
+fast entry, a slow centre section and a fast exit. The crossing is now a single
+linear six-second tween. Half-steps take 0.5 seconds instead of 0.28, with body
+lift, cloak sway and dust retimed to the slower cadence. The Patrol name rises
+80% of its own height from below over 0.8 seconds inside a clipped title area;
+the march keeps its speed during that reveal. The title and cobblestones clear behind the guards, ending the sequence at
+6.4 seconds. Reduced motion stays static.
+No artwork was regenerated for this refinement. Browser measurements confirmed
+constant travel through entry, title reveal and exit (135 pixels per second in
+the 360-pixel desktop vignette). Supported-size, reduced-motion and interruption
+checks pass with no page errors.
+
+The next owner review requested that the title and floor fade out following the
+characters. Both now share a soft left-to-right exit mask that trails the rear
+guard. The march translation and mask use the same GSAP-controlled
+`--patrol-pass` coordinate, so their relationship survives speed and size changes.
+The uniform title/path fades and upward title exit are removed: the title stays
+in place while the passing fade conceals it. The guard travel continues beyond
+the viewport at its existing constant speed until the feathered edge has cleared
+all the artwork. Total duration and the static reduced-motion reading interval
+are unchanged. Existing artwork is reused.
+
+The owner approved the final Patrol artwork and motion on 2026-11-30,
+including the steady pass, slower steps, rising title and trailing title/floor
+fade. No additional Sing is generated, and this does
+not connect either study to live-match timing or scoring.
+
+Verification on 2026-11-30: 64 focused tests across nine files pass, along with
+scoped lint, formatting and the production build/license-notice checks. Patrol
+browser checks on port 3000 covered all ten supported landscape sizes, all six
+seat positions across duel/free-for-all/teams, light/dark themes, reduced motion,
+resize/reset and tab leave. All sampled vignettes stayed inside the board and
+cleared after playback; no page errors were reported. The Pair regression pass
+also retained its paper/roller alignment through 22 intermediate desktop/phone
+poses, reset and reduced motion. Native-device certification remains separate.
+
+## Shared study hosting
+
+Pair and Patrol retain separate illustration components and choreography. Their
+format/seat/speed/reduced-motion controls, preload/error handling, table seats,
+measurement and disposal are shared under the match module's
+`ui/components/previews/sings`. `singPlacement` accepts each illustration's
+aspect ratio; Pair keeps its 4:5 composition and Patrol uses 4:3. The playground
+owns the Sing selector and imports both previews through the match public entry
+point. No feature presentation is promoted into shared core primitives.
 
 ## Implementation audit
 

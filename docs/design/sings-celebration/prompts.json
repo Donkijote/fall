@@ -1,6 +1,6 @@
 {
   "art_direction": "../art-direction.md",
-  "status": "Owner-approved final Pair artwork and playground choreography on 2026-11-30, including mirrored character placement and closure without character fades. Live-match adoption remains pending. Patrol is selected next; its design is not yet approved.",
+  "status": "The owner approved the final Pair and Patrol artwork and playground choreography on 2026-11-30. Patrol approval includes the constant passing pace, slower steps, rising name and trailing title/floor fade. No other Sing treatment is adopted. Live-match adoption remains pending.",
   "source_reference": {
     "file": "../../artwork-provenance/pair-scroll-source-storyboard.png",
     "sha256": "09d5f1ff8d55b42627805895562b3a0bb3b77fa949c12582e7580d1887287668",
@@ -124,6 +124,138 @@
         "trim_empty_margin": false,
         "sha256": "65d96363097b038ac34913317bcf8d5c307573b9542d414eb23c12658a472607"
       }
+    },
+    {
+      "file": "patrol-guard-leader.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["pair-figure-left.png"],
+      "reference_role": "Medieval painterly style and materials only; Pair composition is not reused",
+      "prompt": "Use case: illustration-story. Create ONE standalone animation layer for the owner-approved PATROL vignette in Fall, a medieval Spanish-deck card game. Attached companion artwork is a STYLE/MATERIAL reference only, not a composition or pose to copy. Matte hand-painted medieval realism with clear silhouettes, aged steel, cool slate shadows, earthy leather and restrained muted brass. No glossy fantasy armour, cartoon outlines, orange wash or photorealism. Real transparent RGBA outside the requested object. No parchment, scroll, frame, UI, lettering, digits, title, card suits, ranks, badges, watermark or cast shadow plane. This is a single independent production layer, not a mockup, contact sheet or asset atlas. One medieval town-watch guard's UPPER BODY ONLY, in clear SIDE PROFILE facing RIGHT. Portrait 2:3 canvas intended runtime512x768. Same neutral grounded proportions as reference, calm alert adult man with short dark beard, simple open steel kettle helmet, practical slate-grey padded coat and shallow steel breastplate, plain leather belt and a short muted oxblood shoulder drape. Head top around y=8%, eyes at y=23%, waist/belt at y=83%, upper hips terminate around y=95%. Entire upper body centered around x=48%, no lower legs or boots. One arm holds a modest spear vertically at x=78%, spearhead fully inside the top margin, relaxed other arm near torso. The spear and arm must stay inside the canvas. NO long flowing cloak behind the body; a separate cloak layer will be attached in code. Side-on rather than facing camera. Bottom ends just below the hips with a clean soft painterly edge so independent leg layers can attach behind the belt. Transparent all around. Make this a convincing patrolling guard, not a regal knight.",
+      "source_sha256": "3e3efa87fbdfc31b5080a921264265134cb0c0c82806cbc9b7a1bd7e69b3823b",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/patrol/guard-leader.webp",
+        "size": [512, 768],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "2631eb7bb9394ef6df33f8f1176a66545c34bdaa1795537ca0a2176111c0c791"
+      }
+    },
+    {
+      "file": "patrol-guard-middle.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["patrol-guard-leader.png"],
+      "reference_role": "Guard pose, proportions, equipment, materials and lighting",
+      "prompt": "Use case: illustration-story. Create ONE independently generated standalone UPPER BODY animation layer for the PATROL vignette in Fall. The attached image is the production lead guard: match its matte painted steel, cloth and leather, scale, exact side-on RIGHT-facing pose, head and waist height, torso silhouette and vertical spear position. This is a different member of the SAME ordinary medieval town-watch patrol. An older man with a close-cropped graying beard, weathered calm face, plain slate-brown shoulder cloth and practical iron kettle helmet. Same rank and armour quality. Portrait2:3 canvas, intended512x768. Helmet top around y8%, eyes y23%, plain leather waist belt around y83%, hips end at y95%; no legs or boots. Facing RIGHT, relaxed walking posture, one arm holding a modest vertical spear at x78%, fully inside margins. A separate leg pair and a separate swaying cloak will attach in code. Include only a short shoulder drape, not a large flowing cape behind the body. Preserve the first guard's camera, proportions and lighting so all three march at the same apparent depth. Genuine transparent RGBA immediately outside the person and spear. NO fog/halo/hazy backdrop, scenery, ground, frame, scroll, parchment, text, numbers, UI, symbols, rank insignia, other people, watermark, or shadow plane. Keep the whole upper body and spear inside transparent margins. Full production layer, not a mockup or crop.",
+      "source_sha256": "bc403e0894efd93558fa082f62a1982efa8ada442e101ff04b3d889b636a250d",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/patrol/guard-middle.webp",
+        "size": [512, 768],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "5441c6378d76d63b68f2f5811892edec11decf246a4aa57cbde90594cdc52864"
+      }
+    },
+    {
+      "file": "patrol-guard-rear.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["patrol-guard-leader.png"],
+      "reference_role": "Guard pose, proportions, equipment, materials and lighting",
+      "prompt": "Use case: illustration-story. Create ONE independently generated standalone UPPER BODY animation layer for the PATROL vignette in Fall. The attached image is the production lead guard: match its matte painted steel, cloth and leather, scale, exact side-on RIGHT-facing pose, head and waist height, torso silhouette and vertical spear position. This is a different member of the SAME ordinary medieval town-watch patrol. A younger clean-shaven man with short brown hair beneath the same practical kettle helmet, a plain muted olive-brown shoulder cloth, same rank and armour quality. Portrait2:3 canvas, intended512x768. Helmet top around y8%, eyes y23%, plain leather waist belt around y83%, hips end at y95%; no legs or boots. Facing RIGHT, relaxed walking posture, one arm holding a modest vertical spear at x78%, fully inside margins. A separate leg pair and a separate swaying cloak will attach in code. Include only a short shoulder drape, not a large flowing cape behind the body. Preserve the first guard's camera, proportions and lighting so all three march at the same apparent depth. Genuine transparent RGBA immediately outside the person and spear. NO fog/halo/hazy backdrop, scenery, ground, frame, scroll, parchment, text, numbers, UI, symbols, rank insignia, other people, watermark, or shadow plane. Keep the whole upper body and spear inside transparent margins. Full production layer, not a mockup or crop.",
+      "source_sha256": "0cf668adbdd53d241f8e0784a03d2611838d5373f7669606f120c6aa93aa18e5",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/patrol/guard-rear.webp",
+        "size": [512, 768],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "aa93e8324e1b654f10a0dad588e3dc1093be830c7d8441437764ec067d12a4d5"
+      }
+    },
+    {
+      "file": "patrol-leg.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["pair-figure-left.png"],
+      "reference_role": "Medieval painterly style and materials only; Pair composition is not reused",
+      "prompt": "Use case: illustration-story. Create ONE standalone animation layer for the owner-approved PATROL vignette in Fall, a medieval Spanish-deck card game. Attached companion artwork is a STYLE/MATERIAL reference only, not a composition or pose to copy. Matte hand-painted medieval realism with clear silhouettes, aged steel, cool slate shadows, earthy leather and restrained muted brass. No glossy fantasy armour, cartoon outlines, orange wash or photorealism. Real transparent RGBA outside the requested object. No parchment, scroll, frame, UI, lettering, digits, title, card suits, ranks, badges, watermark or cast shadow plane. This is a single independent production layer, not a mockup, contact sheet or asset atlas. ONE SINGLE medieval guard leg, from the upper thigh attachment to the boot sole, in SIDE PROFILE facing RIGHT, isolated on alpha. Very narrow portrait1:4 canvas intended runtime256x1024. Top attachment center x=50%, y=5%; long neutral almost-straight leg hangs downward to a worn dark brown boot with its toe pointing RIGHT at y=93%. Steel-grey wool trousers, a small practical dull steel knee guard, plain dark leather shin boot. No torso, pelvis, cloak, arm, weapon, second leg, scenery or floor. No dramatic knee bend or diagonal lean: this neutral leg will swing around the upper-thigh pivot in code, and the same boot direction is needed for both legs. Keep the full silhouette with transparent margins. Good legibility at32pixels wide.",
+      "source_sha256": "998cc83a4594bb72722810949fb033c8156bfeab5e3145ef3d5b2c2cf55996ab",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/patrol/leg.webp",
+        "size": [256, 1024],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "73b13ed70b226d12a9661adac6bc3ddea8dc072b3c8114c7cde80ec2e7a71b42"
+      }
+    },
+    {
+      "file": "patrol-cloak.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["pair-figure-left.png"],
+      "reference_role": "Medieval painterly style and materials only; Pair composition is not reused",
+      "prompt": "Use case: illustration-story. Create ONE standalone animation layer for the owner-approved PATROL vignette in Fall, a medieval Spanish-deck card game. Attached companion artwork is a STYLE/MATERIAL reference only, not a composition or pose to copy. Matte hand-painted medieval realism with clear silhouettes, aged steel, cool slate shadows, earthy leather and restrained muted brass. No glossy fantasy armour, cartoon outlines, orange wash or photorealism. Real transparent RGBA outside the requested object. No parchment, scroll, frame, UI, lettering, digits, title, card suits, ranks, badges, watermark or cast shadow plane. This is a single independent production layer, not a mockup, contact sheet or asset atlas. ONE unattached flowing town-watch CLOAK only, isolated cloth with no person, no head or limbs. Portrait3:4 canvas intended runtime384x512. Muted oxblood-brown rough wool, fastened at a small plain shoulder point near x=72%, y=12%, hangs down and slightly back to the LEFT, lower hem near y=94% with painterly irregular folds. Narrow at the shoulder, broader toward the knee-length hem; cloth swept gently leftward as a person walks to the RIGHT. Shallow cool shadow folds, restrained highlights, no bright red, no gold trim or insignia. The upper fastening point and full hem must remain inside generous transparent margins. This layer will sit behind three marching guard torsos and sway around its shoulder attachment.",
+      "source_sha256": "9ba131ffb3502133e5037af0f2412bf6c3b788e31b575eb1280f87c33ae4c94a",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/patrol/cloak.webp",
+        "size": [384, 512],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "82c6acadc715afa3ed5cd710b95c62473f2340cb647e6d565324f2ee1a4195c7"
+      }
+    },
+    {
+      "file": "patrol-path.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["pair-figure-left.png"],
+      "reference_role": "Medieval painterly style and materials only; Pair composition is not reused",
+      "prompt": "Use case: illustration-story. Create ONE standalone animation layer for the owner-approved PATROL vignette in Fall, a medieval Spanish-deck card game. Attached companion artwork is a STYLE/MATERIAL reference only, not a composition or pose to copy. Matte hand-painted medieval realism with clear silhouettes, aged steel, cool slate shadows, earthy leather and restrained muted brass. No glossy fantasy armour, cartoon outlines, orange wash or photorealism. Real transparent RGBA outside the requested object. No parchment, scroll, frame, UI, lettering, digits, title, card suits, ranks, badges, watermark or cast shadow plane. This is a single independent production layer, not a mockup, contact sheet or asset atlas. ONE short horizontal strip of uneven medieval cobblestone road in shallow side-on perspective, wide landscape4:1 canvas intended runtime1024x256. Centre path stones around y=55%, top and bottom dissolve into soft irregular transparent edges. Cool slate and earth-brown worn stones, a few small dusty gaps. NO people, boots, plants, trees, buildings, distant landscape, sky, parchment or objects. No rectangle, border or large flat plane. Sparse restrained hand-painted ground vignette, just enough cobbles to ground three miniature guards marching from LEFT to RIGHT, quiet central contact surface. Fully transparent beyond the irregular cobblestone strip.",
+      "source_sha256": "517b6179938ac2552f452e078bfac5db462dc8a48e3125b8bfeafe9b7f786cbe",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/patrol/path.webp",
+        "size": [1024, 256],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "b97791b6c0b2a1904537803d7c6556fc74d3b38f028ab17249bc816983f429a5"
+      }
     }
   ],
   "presentation_refinements": [
@@ -141,6 +273,16 @@
       "date": "2026-11-30",
       "reason": "Owner review: reflect the left character placement onto the right and keep the characters present during roll-up.",
       "changes": "Both entrance containers now mirror one another. Normalize the right source image to the reflected left eye line and shoulder-clasp height using upper-left-origin 90% scale, +1.5% horizontal and +6.5% vertical translation, superseding the prior 88% bottom-origin adjustment. Remove the pre-close character/title opacity fade: the paper aperture and rollers conceal them while closing. Existing generated assets and exports are unchanged."
+    },
+    {
+      "date": "2026-11-30",
+      "reason": "Owner likes the Patrol artwork but requested a fluid steady passing pace, slower legs and the name rising from below instead of fast entry/slow centre/fast exit.",
+      "changes": "Existing artwork is unchanged. Replace the three traversal segments with one six-second linear crossing, slow half-steps to 0.5 seconds with an 18-degree swing, retime body/cloth/dust, and raise the Patrol title 80% of its height over 0.8 seconds within a clipped area. The path finishes after the guards pass; total duration is 6.4 seconds. Reduced motion remains a static 2.5-second presentation."
+    },
+    {
+      "date": "2026-11-30",
+      "reason": "Owner likes the steady pass and requested the title/floor fade to follow the departing guard artwork.",
+      "changes": "No new or edited images. A single GSAP-controlled --patrol-pass coordinate drives guard translation and a shared soft left-to-right title/path mask, feathered behind the rear guard. Remove the uniform opacity fades and title exit translation; retain constant passing speed, 6.4-second duration, slower steps, rising title entrance and static reduced-motion presentation. Continue offscreen until the soft mask has cleared the vignette."
     }
   ]
 }
