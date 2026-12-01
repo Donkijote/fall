@@ -970,6 +970,21 @@
       "date": "2026-11-30",
       "reason": "Owner requested convincing Drop chip-like counter physics, clear laurels, brighter shield borders and one stationary fade for the complete match-value crest.",
       "changes": "Reuse Drop chip Rapier settings in a match-owned adapter; sample real cylinder drops with contact-triggered procedural clacks and play through one GSAP clock in a lazy R3F canvas. Independently generate an orthographic counter top; keep original raster for reduced motion and renderer fallback. Align the row, lift and drop separate counters into a nonintersecting three-high stack, then slide the stack away. Move laurels behind shield faces and add repeated masked border/laurel shines. Replace folding/downward heraldic exit with one parent opacity fade; keep cloth moving through transparency. No gameplay award or winner-screen integration change."
+    },
+    {
+      "date": "2026-12-01",
+      "reason": "Owner clarified that the approved five-point storyboard uses rolling entries rather than Drop chip falling choreography, reported canvas clipping and requested a downward gathered-pile exit.",
+      "changes": "No image changes. Start three grounded cylinders on their rims from upper-left/right positions with diagonal linear travel and angular velocity matched to speed/radius. Retain Rapier gravity, friction, restitution and damping for tipping/settling. Trigger procedural clacks from contact-force peaks because rolling remains in continuous table contact. Preserve row/hold and exact nonintersecting three-high stack. Move the entire pile down the table during a shared opacity fade. Expand WebGL canvas to the full 4:3 stage and frame camera with clearance around complete rolling, stacking and exit paths. Regression projection checks cover full counter bounding spheres throughout playback at compact and maximum sizes."
+    },
+    {
+      "date": "2026-12-01",
+      "reason": "Owner clarified one counter from each of left, right and top, visibly flipping while rolling on coordinated paths; gather must be a triangular two-below/one-above pile, not a vertical stack.",
+      "changes": "No image changes. Framework-independent sampleCounterEntry coordinates three routes, horizontal travel, turnover and local face rotation, reaching the row together at 1.9 seconds. Kinematic Rapier bodies follow those paths, then become dynamic for physical settling and contact clacks. After the row hold, move outer counters to two lower neighbors; lift the middle counter, offset it backward on the table and land it above/between them. Maintain nonintersecting geometry and exit the full triangle downward together. Preserve full-stage padded camera, static fallback, sound settings and lifecycle cleanup. Supersedes free-simulation entry paths and the vertical three-high gather."
+    },
+    {
+      "date": "2026-12-01",
+      "reason": "Owner rejected end-over-end turnover during entry: discs must remain upright while rolling and spinning their upright plane, then fall. Upper gathered counter appeared too far back instead of directly centered over the lower pair.",
+      "changes": "No image changes. Compose world-up yaw, upright lean and local axle rotation while following the left/top/right routes. Hold the disc normal nearly horizontal for the first 65% of travel, combining rim rotation with a full turn of its upright plane; add slight lean oscillation before a late tip onto a face and physical Rapier settling. Never turn the face downward during the upright phase. Set the gathered upper counter to the exact table depth of the lower pair, x at their midpoint and y one thickness higher, removing the backward offset. Preserve shared downward exit. Review the complete real-browser sequence frame by frame and check changing face/edge orientation, late fall and centered-pile depth."
     }
   ],
   "three_kind_source_references": [

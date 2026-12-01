@@ -640,9 +640,11 @@ awards or result transitions are emitted by either preview; configured match win
 still settle after all hands are empty. Live integration remains pending.
 
 The framework-independent `application/counterMotion` samples physical poses and
-owns the row-to-stack choreography. `adapters/three/sings/counterPhysics` bakes a
-repeatable Rapier drop with the Drop chip experiment's settings and frees its
-world/event queue. The lazy `CounterPhysicsCanvas` renders textured cylinders,
+owns programmed left/top/right upright rolling and spinning paths plus row-to-triangle
+choreography. `adapters/three/sings/counterPhysics` bakes kinematic entry paths
+followed by dynamic Rapier settling with the Drop chip experiment's contact
+settings, then frees its world/event queue. The lazy `CounterPhysicsCanvas`
+renders textured cylinders,
 wooden edges, brass rims and contact shadows against one seekable GSAP clock.
 `adapters/audio/counterClacks` synthesizes contact taps with live mute/volume
 preferences; the preview's `CounterAudioProvider` prepares audio on gestures and
@@ -658,7 +660,7 @@ Value changes unmount the previous host and reset controls; preloading/errors an
 measured seat placement remain owned by that host.
 
 Colocated tests verify the real Rapier trace, grounded contacts, nonintersecting
-stack geometry, sound lifecycle and preferences, timeline timing, whole-crest
+centered triangular pile geometry, sound lifecycle and preferences, timeline timing, whole-crest
 stationary exit, completion, reduced motion, speed and cancellation.
 `ThreeOfAKindSingPreview.test.tsx` verifies both values, Strict Mode, value-change
 cancellation, preload/error recovery, renderer fallback, replay/reset/unmount and

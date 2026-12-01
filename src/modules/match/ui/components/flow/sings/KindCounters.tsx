@@ -57,7 +57,7 @@ export function KindCounters({
       className="[container-type:inline-size] pointer-events-none relative aspect-[4/3] w-full overflow-hidden opacity-0"
     >
       {!staticView && (
-        <div data-kind-counter-canvas className="absolute inset-x-0 -top-[8%] h-[84%]">
+        <div data-kind-counter-canvas className="absolute inset-0">
           <SceneBoundary onFailure={fallback}>
             <Suspense fallback={null}>
               <CounterPhysicsCanvas clock={clock.current} ready={setTrace} />

@@ -254,8 +254,10 @@ Five points, or shields, standards and laurels for Match-winning value. Value
 changes dispose the previous playback and reset its controls. Both display only
 the Sing name and use the shared stage, asset loader, format/seat/speed controls,
 responsive placement and lifecycle. Reduced motion is a static hold for each.
-Five-point counters use a lazy R3F/Rapier drop trace based on Card → Drop chip,
-then align and physically stack with procedural wooden clacks. Mute, volume and
+Five-point counters use lazy R3F rendering of programmed left/top/right rolling
+and upright spinning paths, late tipping and Rapier settling, using Card → Drop chip contact
+settings. They align, hold, gather into a two-below/one-above triangular pile
+and exit downward together, with procedural wooden clacks. Mute, volume and
 visibility preferences apply. The match-value crest keeps its laurels behind the
 shields, adds border shines and fades as one stationary composition. Reduced
 motion and renderer failure keep static alternatives.

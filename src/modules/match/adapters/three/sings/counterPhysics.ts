@@ -1,5 +1,3 @@
-import { Euler, Quaternion } from "three";
-
 import type { RapierContext } from "@react-three/rapier";
 
 import {
@@ -7,12 +5,13 @@ import {
   counterRelease,
   counterThickness,
   counterTiming,
+  sampleCounterEntry,
   type CounterPose,
   type CounterTrace,
 } from "../../../application/counterMotion";
 
 /** Same Rapier gravity/restitution/friction as the Card playground's PhysicsDrop.
- * Bake the short drop once so seek, speed and replay share one deterministic clock.
+ * Bake the coordinated entry and physical settle once so seek, speed and replay share one deterministic clock.
  */
 export function createCounterTrace(rapier: RapierContext["rapier"]): CounterTrace {
   const step = 1 / 120;
@@ -27,14 +26,13 @@ export function createCounterTrace(rapier: RapierContext["rapier"]): CounterTrac
         .setFriction(0.7),
     );
     const bodies = [0, 1, 2].map((index) => {
-      const direction = index === 2 ? -1 : 1;
-      const q = new Quaternion().setFromEuler(new Euler(1.05, index * 0.2, direction * 0.45));
+      const entry = sampleCounterEntry(index, 0);
+      const [x, y, z] = entry.position;
+      const [qx, qy, qz, qw] = entry.quaternion;
       const body = world.createRigidBody(
-        rapier.RigidBodyDesc.dynamic()
-          .setTranslation((index - 1) * 1.45, 1.8 + index * 0.14, 0)
-          .setRotation(q)
-          .setLinvel((1 - index) * 0.45, -0.25, 0)
-          .setAngvel({ x: direction * 2.4, y: 1, z: direction * 4 })
+        rapier.RigidBodyDesc.kinematicPositionBased()
+          .setTranslation(x, y, z)
+          .setRotation({ x: qx, y: qy, z: qz, w: qw })
           .setLinearDamping(0.35)
           .setAngularDamping(0.45),
       );
@@ -42,7 +40,7 @@ export function createCounterTrace(rapier: RapierContext["rapier"]): CounterTrac
         rapier.ColliderDesc.cylinder(counterThickness / 2, counterRadius)
           .setRestitution(0.3)
           .setFriction(0.65)
-          .setActiveEvents(rapier.ActiveEvents.COLLISION_EVENTS),
+          .setActiveEvents(rapier.ActiveEvents.CONTACT_FORCE_EVENTS),
         body,
       );
       body.setEnabled(index === 0);
@@ -62,16 +60,30 @@ export function createCounterTrace(rapier: RapierContext["rapier"]): CounterTrac
       const time = frame * step;
       bodies.forEach(({ body }, index) => {
         if (!body.isEnabled() && time >= counterRelease[index]) body.setEnabled(true);
+        if (time < counterTiming.landing) {
+          const entry = sampleCounterEntry(index, time);
+          const [x, y, z] = entry.position;
+          const [qx, qy, qz, qw] = entry.quaternion;
+          body.setNextKinematicTranslation({ x, y, z });
+          body.setNextKinematicRotation({ x: qx, y: qy, z: qz, w: qw });
+        } else if (body.bodyType() !== rapier.RigidBodyType.Dynamic) {
+          body.setBodyType(rapier.RigidBodyType.Dynamic, true);
+          body.setLinvel({ x: 0, y: -0.2, z: 0 }, true);
+          body.setAngvel({ x: 0.3, y: 0, z: index === 0 ? 0.5 : -0.5 }, true);
+        }
       });
-      const downward = bodies.map(({ body }) => Math.max(0, -body.linvel().y));
       world.step(events);
-      events.drainCollisionEvents((first, second, started) => {
-        if (!started || (first !== floor.handle && second !== floor.handle)) return;
+      // Entry paths are coordinated; physical contact peaks own the landing clacks.
+      events.drainContactForceEvents((contact) => {
+        const first = contact.collider1(),
+          second = contact.collider2();
+        if (first !== floor.handle && second !== floor.handle) return;
         const index = bodies.findIndex(
           ({ collider }) => collider.handle === (first === floor.handle ? second : first),
         );
-        if (index < 0 || time - previousImpact[index] < 0.12 || downward[index] < 0.35) return;
-        impacts.push({ time, strength: Math.min(1, downward[index] / 5) });
+        const force = contact.totalForceMagnitude();
+        if (index < 0 || time - previousImpact[index] < 0.2 || force < 3) return;
+        impacts.push({ time, strength: Math.min(1, force / 20) });
         previousImpact[index] = time;
       });
       samples.push(snapshot());

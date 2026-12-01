@@ -28,7 +28,7 @@ afterEach(() => {
   document.body.replaceChildren();
 });
 
-test("one seekable clock owns drop, alignment, hold, sequential stacking and exit with contact clacks", () => {
+test("one seekable clock owns roll/flip, alignment, hold, triangular gathering and exit with contact clacks", () => {
   const view = fixture();
   view.timeline.time(0.7);
   expect(view.clock.time).toBeCloseTo(0.7);

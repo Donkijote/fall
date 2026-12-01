@@ -8,7 +8,7 @@ import {
 
 export const kindCountersTiming = counterTiming;
 
-/** One clock drives the physical drop, row, sequential stack, title and contacts. */
+/** One clock drives the coordinated flip/roll, row, triangular pile, title and contacts. */
 export function kindCountersPlayback(
   root: HTMLElement,
   reduced: boolean,
@@ -45,12 +45,14 @@ export function kindCountersPlayback(
       { opacity: 1, yPercent: 0, duration: 0.6, ease: "sine.out" },
       counterTiming.settle,
     )
-    .to(title, { opacity: 0, duration: 0.65, ease: "sine.in" }, counterTiming.exit)
+    .to(root, { opacity: 0, duration: 0.8, ease: "sine.inOut" }, counterTiming.exit)
     .set(root, { opacity: 0 }, counterTiming.end);
-  [...motion.impacts, { time: 5.15, strength: 0.55 }, { time: 5.9, strength: 0.65 }].forEach(
-    (impact) => {
-      timeline.call(() => motion.clack(impact.strength), [], impact.time);
-    },
-  );
+  [
+    ...motion.impacts,
+    { time: counterTiming.gatherContact, strength: 0.55 },
+    { time: counterTiming.topLanding, strength: 0.65 },
+  ].forEach((impact) => {
+    timeline.call(() => motion.clack(impact.strength), [], impact.time);
+  });
   return timeline;
 }

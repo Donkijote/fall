@@ -15,6 +15,7 @@ import {
   type CounterClock,
   type CounterTrace,
 } from "../../../application/counterMotion";
+import { frameCounterCamera } from "./counterFraming";
 import { createCounterTrace } from "./counterPhysics";
 
 const woodTone = new Color("saddlebrown").multiplyScalar(0.28);
@@ -36,10 +37,7 @@ function CounterScene({
     texture.colorSpace = SRGBColorSpace;
     texture.needsUpdate = true;
     if (camera instanceof OrthographicCamera) {
-      camera.zoom = size.width / 4.6;
-      camera.position.set(0, 5, 7);
-      camera.lookAt(0, 0.45, 0);
-      camera.updateProjectionMatrix();
+      frameCounterCamera(camera, size.width);
     }
   }, [camera, size.width, texture]);
   useLayoutEffect(() => {

@@ -476,8 +476,9 @@ vertical travel as the chimney while their motion and opacity fades continue.
 The owner approved two distinct directions, then authorized both implementations:
 
 - **Five points:** [three carved tavern counters](three-kind-counters-storyboard.png)
-  tumble onto the table with physical bounces and wooden clacks, align into a row,
-  then lift and drop into a three-counter stack before sliding away together.
+  follow coordinated left/right/top paths, rolling upright with axle rotation and upright-plane spinning before
+  physical settling and wooden clacks, align into a row,
+  then lift and drop into a triangular two-below/one-above pile before moving downward and fading together.
 - **Match-winning value:** three matching oak-leaf shields gather, two oxblood
   standards unfurl behind them, and substantial brass laurels reveal around the
   sides. Laurels sit behind the shields, leaving their faces clear. Moving cloth,
@@ -511,23 +512,91 @@ Five points or Match-winning value. Counter playback lasts 7.3 seconds at 1×;
 heraldic playback lasts 6.8 seconds. Both have a static 2.5-second reduced-motion
 hold. Renderer failure also falls back to the static counter illustration.
 The shared host owns preload/errors, format/seat/speed controls, measured
-placement, replay/reset and cancellation. Final owner motion review and live-game
-integration remain pending.
+placement, replay/reset and cancellation. The owner approved final counter motion
+on 2026-12-01. Live-game integration remains pending.
 
 The counter adapter reuses the Drop chip experiment's Rapier gravity, restitution,
-friction and damping. It samples a real three-cylinder drop at 120 Hz, frees the
-physics world, then plays its repeatable trace through a lazy R3F canvas using one
-GSAP clock. The authored row-to-stack phase has separate lifts and gravity-shaped
-landings, with no intersecting counters. Actual floor contacts and stack landings
+friction and damping. It samples three kinematic rolling/flipping paths followed by
+Rapier dynamic settling at 120 Hz, frees the physics world, then plays its repeatable trace through a lazy R3F canvas using one
+GSAP clock. The authored row-to-triangle phase lifts the middle counter directly above
+the midpoint of two lower neighbors at their same table depth, with a gravity-shaped landing, with no intersecting counters. Table-contact force peaks and stack landings
 trigger short procedural wooden clacks. Sound respects mute, volume and document
 visibility, stops on cancellation, and disposes with the preview. No external
 sound assets are introduced.
 
-Verification covers real physics contacts, nonintersecting stacking, audio mute/
+Verification covers real rolling contacts, nonintersecting gathering, audio mute/
 volume/disposal, both timelines, static fallback, preview lifecycle and the prior
 Sing regression suite. Browser review uses the real shared SelectField and WebGL,
 both values at all ten supported landscape sizes, formats/seats, themes, reduced
 motion, speed, reset/resize and keyboard selection. Additional desktop/phone
-checks inspect the tumble, row and stack, sound cancellation, shield spacing,
+checks inspect the upright spins and late falls, row and triangular pile, sound cancellation, shield spacing,
 border shines and the stationary parent fade. Native-device certification and
 live-match integration remain outside this playground iteration.
+
+### Rolling entry and canvas correction (2026-12-01)
+
+Owner review clarified that Drop chip supplies physics, not its falling-entry
+choreography. Counters now start grounded on their rims with diagonal travel from
+the upper left/right and angular velocity matched to rolling speed/radius. They
+tip under Rapier gravity/friction, then settle into the existing row and hold.
+The gather produces an exact three-high pile; the pile moves down the table while
+the composition fades. This supersedes the previous dropping and sideways exit.
+
+The WebGL canvas now fills the entire 4:3 stage. Its camera includes safe margins
+for every counter, including upright rims, stacking lifts and the complete exit.
+Projection checks sample full bounding spheres at 120 Hz at compact and maximum
+sizes, rather than relying only on a few screenshots. Contact-force peaks supply
+clacks because rolling rims remain continuously in contact with the table.
+No runtime artwork changed. Owner review of these refinements remains pending.
+
+### Coordinated flips and triangular gather (2026-12-01)
+
+Further owner review specifies one entry from the left, one from the right and
+one from the top. Each counter follows a programmed path with a visible turnover
+and face rotation while moving horizontally across the table. All reach the row
+at the same time. Their kinematic entry hands off to Rapier for the short final
+settle and contact clacks; a free simulation no longer determines their routes.
+
+After the row hold, the outer counters gather as two lower neighbors and the
+middle counter lifts and lands above/between them, offset back on the table.
+This forms the storyboard's triangular pile, superseding the vertical three-high
+stack. The complete triangle exits downward together. Canvas clearance, static
+fallback, mute/volume, reduced motion and cleanup remain covered. No image changes.
+Owner review of this revised choreography remains pending.
+
+### Upright spinning and centered pile correction (2026-12-01)
+
+Owner clarified the intended coin motion after rejecting the end-over-end flips.
+The counters stay upright on their rims during the first 65% of each route. Two
+rotations combine: turning around their own axle while rolling, and rotating the
+upright disc plane around world-up, giving a spinning-coin silhouette that turns
+between face and edge. Small lean oscillations precede a late tip onto the table;
+the face never turns downward during the upright phase. Rapier supplies the final
+settle, with the coordinated left/right/top routes preserved.
+
+The upper gathered counter now shares the exact table depth of both lower
+counters and sits directly over their horizontal midpoint. Remove the backward
+shift that made it look detached. The two lower discs remain neighbors; their
+upper disc rests one thickness higher with all three faces visible. The complete
+pile continues downward as one group. This supersedes the earlier backward-offset
+triangle and end-over-end entry. No runtime artwork changes.
+
+Review includes a frame-by-frame browser capture of the complete sequence, with
+separate close inspection of upright facing changes, late tipping, row alignment,
+gather contact and shared downward exit. Temporary captures stay outside the repo.
+Owner review remains pending; automated checks do not substitute for that review.
+
+### Final counter motion approval (2026-12-01)
+
+The owner approved the upright rolling/spinning entry, late fall and centered
+pile after reviewing the moving browser capture, and requested a commit. This
+supersedes the pending counter-motion review notes above. Verification: 22 focused
+tests across six files, 20 browser layout cases, full sequence frame inspection,
+formatting/lint and production build/license checks pass.
+
+Catalog reconciliation confirms all seven public Sing families have approved
+playground animations: Pair, Patrol, Watchtower, Register, Big House, Small House
+and Three of a Kind. Pair strengths share one illustration; Three of a Kind has
+separate five-point and match-winning treatments. No additional Sing design is
+missing. Live declaration playback and end-of-deal award/result integration remain
+open under #128.
