@@ -63,6 +63,55 @@ screens distribute remaining width to the stage. Safe-area insets apply to all
 four page edges at every breakpoint. Phone users can pan between catalog, stage
 and modifiers; the desktop layout displays all three together.
 
+## Adding an animation
+
+New animations must extend the existing workspace and catalog conventions.
+
+1. Choose the category by what the animation demonstrates:
+   - **Card:** an individual card's motion, material or impact, plus the existing
+     isolated chip/physics studies.
+   - **Deck stack:** a deck or packet, such as fan, riffle or shuffle motion.
+   - **Table:** deals, plays, captures, counting, table bonuses and earned-points
+     flights. Keep points here rather than introducing a separate Points tab.
+   - **Sings:** Sing declaration illustrations and live declaration/settlement flow.
+2. Add a catalog entry for a distinct study. Put alternate examples, award reasons,
+   recipients, formats, motion settings and other variations in that study's
+   **Live tuning** panel. A new variation does not warrant a separate top-level
+   tab or another page stacked inside the current study. If no existing category
+   fits a genuinely new animation family, document the categorization decision in
+   this README before extending the navigation.
+3. Register Card/Deck/Table entries in `application/catalog.ts` through
+   `lessonsByStudy`. For Sings, update `singStudyOrder` there and the preview registry
+   in `ui/components/sings/SingStudies.tsx`. Keep tab counts derived from the same
+   catalog that renders its entries, including live-flow examples; do not hardcode
+   counts in `StudyTabs`.
+4. Compose through `StudyWorkspace`: **left catalog → center stage and playback/
+   reset → right modifiers**. Keep the study description and status with the stage.
+   Use `CatalogLink`/`GuideLink` for navigation and the existing centered
+   `ChoiceButton`/`ChoicePanel` tabs with count pills. Reuse `ActionButton`,
+   `SelectField`, `TextInput`, `BrassCheckbox` and `FramedCard` for their established
+   roles. Keep semantic colors, Cinzel Regular titles and named radii; preserve
+   generated primitives and shared component styling.
+5. Supply only study-specific controls and renderer content. Match-owned previews
+   must expose their presentation through `PreviewLayout`/`renderLayout` and the
+   match module's public entry point. Production renderers must stay independent
+   of playground layout. Keep variations in the controls slot, playback actions in
+   the playback slot, and avoid additional catalog/toolbars or full-page wrappers
+   inside the stage.
+6. Preserve the local horizontal workspace scroll, vertical page scroll, safe-area
+   padding and keyboard/focus behavior. Use GSAP for DOM motion and respect reduced
+   motion. Replay, reset, settings changes, catalog/tab navigation, browser history
+   and unmount must dispose the appropriate timelines, listeners and audio. Keep
+   the existing WebGL viewport mounted for lab studies that share it.
+7. Verify the **composed playground study**, not just its standalone renderer:
+   catalog/category placement, derived counter, modifier/playback placement,
+   keyboard navigation, replay/reset and departure cleanup. Run the relevant
+   component/lifecycle regressions, formatting/lint and production build checks.
+   Check the [supported landscape sizes](../../../docs/design/README.md#supported-viewport-policy)
+   in both themes, including scrolling and readable controls. Record the new study,
+   ownership and verification here; keep design decisions and any adopted artwork
+   provenance in the owning design documentation and credits inventory.
+
 ### Verification (2026-12-02)
 
 - `AnimationPlayground.test.tsx` now exercises the actual composed controls and
