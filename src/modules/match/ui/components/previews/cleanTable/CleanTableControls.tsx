@@ -1,5 +1,5 @@
 import { SelectField } from "@/components";
-import { Checkbox } from "@/components/ui/checkbox";
+import { BrassCheckbox } from "@/components";
 import type { GameMode } from "@/domain/entities/GameState";
 
 import type { CleanTableCase, CleanTableSettings } from "../../../../application/cleanTablePreview";
@@ -49,7 +49,7 @@ export function CleanTableControls({
     },
   ];
   return (
-    <div className="flex flex-wrap items-end gap-3">
+    <div className="grid gap-4">
       {controls.map(({ label, value, options, change }) => (
         <label key={label} className="grid gap-1 text-xs text-muted-foreground">
           {label}
@@ -64,7 +64,7 @@ export function CleanTableControls({
         </label>
       ))}
       <label className="flex min-h-9 items-center gap-2 text-sm">
-        <Checkbox checked={reduced} onCheckedChange={(value) => setReduced(value === true)} />
+        <BrassCheckbox checked={reduced} onCheckedChange={(value) => setReduced(value === true)} />
         Reduce motion
       </label>
     </div>

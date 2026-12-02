@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import emberTexture from "@/assets/effects/ember.svg";
 import { CardArtworkProvider } from "@/components/cards/three/CardArtwork";
+import type { GameMode } from "@/domain/entities/GameState";
 import { getCardArtwork } from "@/infrastructure/adapters/cards/cardArtwork";
 import { CaptureCountingPreview } from "@/modules/match";
 
@@ -34,6 +35,7 @@ export type SceneSettings = {
   rate: number;
   perf: boolean;
   dpr: number;
+  countMode: GameMode;
   countTotal: number;
   countQuota: number;
   speed: number;
@@ -161,7 +163,7 @@ export function LabViewport({
 
   return (
     <section
-      className="relative flex h-[36rem] flex-col overflow-hidden rounded-3xl border bg-card lg:h-[calc(100dvh-14rem)] lg:min-h-[44rem]"
+      className="relative flex h-[clamp(18rem,58dvh,40rem)] flex-col overflow-hidden rounded-md bg-card"
       aria-label={`3D ${study} preview`}
     >
       <div className="relative min-h-0 flex-1">
@@ -206,6 +208,7 @@ export function LabViewport({
         {counting && (
           <CaptureCountingPreview
             revision={revision}
+            mode={settings.countMode}
             total={settings.countTotal}
             quota={settings.countQuota}
             speed={settings.speed}

@@ -1,6 +1,6 @@
 import { useLayoutEffect, type RefObject } from "react";
 
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 
 import type { MatchFrame } from "../../../application/localMatch";
 import { CaptureCountingPreview } from "./CaptureCountingPreview";
@@ -28,6 +28,8 @@ vi.mock("../flow/MatchMotionLayer", () => ({
     return null;
   },
 }));
+
+afterEach(cleanup);
 
 it("counts unique cards from teammates into shared pockets and preserves format on replay", () => {
   const props = { total: 26, quota: 20, speed: 0.5, revision: 0 };
@@ -57,4 +59,18 @@ it("counts unique cards from teammates into shared pockets and preserves format 
   expect(playback.frame!.state.players).toHaveLength(3);
   expect(playback.boardReady.length).toBeGreaterThanOrEqual(3);
   expect(playback.boardReady).not.toContain(false);
+});
+
+it("accepts the host format without duplicating controls and resets the counting lifecycle on changes", () => {
+  const props = { total: 26, quota: 20, speed: 1 };
+  const view = render(<CaptureCountingPreview {...props} mode="2vs2" />);
+  expect(screen.queryByRole("button", { name: "1vs2" })).not.toBeInTheDocument();
+  expect(playback.frame!.state.players).toHaveLength(4);
+  act(() => playback.complete());
+  expect(screen.getByRole("status")).toHaveTextContent("Counting complete");
+  view.rerender(<CaptureCountingPreview {...props} mode="1vs2" />);
+  expect(playback.frame!.state.players).toHaveLength(3);
+  expect(screen.getByRole("status")).toHaveTextContent(
+    "Counting captured cards into each team pocket",
+  );
 });

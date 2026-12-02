@@ -1,6 +1,6 @@
 import type { Experiment, Study } from "./lab";
 
-export type PlaygroundExperiment = Experiment | "table-bonus" | "clean-table";
+export type PlaygroundExperiment = Experiment | "table-bonus" | "clean-table" | "points";
 
 type Lesson = {
   experiment: PlaygroundExperiment;
@@ -173,6 +173,13 @@ const tableLessons: Lesson[] = [
       "Count each collected pile into its team's pocket on the counter artwork. Quota cards and extra cards enter the same pocket; each extra card adds a bonus point.",
   },
   {
+    experiment: "points",
+    label: "Earned points",
+    libraries: "GSAP · React",
+    description:
+      "Choose an award variation in Live tuning, then watch it travel into the scoreboard. Queue awards or reset to replay from zero.",
+  },
+  {
     experiment: "reset-table",
     label: "Reset table",
     libraries: "GSAP",
@@ -187,3 +194,15 @@ export const studies: { value: Study; label: string }[] = [
   { value: "deck", label: "Deck stack" },
   { value: "table", label: "Table" },
 ];
+
+/** Catalog order includes the live-flow example shown alongside the Sing studies. */
+export const singStudyOrder = [
+  "pair",
+  "patrol",
+  "watchtower",
+  "register",
+  "big-house",
+  "small-house",
+  "three-of-a-kind",
+  "live-flow",
+] as const;

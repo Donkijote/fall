@@ -1,100 +1,50 @@
-import { ArrowLeft, Play, RotateCcw } from "lucide-react";
-import { useEffect, useState, useSyncExternalStore } from "react";
-import { Link } from "react-router";
+import { Play, RotateCcw } from "lucide-react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Link, useSearchParams } from "react-router";
 
-import { SelectField, TextInput } from "@/components";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { RULES } from "@/domain/constants/rules";
+import { ActionButton, type PreviewSlots } from "@/components";
+import { HallReturnAction } from "@/components/navigation/HallReturnAction";
+import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { ScoreAwardsPreview, TableBonusPreview, CleanTablePreview } from "@/modules/match";
 import { HOME_PATH } from "@/routes/Routes";
 
 import { createHowlerAudio } from "../adapters/audio/howlerAudio";
-import { createZustandLabState } from "../adapters/state/zustandLabState";
 import { LabViewport } from "../adapters/three/LabViewport";
 import { MotionContext } from "../adapters/three/MotionSettings";
-import { lessonsByStudy, studies, type PlaygroundExperiment } from "../application/catalog";
-import { createLab } from "../application/lab";
-import type { CardDropEffect, Experiment, Study } from "../application/lab";
+import { lessonsByStudy, type PlaygroundExperiment } from "../application/catalog";
+import type { Study } from "../application/lab";
+import { LabControls, defaults, type Settings } from "./components/controls/LabControls";
+import { createPreview } from "./components/layout/labPreview";
+import { StudyWorkspace } from "./components/layout/StudyWorkspace";
+import { CatalogLink } from "./components/navigation/CatalogLink";
+import { StudyTabs } from "./components/navigation/StudyTabs";
 import { SingStudies } from "./components/sings/SingStudies";
-
-type Settings = {
-  speed: number;
-  ease: string;
-  rate: number;
-  dpr: number;
-  perf: boolean;
-  effect: CardDropEffect;
-  countTotal: number;
-  countQuota: number;
-};
-const defaults: Settings = {
-  speed: 1,
-  ease: "original",
-  rate: 110,
-  dpr: 2,
-  perf: false,
-  effect: "plain",
-  countTotal: 26,
-  countQuota: RULES.modeQuotas.duel.quota,
-};
-
-// State-driven effects can start in their target state before the next frame.
-// Timelines start after their subscribers have attached to the new lab.
-const stateDrivenExperiments = new Set<Experiment>([
-  "drop-card",
-  "shatter-card",
-  "drop-hot-card",
-  "drop-flame-card",
-  "drop",
-  "reset-table",
-  "count-cards",
-]);
-
-// Reset the lab without replacing the viewport or its WebGL context.
-function createPreview(
-  audio: ReturnType<typeof createHowlerAudio>,
-  revision: number,
-  effect: CardDropEffect,
-  experiment?: Experiment,
-) {
-  const state = createZustandLabState();
-  // Dependent studies start from a settled dealt hand on every replay.
-  if (
-    experiment === "play-card" ||
-    experiment === "fall-capture" ||
-    experiment === "capture-card" ||
-    experiment === "cascade-capture"
-  ) {
-    state.update((current) => ({ ...current, tableDeals: 1 }));
-  }
-  if (experiment === "capture-card" || experiment === "cascade-capture") {
-    state.update((current) => ({
-      ...current,
-      centerDeals: 1,
-      activeCaptureMode: experiment === "cascade-capture" ? "cascade" : "card",
-    }));
-  }
-  const lab = createLab(state, audio);
-  lab.setCaptureIntensity(effect);
-  const immediate = experiment !== undefined && stateDrivenExperiments.has(experiment);
-  if (immediate) lab.run(experiment);
-  return { revision, experiment, autoplay: immediate ? undefined : experiment, lab };
-}
 
 export function AnimationPlayground() {
   const [audio] = useState(createHowlerAudio);
-  const [study, setStudy] = useState<Study | "points" | "sings">("card");
-  const [selected, setSelected] = useState<PlaygroundExperiment>("flip");
+  const [params, setParams] = useSearchParams();
+  const requestedStudy = params.get("study");
+  const study: Study | "sings" =
+    requestedStudy === "deck" || requestedStudy === "table" || requestedStudy === "sings"
+      ? requestedStudy
+      : "card";
+  const lessons = study === "sings" ? [] : lessonsByStudy[study];
+  const selected: PlaygroundExperiment =
+    lessons.find((item) => item.experiment === params.get("animation"))?.experiment ??
+    lessons[0]?.experiment ??
+    "flip";
   const [settings, setSettings] = useState(defaults);
   const [preview, setPreview] = useState(() => createPreview(audio, 0, settings.effect));
   const { lab } = preview;
   const state = useSyncExternalStore(lab.subscribe, lab.getState);
-  const lessons = study === "points" || study === "sings" ? [] : lessonsByStudy[study];
+  const navigation = `${study}:${selected}`;
+  const previousNavigation = useRef(navigation);
+  useEffect(() => {
+    if (previousNavigation.current === navigation) return;
+    previousNavigation.current = navigation;
+    audio.stop();
+    setPreview((current) => createPreview(audio, current.revision + 1, settings.effect));
+  }, [navigation, audio, settings.effect]);
 
   useEffect(() => () => audio.dispose(), [audio]);
 
@@ -112,322 +62,121 @@ export function AnimationPlayground() {
     );
   }
 
+  const catalog = lessons.map((item) => (
+    <CatalogLink
+      key={item.experiment}
+      value={item.experiment}
+      selected={selected === item.experiment}
+    >
+      {item.label}
+    </CatalogLink>
+  ));
+  const lesson = lessons.find((item) => item.experiment === selected);
+  const renderStudy = (slots: PreviewSlots) => (
+    <StudyWorkspace
+      {...slots}
+      catalog={slots.catalog ?? catalog}
+      title={
+        selected === "points"
+          ? "Earned points"
+          : selected === "table-bonus"
+            ? "Table build bonus"
+            : "Clean table bonus"
+      }
+      description={
+        selected === "points"
+          ? "Trigger an award to watch it travel into the scoreboard. Queue awards or reset to replay from zero."
+          : lesson?.description
+      }
+    />
+  );
+
   function play() {
-    if (selected === "table-bonus" || selected === "clean-table") return;
+    if (selected === "table-bonus" || selected === "clean-table" || selected === "points") return;
     audio.stop();
     audio.prepare();
     setPreview((current) => createPreview(audio, current.revision + 1, settings.effect, selected));
   }
 
   return (
-    <main className="h-dvh overflow-y-auto bg-background text-foreground">
-      <div className="mx-auto max-w-[100rem] space-y-6 p-4 sm:p-8">
-        <header className="flex flex-wrap items-center justify-between gap-4">
-          <div className="space-y-3">
-            <Link
-              to={HOME_PATH}
-              className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
-            >
-              <ArrowLeft className="size-4" /> Back to The Fall
-            </Link>
-            <div className="flex flex-wrap items-center gap-3">
-              <h1 className="text-2xl sm:text-3xl">Animation playground</h1>
-              <Badge variant="secondary">Development only</Badge>
-            </div>
-          </div>
+    <main className="h-dvh overflow-y-auto bg-background text-foreground [&_*]:transition-none">
+      <div className="mx-auto max-w-[100rem] space-y-4 pt-[max(var(--workspace-padding),env(safe-area-inset-top))] pr-[max(var(--workspace-padding),env(safe-area-inset-right))] pb-[max(var(--workspace-padding),env(safe-area-inset-bottom))] pl-[max(var(--workspace-padding),env(safe-area-inset-left))] [--workspace-padding:0.5rem] md:[--workspace-padding:1rem]">
+        <header className="flex flex-wrap items-center justify-between gap-3">
+          <HallReturnAction render={<Link to={HOME_PATH} />} className="w-fit justify-self-start" />
+          <h1 className="text-xl md:text-2xl">Animation playground</h1>
         </header>
         <Tabs
           value={study}
           onValueChange={(value) => {
-            audio.stop();
-            const nextStudy = value as Study | "points" | "sings";
-            setStudy(nextStudy);
-            if (nextStudy !== "points" && nextStudy !== "sings")
-              setSelected(lessonsByStudy[nextStudy][0].experiment);
-            setPreview((current) => createPreview(audio, current.revision + 1, settings.effect));
+            const next = new URLSearchParams(params);
+            next.set("study", value as string);
+            next.delete("sing");
+            if (value !== "sings")
+              next.set("animation", lessonsByStudy[value as Study][0].experiment);
+            else next.delete("animation");
+            setParams(next);
           }}
-          className="gap-6"
+          className="gap-4"
         >
-          <TabsList
-            aria-label="Animation studies"
-            className="flex-wrap group-data-horizontal/tabs:h-auto"
-          >
-            {studies.map((item) => (
-              <TabsTrigger key={item.value} value={item.value}>
-                {item.label}
-                <Badge variant="outline">{lessonsByStudy[item.value].length}</Badge>
-              </TabsTrigger>
-            ))}
-            <TabsTrigger value="points">Points</TabsTrigger>
-            <TabsTrigger value="sings">Sings</TabsTrigger>
-          </TabsList>
+          <StudyTabs study={study} />
           <TabsContent value={study} keepMounted>
             {study === "sings" ? (
               <SingStudies />
-            ) : study === "points" ? (
-              <Card>
-                <CardHeader>
-                  <CardTitle className="title-type font-normal">
-                    <h2>Earned points</h2>
-                  </CardTitle>
-                  <p className="text-sm text-muted-foreground">
-                    Choose a format and trigger an award to watch it travel into the scoreboard.
-                    Queue several awards or reset the scene to replay from zero.
-                  </p>
-                </CardHeader>
-                <CardContent>
-                  <ScoreAwardsPreview />
-                </CardContent>
-              </Card>
+            ) : selected === "points" ? (
+              <ScoreAwardsPreview renderLayout={renderStudy} />
+            ) : selected === "table-bonus" ? (
+              <TableBonusPreview renderLayout={renderStudy} />
+            ) : selected === "clean-table" ? (
+              <CleanTablePreview renderLayout={renderStudy} />
             ) : (
-              <div className="grid items-start gap-6 lg:grid-cols-[15rem_minmax(0,1fr)_18rem]">
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="title-type font-normal">Animation catalog</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-1">
-                    {lessons.map((item) => (
-                      <Button
-                        key={item.experiment}
-                        variant={selected === item.experiment ? "secondary" : "ghost"}
-                        aria-pressed={selected === item.experiment}
-                        className="h-auto w-full justify-start py-3 text-left whitespace-normal"
-                        onClick={() => {
-                          audio.stop();
-                          setSelected(item.experiment);
-                          setPreview((current) =>
-                            createPreview(audio, current.revision + 1, settings.effect),
-                          );
-                        }}
-                      >
-                        {item.label}
-                      </Button>
-                    ))}
-                  </CardContent>
-                </Card>
-                {selected === "table-bonus" || selected === "clean-table" ? (
-                  <div className="min-w-0 lg:col-span-2">
-                    <Card>
-                      <CardHeader>
-                        <CardTitle className="title-type font-normal">
-                          <h2>
-                            {selected === "clean-table" ? "Clean table bonus" : "Table build bonus"}
-                          </h2>
-                        </CardTitle>
-                        <p className="text-sm text-muted-foreground">
-                          {selected === "clean-table"
-                            ? "Capture the last table cards, sweep the empty space with gold, then celebrate the resolved bonus before its points reach the scoreboard."
-                            : "Slow table landings build intensity with consecutive pattern matches. A perfect table earns a larger celebration before the resolved points travel to the scoreboard."}
-                        </p>
-                      </CardHeader>
-                      <CardContent>
-                        {selected === "clean-table" ? <CleanTablePreview /> : <TableBonusPreview />}
-                      </CardContent>
-                    </Card>
-                  </div>
-                ) : (
-                  <div className="min-w-0">
-                    <MotionContext value={settings}>
-                      <LabViewport
-                        revision={preview.revision}
-                        lab={lab}
-                        state={state}
-                        settings={settings}
-                        study={study}
-                        experiment={preview.autoplay}
-                        footerActions={
-                          <>
-                            <Button onClick={play}>
-                              <Play /> Play / replay
-                            </Button>
-                            <Button
-                              variant="outline"
-                              onClick={() => {
-                                audio.stop();
-                                setPreview((current) =>
-                                  createPreview(audio, current.revision + 1, settings.effect),
-                                );
-                              }}
-                            >
-                              <RotateCcw /> Reset scene
-                            </Button>
-                          </>
-                        }
-                      />
-                    </MotionContext>
-                  </div>
-                )}
-                {selected !== "table-bonus" && selected !== "clean-table" && (
-                  <Card>
-                    <CardHeader>
-                      <CardTitle className="title-type font-normal">Live tuning</CardTitle>
-                      <p className="text-xs text-muted-foreground">
-                        Changes restart the current preview.
-                      </p>
-                    </CardHeader>
-                    <CardContent className="space-y-5">
-                      <NumericControl
-                        label="Timeline speed"
-                        value={settings.speed}
-                        min={0.25}
-                        max={2}
-                        step={0.25}
-                        change={(speed) => updateSettings({ speed })}
-                      />
-                      <Choice
-                        label="Motion easing"
-                        value={settings.ease}
-                        choices={[
-                          ["original", "Original choreography"],
-                          ["none", "Linear"],
-                          ["power2.inOut", "Smooth"],
-                          ["back.out", "Overshoot"],
-                        ]}
-                        change={(ease) => updateSettings({ ease })}
-                      />
-                      <p className="text-xs text-muted-foreground">
-                        Speed adjusts animation timing. Easing adjusts flips, deck motion, deals and
-                        plays. Impact curves and physics keep their original motion.
-                      </p>
-                      {study === "card" && (
-                        <NumericControl
-                          label="Embers per second"
-                          value={settings.rate}
-                          min={10}
-                          max={350}
-                          step={5}
-                          change={(rate) => updateSettings({ rate })}
-                        />
-                      )}
-                      {study === "table" && selected === "count-cards" && (
-                        <>
-                          <NumericControl
-                            label="Captured cards"
-                            value={settings.countTotal}
-                            min={0}
-                            max={40}
-                            step={1}
-                            change={(countTotal) =>
-                              updateSettings({ countTotal: Math.round(countTotal) })
-                            }
-                          />
-                          <Choice
-                            label="Counting quota"
-                            value={String(settings.countQuota)}
-                            choices={[
-                              [String(RULES.modeQuotas.duel.quota), "20 · Duel / team"],
-                              [String(RULES.modeQuotas.ffa3.quota), "12 · Three players"],
-                              [
-                                String(RULES.modeQuotas.ffa3.dealerQuota),
-                                "13 · Three-player dealer",
-                              ],
-                            ]}
-                            change={(quota) => updateSettings({ countQuota: Number(quota) })}
-                          />
-                        </>
-                      )}
-                      {study === "table" && selected === "fall-capture" && (
-                        <Choice
-                          label="Capture impact"
-                          value={settings.effect}
-                          choices={[
-                            ["plain", "Card drop"],
-                            ["ice", "Ice shatter"],
-                            ["heat", "Heat transfer"],
-                            ["flame", "Flame impact"],
-                          ]}
-                          change={(effect) => updateSettings({ effect: effect as CardDropEffect })}
-                        />
-                      )}
-                      <NumericControl
-                        label="Pixel ratio cap"
-                        value={settings.dpr}
-                        min={1}
-                        max={3}
-                        step={0.25}
-                        change={(dpr) => updateSettings({ dpr })}
-                      />
-                      <Label className="flex items-center gap-2">
-                        <Checkbox
-                          checked={settings.perf}
-                          onCheckedChange={(perf) => updateSettings({ perf })}
-                        />{" "}
-                        Performance HUD
-                      </Label>
-                      <Button
-                        variant="outline"
-                        className="w-full"
-                        onClick={() => updateSettings(defaults)}
-                      >
-                        Restore defaults
-                      </Button>
-                    </CardContent>
-                  </Card>
-                )}
-              </div>
+              <StudyWorkspace
+                title={lesson?.label ?? "Animation preview"}
+                description={lesson?.description}
+                catalog={catalog}
+                controls={
+                  <LabControls
+                    settings={settings}
+                    study={study}
+                    selected={selected}
+                    updateSettings={updateSettings}
+                  />
+                }
+                stage={
+                  <MotionContext value={settings}>
+                    <LabViewport
+                      revision={preview.revision}
+                      lab={lab}
+                      state={state}
+                      settings={settings}
+                      study={study}
+                      experiment={preview.autoplay}
+                      footerActions={null}
+                    />
+                  </MotionContext>
+                }
+                playback={
+                  <>
+                    <ActionButton tone="primary" onClick={play}>
+                      <Play aria-hidden="true" /> Play / replay
+                    </ActionButton>
+                    <ActionButton
+                      tone="outline"
+                      onClick={() => {
+                        audio.stop();
+                        setPreview((current) =>
+                          createPreview(audio, current.revision + 1, settings.effect),
+                        );
+                      }}
+                    >
+                      <RotateCcw aria-hidden="true" /> Reset scene
+                    </ActionButton>
+                  </>
+                }
+              />
             )}
           </TabsContent>
         </Tabs>
       </div>
     </main>
-  );
-}
-
-function NumericControl({
-  label,
-  value,
-  min,
-  max,
-  step,
-  change,
-}: {
-  label: string;
-  value: number;
-  min: number;
-  max: number;
-  step: number;
-  change: (value: number) => void;
-}) {
-  return (
-    <Label className="grid gap-2">
-      {label}
-      <TextInput
-        type="number"
-        value={value}
-        min={min}
-        max={max}
-        step={step}
-        onChange={(event) => {
-          const next = event.target.valueAsNumber;
-          if (Number.isFinite(next) && next >= min && next <= max) change(next);
-        }}
-      />
-    </Label>
-  );
-}
-
-function Choice({
-  label,
-  value,
-  choices,
-  change,
-}: {
-  label: string;
-  value: string;
-  choices: string[][];
-  change: (value: string) => void;
-}) {
-  return (
-    <div className="space-y-2">
-      <Label>{label}</Label>
-      <SelectField
-        value={value}
-        options={choices.map(([key, text]) => ({ value: key, label: text }))}
-        onValueChange={(next) => {
-          if (next) change(next);
-        }}
-        triggerProps={{ "aria-label": label, className: "w-full" }}
-      />
-    </div>
   );
 }

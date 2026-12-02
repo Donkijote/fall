@@ -54,6 +54,21 @@
 - The user already runs the app on port 3000. Reuse it; do not start another server.
 - Preserve manual edits and deletions. Do not commit or push without a request.
 
+# Animation playground additions
+
+- Before adding or changing playground animations, follow
+  [Adding an animation](src/modules/animationPlayground/README.md#adding-an-animation).
+- Reuse the shared workspace: catalog on the left, stage and playback/reset in
+  the center, modifiers and variations in Live tuning on the right. Use the
+  existing GuideLink catalog and ChoiceButton/ChoicePanel tabs and shared controls.
+- Categorize by the animation's subject: Card, Deck stack, Table (including
+  captures, counting, bonuses and earned points), or Sings (including declaration
+  studies and live Sing flow). Keep variations within their study's modifiers;
+  do not create a new top-level tab or nested page for a variation.
+- Register additions in the owning catalog and derive tab counters from that
+  catalog. Preserve navigation, responsive scrolling and animation/audio cleanup,
+  and verify the actual composed study as described in the module README.
+
 # Git workflow
 
 - When beginning implementation of an issue, move its existing item in the

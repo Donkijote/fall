@@ -134,31 +134,36 @@ function CountingTable({
 
 /** Uses the live counter artwork, measured pockets and card renderer. */
 export function CaptureCountingPreview({
+  mode: controlledMode,
   total,
   quota,
   speed = 1,
   revision = 0,
 }: {
+  mode?: GameMode;
   total: number;
   quota: number;
   speed?: number;
   revision?: number;
 }) {
-  const [mode, setMode] = useState<GameMode>("2vs2");
+  const [localMode, setMode] = useState<GameMode>("2vs2");
+  const mode = controlledMode ?? localMode;
   return (
     <div className="absolute inset-0 flex flex-col gap-2 p-2">
-      <div className="flex flex-wrap justify-center gap-2">
-        {(["1vs1", "1vs2", "2vs2"] as const).map((value) => (
-          <ActionButton
-            key={value}
-            tone="outline"
-            aria-pressed={mode === value}
-            onClick={() => setMode(value)}
-          >
-            {value}
-          </ActionButton>
-        ))}
-      </div>
+      {controlledMode === undefined && (
+        <div className="flex flex-wrap justify-center gap-2">
+          {(["1vs1", "1vs2", "2vs2"] as const).map((value) => (
+            <ActionButton
+              key={value}
+              tone="outline"
+              aria-pressed={mode === value}
+              onClick={() => setMode(value)}
+            >
+              {value}
+            </ActionButton>
+          ))}
+        </div>
+      )}
       <div className="relative min-h-0 flex-1">
         <CountingTable
           key={`${mode}:${total}:${quota}:${speed}:${revision}`}

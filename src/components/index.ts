@@ -27,3 +27,8 @@ export { GuideLink } from "./navigation/GuideLink";
 export { NumberMedallion } from "./hud/NumberMedallion";
 
 export { WindowDragRegion } from "./navigation/WindowDragRegion";
+
+export { PreviewLayout } from "./surfaces/PreviewLayout";
+export type { PreviewSlots, PreviewLayoutProps } from "./surfaces/PreviewLayout";
+
+export { ChoicePanel } from "./controls/ChoicePanel";

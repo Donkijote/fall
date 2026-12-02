@@ -13,3 +13,7 @@ Artwork identities and generation/export instructions live in
 the screen test verifies selection and all 40 accessible faces.
 
 `src/routes/Router.test.tsx` verifies the development route and production exclusion. The HomeLobby integration tests verify the grouped Settings links and that production Settings retains deck selection without developer links.
+
+The screen uses the shared `HallReturnAction` for its header's **Back to Hall**
+control, matching the other developer screens. Its explicit home `Link` preserves
+ordinary navigation without the Help-focus restoration reserved for guide returns.

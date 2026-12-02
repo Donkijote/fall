@@ -1,5 +1,7 @@
+import type { PreviewLayoutProps } from "@/components";
+
 import { SingStudyPreview } from "./sings/SingStudyPreview";
 
-export function PairSingPreview() {
-  return <SingStudyPreview family="pair" />;
+export function PairSingPreview(props: PreviewLayoutProps = {}) {
+  return <SingStudyPreview {...props} family="pair" />;
 }

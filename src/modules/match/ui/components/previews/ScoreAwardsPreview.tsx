@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 
-import { ActionButton } from "@/components";
+import { ActionButton, ChoiceButton, PreviewLayout, type PreviewLayoutProps } from "@/components";
+import { ToggleGroup } from "@/components/ui/toggle-group";
 import type { GameMode, ScoreAward } from "@/domain/entities/GameState";
 import { createMatchState } from "@/domain/services/matchSetup";
 import { awardPoints } from "@/domain/services/scoring";
@@ -15,7 +16,12 @@ import { useScorePresentation } from "../flow/useScorePresentation";
 const sideName = (side: string) => `Side ${side}`;
 const reasons = ["opening", "sing", "clear", "fall", "count", "other"] as const;
 
-function PreviewTable({ mode }: { mode: GameMode }) {
+function PreviewTable({
+  mode,
+  controls,
+  playback,
+  renderLayout,
+}: { mode: GameMode; controls: React.ReactNode; playback: React.ReactNode } & PreviewLayoutProps) {
   const root = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
   const [frame, setFrame] = useState<MatchFrame>(() => ({
@@ -35,84 +41,117 @@ function PreviewTable({ mode }: { mode: GameMode }) {
     });
   }
   return (
-    <div className="grid gap-3">
-      <div className="flex flex-wrap gap-2">
-        {reasons.map((reason) => (
-          <ActionButton key={reason} tone="outline" onClick={() => add(reason)}>
-            {scoreAwardLabel({ reason } as ScoreAward)}
+    <PreviewLayout
+      renderLayout={renderLayout}
+      playback={
+        <>
+          {playback}
+          <ActionButton
+            tone="outline"
+            onClick={() => setFrame(({ state }) => ({ state: { ...state }, snapshot: true }))}
+          >
+            Reconnect snapshot
           </ActionButton>
-        ))}
-        <ActionButton tone="outline" onClick={() => add("count", true)}>
-          All recipients
-        </ActionButton>
-        <ActionButton tone="outline" onClick={() => add("sing", false, true)}>
-          Winning amount
-        </ActionButton>
-        <ActionButton
-          tone="outline"
-          onClick={() => setFrame(({ state }) => ({ state: { ...state }, snapshot: true }))}
+        </>
+      }
+      controls={
+        <div className="grid gap-4">
+          {controls}
+          <div
+            role="group"
+            aria-label="Award variations"
+            className="grid gap-2 [&_button]:w-full [&_button]:justify-start [&_button]:px-3 [&_button]:text-left [&_button]:whitespace-normal"
+          >
+            {reasons.map((reason) => (
+              <ActionButton key={reason} tone="outline" onClick={() => add(reason)}>
+                {scoreAwardLabel({ reason } as ScoreAward)}
+              </ActionButton>
+            ))}
+            <ActionButton tone="outline" onClick={() => add("count", true)}>
+              All recipients
+            </ActionButton>
+            <ActionButton tone="outline" onClick={() => add("sing", false, true)}>
+              Winning amount
+            </ActionButton>
+          </div>
+        </div>
+      }
+      stage={
+        <div
+          ref={root}
+          className="relative isolate h-[clamp(18rem,58dvh,40rem)] overflow-hidden rounded-md bg-background"
         >
-          Reconnect snapshot
-        </ActionButton>
-      </div>
-      <div ref={root} className="relative isolate h-96 overflow-hidden rounded-md bg-background">
-        <div className="absolute inset-x-0 top-2 flex justify-center">
-          <MatchScoreboard
-            state={frame.state}
-            sideName={sideName}
-            displayed={points.displayed}
+          <div className="absolute inset-x-0 top-2 flex justify-center">
+            <MatchScoreboard
+              state={frame.state}
+              sideName={sideName}
+              displayed={points.displayed}
+              reducedMotion={reducedMotion}
+            />
+          </div>
+          <div className="absolute inset-x-4 bottom-4 flex justify-around gap-2">
+            {frame.state.players.map((player) => (
+              <div key={player.id} className="grid gap-2 text-sm text-foreground">
+                <span data-match-hand={player.id}>
+                  {player.id} · Side {player.team}
+                </span>
+                <span data-collector={player.id} className="text-muted-foreground">
+                  Capture pocket
+                </span>
+              </div>
+            ))}
+          </div>
+          <MatchPointsLayer
+            board={root}
+            award={points.pending[0]}
             reducedMotion={reducedMotion}
+            returning={false}
+            sideName={sideName}
+            arrive={points.arrive}
           />
+          <p role="status" className="sr-only">
+            {points.announcement}
+          </p>
         </div>
-        <div className="absolute inset-x-4 bottom-4 flex justify-around gap-2">
-          {frame.state.players.map((player) => (
-            <div key={player.id} className="grid gap-2 text-sm text-foreground">
-              <span data-match-hand={player.id}>
-                {player.id} · Side {player.team}
-              </span>
-              <span data-collector={player.id} className="text-muted-foreground">
-                Capture pocket
-              </span>
-            </div>
-          ))}
-        </div>
-        <MatchPointsLayer
-          board={root}
-          award={points.pending[0]}
-          reducedMotion={reducedMotion}
-          returning={false}
-          sideName={sideName}
-          arrive={points.arrive}
-        />
-        <p role="status" className="sr-only">
-          {points.announcement}
-        </p>
-      </div>
-    </div>
+      }
+    />
   );
 }
 
-export function ScoreAwardsPreview() {
+export function ScoreAwardsPreview({ renderLayout }: PreviewLayoutProps = {}) {
   const [mode, setMode] = useState<GameMode>("1vs1");
   const [revision, setRevision] = useState(0);
   return (
-    <div className="grid gap-3">
-      <div className="flex gap-2">
-        {(["1vs1", "1vs2", "2vs2"] as const).map((value) => (
-          <ActionButton
-            key={value}
-            tone="outline"
-            aria-pressed={mode === value}
-            onClick={() => setMode(value)}
+    <PreviewTable
+      key={`${mode}:${revision}`}
+      mode={mode}
+      renderLayout={renderLayout}
+      controls={
+        <div className="grid gap-2">
+          <span className="text-xs text-muted-foreground">Match format</span>
+          <ToggleGroup
+            aria-label="Match format"
+            value={[mode]}
+            onValueChange={(values) => {
+              if (values[0]) setMode(values[0] as GameMode);
+            }}
+            orientation="vertical"
+            className="w-full"
+            spacing={2}
           >
-            {value}
-          </ActionButton>
-        ))}
+            {(["1vs1", "1vs2", "2vs2"] as const).map((value) => (
+              <ChoiceButton key={value} value={value}>
+                {value}
+              </ChoiceButton>
+            ))}
+          </ToggleGroup>
+        </div>
+      }
+      playback={
         <ActionButton tone="outline" onClick={() => setRevision((current) => current + 1)}>
           Reset scene
         </ActionButton>
-      </div>
-      <PreviewTable key={`${mode}:${revision}`} mode={mode} />
-    </div>
+      }
+    />
   );
 }

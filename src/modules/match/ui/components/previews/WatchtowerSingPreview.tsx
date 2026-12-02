@@ -1,5 +1,7 @@
+import type { PreviewLayoutProps } from "@/components";
+
 import { SingStudyPreview } from "./sings/SingStudyPreview";
 
-export function WatchtowerSingPreview() {
-  return <SingStudyPreview family="watchtower" />;
+export function WatchtowerSingPreview(props: PreviewLayoutProps = {}) {
+  return <SingStudyPreview {...props} family="watchtower" />;
 }

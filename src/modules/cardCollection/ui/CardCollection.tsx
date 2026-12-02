@@ -1,8 +1,8 @@
 import { Link } from "react-router";
 
-import { ActionButton } from "@/components";
 import { DeckPicker } from "@/components/cards/DeckPicker";
 import { useDeckArtwork } from "@/components/cards/useDeckArtwork";
+import { HallReturnAction } from "@/components/navigation/HallReturnAction";
 import { cardDecks } from "@/domain/artwork/decks";
 import { updateGamePreferences } from "@/infrastructure/preferences/gamePreferences";
 import { HOME_PATH } from "@/routes/Routes";
@@ -16,14 +16,7 @@ export function CardCollection() {
     <main className="h-dvh overflow-y-auto bg-background px-4 pt-[max(1.5rem,var(--safe-area-top))] pb-[max(1.5rem,var(--safe-area-bottom))] text-foreground lg:px-8">
       <div className="mx-auto grid max-w-7xl gap-8">
         <header className="grid gap-4">
-          <ActionButton
-            nativeButton={false}
-            role="link"
-            render={<Link to={HOME_PATH} />}
-            className="justify-self-start"
-          >
-            Hall
-          </ActionButton>
+          <HallReturnAction render={<Link to={HOME_PATH} />} className="w-fit justify-self-start" />
           <div className="flex flex-wrap items-center justify-between gap-4">
             <h1 className="text-3xl">Card collection</h1>
             <DeckPicker

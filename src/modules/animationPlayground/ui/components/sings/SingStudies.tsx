@@ -1,7 +1,6 @@
-import { useState } from "react";
+import { useSearchParams } from "react-router";
 
-import { ActionButton } from "@/components";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { type PreviewSlots } from "@/components";
 import {
   PairSingPreview,
   PatrolSingPreview,
@@ -12,6 +11,10 @@ import {
   ThreeOfAKindSingPreview,
   SingFlowPreview,
 } from "@/modules/match";
+
+import { singStudyOrder } from "../../../application/catalog";
+import { StudyWorkspace } from "../layout/StudyWorkspace";
+import { CatalogLink } from "../navigation/CatalogLink";
 
 const studies = {
   "three-of-a-kind": {
@@ -57,61 +60,38 @@ const studies = {
       "A stone tower emerges through low mist. Its lookout lantern sweeps the scene, a pennant stirs, and the tower recedes into the mist.",
   },
 };
-const choices = [
-  "pair",
-  "patrol",
-  "watchtower",
-  "register",
-  "big-house",
-  "small-house",
-  "three-of-a-kind",
-] as const;
+const choices = singStudyOrder.filter((choice) => choice !== "live-flow");
 
 export function SingStudies() {
-  const [flow, setFlow] = useState(false);
-  const [selected, setSelected] = useState<keyof typeof studies>("pair");
-  const { name, description, Preview } = studies[selected];
-  return (
+  const [params] = useSearchParams();
+  const requested = params.get("sing");
+  const selected =
+    requested === "live-flow" || (requested && Object.hasOwn(studies, requested))
+      ? (requested as keyof typeof studies | "live-flow")
+      : "pair";
+  const live = selected === "live-flow";
+  const study = live ? undefined : studies[selected];
+  const catalog = (
     <>
-      <Card>
-        <CardHeader>
-          <div role="group" aria-label="Sing studies" className="mb-2 flex flex-wrap gap-2">
-            {choices.map((choice) => (
-              <ActionButton
-                key={choice}
-                tone={selected === choice ? "primary" : "outline"}
-                aria-pressed={selected === choice}
-                onClick={() => setSelected(choice)}
-              >
-                {studies[choice].name}
-              </ActionButton>
-            ))}
-          </div>
-          <CardTitle className="title-type font-normal">
-            <h2>{name} declaration</h2>
-          </CardTitle>
-          <p className="text-sm text-muted-foreground">{description}</p>
-        </CardHeader>
-        <CardContent>
-          <Preview key={selected} />
-        </CardContent>
-      </Card>
-      <Card>
-        <CardHeader>
-          <CardTitle className="font-normal">Live declaration and deal settlement</CardTitle>
-          <p className="text-sm text-muted-foreground">
-            Play through declarations, end-of-deal awards and the match-winning handoff.
-          </p>
-          <ActionButton tone="outline" onClick={() => setFlow((value) => !value)}>
-            {flow ? "Close live flow" : "Open live flow"}
-          </ActionButton>
-        </CardHeader>
-        {flow && (
-          <CardContent>
-            <SingFlowPreview />
-          </CardContent>
-        )}
-      </Card>
+      {choices.map((choice) => (
+        <CatalogLink parameter="sing" key={choice} value={choice} selected={selected === choice}>
+          {studies[choice].name}
+        </CatalogLink>
+      ))}
+      <CatalogLink parameter="sing" value="live-flow" selected={live}>
+        Open live flow
+      </CatalogLink>
     </>
   );
+  const renderLayout = (slots: PreviewSlots) => (
+    <StudyWorkspace
+      {...slots}
+      catalog={catalog}
+      title={study ? `${study.name} declaration` : "Live declaration and deal settlement"}
+      description={study?.description}
+    />
+  );
+  if (!study) return <SingFlowPreview renderLayout={renderLayout} />;
+  const Preview = study.Preview;
+  return <Preview key={selected} renderLayout={renderLayout} />;
 }
