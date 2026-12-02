@@ -19,16 +19,12 @@ export function StudyTabs({ study }: { study: string }) {
       className="max-w-full flex-wrap justify-start gap-1 p-1.5 group-data-horizontal/tabs:h-auto data-[variant=line]:rounded-md"
     >
       {choices.map(({ value, label, count }) => (
-        <Tabs.Tab
+        <ChoiceButton
           key={value}
           value={value}
-          render={
-            <ChoiceButton
-              value={value}
-              pressed={study === value}
-              className="title-type font-normal text-artwork-foreground"
-            />
-          }
+          pressed={study === value}
+          render={<Tabs.Tab value={value} />}
+          className="title-type font-normal text-artwork-foreground"
         >
           {label}
           {count !== undefined && (
@@ -39,7 +35,7 @@ export function StudyTabs({ study }: { study: string }) {
               {count}
             </Badge>
           )}
-        </Tabs.Tab>
+        </ChoiceButton>
       ))}
     </TabsList>
   );

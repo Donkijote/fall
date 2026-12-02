@@ -28,7 +28,8 @@ there are no nested preview pages or additional stacked control cards.
 | Sings → Open live flow | The actual `SingFlowPreview` replaces the illustration study                      | Match format, deal example and winning seat; center reset, duplicate delivery and reconnect                                                                     |
 
 `StudyTabs` composes native Base UI tabs with controlled `ChoiceButton` options
-inside `ChoicePanel`, retaining arrow-key navigation and selected-tab semantics.
+inside `ChoicePanel`, retaining native manual activation: arrow keys move focus,
+Enter/Space selects, and the active tab exposes its selected state.
 `ChoicePanel` promotes the opening-deal selector’s input frame to a shared owner;
 the opening-deal groups reuse it as well. `CatalogLink` composes `GuideLink` leather
 bookmarks with query-string navigation (`study`, `animation`, `sing`), selected-link
