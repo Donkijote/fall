@@ -6,6 +6,7 @@ import { singFamily } from "@/domain/rules/singFamilies";
 import { bestHand } from "@/domain/services/resolveHands";
 import { needsSingDeclaration, beginSingDeal } from "@/domain/services/singDeclarations";
 
+import { cleanTablePreview } from "./cleanTablePreview";
 import {
   countRound,
   declareMatchSing,
@@ -29,6 +30,30 @@ function assertFullDeck(state: GameState) {
 }
 
 afterEach(() => vi.restoreAllMocks());
+
+test.each(["1vs1", "1vs2", "2vs2"] as const)(
+  "%s publishes last-card capture awards with empty hands before the next deal, even without a Sing ledger",
+  (mode) => {
+    const { before } = cleanTablePreview({ mode, example: "capture", player: 0 });
+    const card = before.players[0].hand[0];
+    for (const player of before.players) {
+      player.collected.push(...player.hand.filter((held) => held !== card));
+      player.hand = player.id === "local" ? [card] : [];
+    }
+    const frames = playMatchCard(before, "local", card);
+    expect(frames.map(({ motion }) => motion?.kind)).toEqual([
+      "collect",
+      undefined,
+      "deal",
+      undefined,
+    ]);
+    expect(frames[1].state.players.every(({ hand }) => hand.length === 0)).toBe(true);
+    expect(frames[1].state.scoreAwards?.at(-1)).toMatchObject({ reason: "clear", amount: 4 });
+    expect(frames[2].state.players.every(({ hand }) => hand.length === 3)).toBe(true);
+    assertFullDeck(frames[1].state);
+    assertFullDeck(frames.at(-1)!.state);
+  },
+);
 
 test.each([
   ["1vs1", 2, [1, 2]],

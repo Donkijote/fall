@@ -81,8 +81,8 @@ export function PlayableBoard({
   );
   const feedbackBusy = bonus.busy || clean.busy;
   useLayoutEffect(() => {
-    bonusFeedbackBusy?.(feedbackBusy || points.pending.length > 0);
-  }, [feedbackBusy, points.pending.length, bonusFeedbackBusy]);
+    bonusFeedbackBusy?.(feedbackBusy || points.busy);
+  }, [feedbackBusy, points.busy, bonusFeedbackBusy]);
   const seats = getMatchSeats(mode);
   const activePlayer = getActiveSeatPlayer(frame);
   const landing =

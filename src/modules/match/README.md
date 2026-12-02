@@ -1,5 +1,93 @@
 # Local Tavern match
 
+## Background and resume policy (#155)
+
+The local match queue previously waited for rendered card/Sing completion and
+the board's bonus/points feedback gate. Browsers can stop animation frames in a
+hidden page while timers and audio clocks follow different suspension policies;
+the rendering deadline alone cannot release every DOM/points gate reliably.
+
+`ui/components/flow/useMatchBackground` adapts Page Visibility through a React
+external store. Visible but unfocused windows keep normal playback. Hidden tabs
+and minimized windows unmount `PlayableBoard` and stop the atmosphere. Existing
+layout-effect disposal cancels GSAP contexts, canvas playback, pending cues,
+audio sessions, measurement listeners and illustration loading. An interrupted
+presentation is cancelled, not paused for later replay.
+
+`useLocalMatch` keeps the authoritative queue outside that presentation lifetime.
+On hide it replaces the queued transition with its final state marked as a
+snapshot. A transition already contains the outcome of the move/award, so this
+never reruns game rules. While hidden, bot/dealer/counting timers publish final
+snapshots directly without animation callbacks or presentation gates. The human
+player's card, declaration and dealer choices still require input. Explicit
+leave-dialog pause and route return still stop automatic turns; decorative bonus
+and points gates are released on hide. An unfinished lobby fade is also released.
+
+On return the board mounts against that snapshot: cards, current player, scores,
+declaration state and result all come from the same authoritative state. Historical
+awards establish the points baseline and do not replay announcements, sound or
+illustrations. Subsequent new moves retain normal motion/audio and score delivery.
+The existing frame-identity check rejects completion callbacks from disposed
+renderers after the queue advances.
+
+### Verification and browser limits (2026-12-02)
+
+- 686 tests across 126 files pass, along with formatting/lint, TypeScript and the
+  production build/shipped-license checks.
+- Added hook regressions complete seeded matches in Duel, Free-for-all and Teams
+  with full/reduced motion and repeated background transitions. They cover Sings,
+  card plays/captures, score totals, counting/new rounds, match completion, unique
+  award IDs, conservation of all 40 cards, stale callbacks, human-input boundaries,
+  explicit pause, navigation and timer cleanup.
+- Composed Tavern tests use the real board and a deliberately stalled renderer.
+  They verify visibility-driven disposal, bypass of the opening-bonus gate,
+  30-second simulated absences, bot progression to the human turn, current score
+  display, no historical points/source feedback on resume, and enabled input in
+  all three formats. Visibility subscription also runs under Strict Mode and
+  distinguishes blur from hiding. Existing motion/audio lifecycle tests cover
+  cancellation and stopping active/pending cues.
+- These are jsdom/fake-timer checks, not real browser certification. Actual tab
+  switching, short/extended absences and background/minimized-window checks on
+  macOS browsers and iOS remain **pending**; no browser/version is certified here.
+
+Browser timers can be throttled (so bot turns can take longer), and a fully frozen,
+discarded or OS-suspended page cannot execute local authority code. This policy
+does not promise wall-clock turn progression during total suspension or persist a
+discarded match. Once execution resumes, state proceeds without waiting for old
+rendering and without replaying missed presentation. Real server authority and
+durable reconnect remain separate work under #144.
+
+### Owner verification and final-card ordering follow-up (2026-12-02)
+
+The owner reports natural resume after inactivity on web, macOS and iOS, and
+confirms that the #155 changes work correctly. This is owner-reported platform
+verification, superseding the pending owner review above. Browser/version names,
+exact absence durations and specific minimized-window cases were not supplied;
+no additional agent-run browser certification is claimed.
+
+The owner also reported a final-card clean-table celebration appearing after the
+next hand was dealt. A regression reproduces that ordering for match states
+without a Sing ledger: finalization used to deal immediately, so the score queue
+only received the capture award after the deal motion. All local final-card
+transitions now defer the deal and publish an empty-hand score frame first,
+whether or not a declaration ledger exists. The existing celebration and points
+queue completes there before the queued deal. Retained Sing awards use the same
+handoff; no settlement illustration replay is introduced. The parent playback
+gate now includes score settling as well as pending awards.
+
+Composed Tavern regressions cover clean table alone and clean table plus Sing,
+with and without a ledger, in every format and with full/reduced motion. They
+hold the actual celebration/points timelines to prove that even a long wait
+cannot start the next deal, then verify every point and the scoreboard before
+releasing it. Domain tests additionally check full-deck conservation across the
+empty-hand score frame and subsequent deal. Background snapshots retain their
+existing immediate reconciliation policy.
+
+Verification: 707 tests across 126 files pass; the final affected regressions,
+formatting/lint, TypeScript and production build/license checks pass. The owner
+platform report applies to the inactivity fix; this ordering follow-up is
+automated-test verified.
+
 ## Live Sing declarations and end-of-deal settlement (#128)
 
 The approved artwork now runs in the local Tavern match as well as the playground.
