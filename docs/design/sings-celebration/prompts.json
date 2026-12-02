@@ -1011,6 +1011,17 @@
         "../../../src/domain/services/singDeclarations.ts"
       ],
       "verification": "669 tests; 27 browser scenarios across three formats/ten landscape sizes; formatting/lint and production build/license checks pass."
+    },
+    {
+      "date": "2026-12-02",
+      "status": "Mobile layout refinement approved by the owner on 2026-12-02; no new generation",
+      "request": "Compact iOS Sing choices into one row and reduce mobile declaration illustration size.",
+      "implementation": "Seven compact columns, narrower phone panel, contained thumbnails and wrapped labels with minimum 44px touch targets. Shared seat-relative placement scales every family and both Three of a Kind values to 78% on boards narrower than 1024 CSS pixels. Desktop scene sizes and artwork exports are unchanged.",
+      "references": [
+        "../../../src/modules/match/application/singPlacement.ts",
+        "../../../src/modules/match/ui/components/flow/sings/SingDeclarationChoice.tsx"
+      ],
+      "verification": "Browser picker geometry passed at eleven landscape sizes, including 874x402. The owner approved the result and requested commit/push on 2026-12-02; broader native-device certification remains pending."
     }
   ],
   "three_kind_source_references": [

@@ -836,3 +836,13 @@ formats and ten landscape sizes cover valid/lower/incorrect claims, No Sing,
 optional configuration, ties, match wins, correct bots, negative scores and card
 input recovery. Full and reduced motion were exercised. Server authority remains
 part of #129; this implementation is the local authority and its UI adapter.
+
+### Mobile Sing sizing
+
+`SingDeclarationChoice` uses seven compact columns on phone landscape layouts,
+with contained thumbnails, wrapping labels and minimum 44px touch targets. Larger
+layouts retain the desktop panel and icon sizes. `singPlacement` applies a 0.78
+scale to declaration scenes on boards narrower than 1024 CSS pixels before
+positioning them beside their seat. This shared application layout covers every
+family, both Three of a Kind values and the playground studies, without changing
+scene timing or scoring.

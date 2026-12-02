@@ -23,7 +23,7 @@ export function SingChoiceArtwork({ family }: { family: SingFamily }) {
   return (
     <span
       aria-hidden="true"
-      className="flex h-6 w-16 items-center justify-center sm:h-10 sm:w-20 [@media(max-height:450px)]:h-6"
+      className="flex h-6 w-full max-w-12 items-center justify-center lg:h-10 lg:max-w-20 [@media(max-height:450px)]:h-6"
     >
       {artwork[family].map((src, index) => (
         <img

@@ -5,10 +5,13 @@ export function singPlacement(
   { aspectRatio, maxWidth }: { aspectRatio: number; maxWidth: number },
 ) {
   const inset = 8;
-  const width = Math.max(
-    0,
-    Math.min(maxWidth, board.width * 0.36, (board.height - inset * 2) * 0.8 * aspectRatio),
-  );
+  const scale = board.width < 1024 ? 0.78 : 1;
+  const width =
+    scale *
+    Math.max(
+      0,
+      Math.min(maxWidth, board.width * 0.36, (board.height - inset * 2) * 0.8 * aspectRatio),
+    );
   const height = width / aspectRatio;
   const rightSpace = board.width - seat.right - inset;
   const leftSpace = seat.left - inset;

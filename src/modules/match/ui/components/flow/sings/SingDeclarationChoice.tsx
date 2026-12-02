@@ -22,7 +22,7 @@ export function SingDeclarationChoice({
   const choices = singDeclarationOptions(allowOptional);
   const claim = choices.some((choice) => choice.family === selected) ? selected : null;
   return (
-    <FramedCard className="absolute top-[40%] left-1/2 z-30 w-[min(94%,44rem)] -translate-1/2 gap-2 p-2 sm:p-3 [&_*]:transition-none [@media(max-height:450px)]:p-2">
+    <FramedCard className="absolute top-[40%] left-1/2 z-30 w-[min(94%,38rem)] -translate-1/2 gap-2 p-2 sm:p-3 lg:w-[min(94%,44rem)] [&_*]:transition-none [@media(max-height:450px)]:p-2">
       <fieldset disabled={disabled} className="grid justify-items-center gap-2">
         <legend className="mb-1 w-full text-center title-type text-sm">Choose your Sing</legend>
         <ToggleGroup
@@ -30,17 +30,19 @@ export function SingDeclarationChoice({
           value={claim ? [claim] : []}
           onValueChange={([value]) => setSelected(isSingFamily(value) ? value : null)}
           aria-label="Sing to declare"
-          className="grid w-full grid-cols-4 gap-1 lg:grid-cols-7"
+          className="grid w-full grid-cols-7 items-stretch gap-1 lg:items-center"
         >
           {choices.map(({ family, name }) => (
             <ChoiceButton
               key={family}
               value={family}
               aria-label={name}
-              className="grid h-auto min-h-14 min-w-0 justify-items-center gap-1 px-1 py-1 text-[0.625rem] leading-tight sm:text-xs [@media(max-height:450px)]:text-[0.625rem]"
+              className="grid h-full min-h-16 min-w-11 content-center justify-items-center gap-1 px-1 py-1 text-[0.5625rem] leading-tight sm:text-[0.625rem] lg:h-auto lg:min-h-14 lg:content-normal lg:text-xs"
             >
               <SingChoiceArtwork family={family} />
-              <span className="title-type font-normal">{name}</span>
+              <span className="w-full text-center title-type font-normal [overflow-wrap:anywhere] whitespace-normal">
+                {name}
+              </span>
             </ChoiceButton>
           ))}
         </ToggleGroup>

@@ -874,3 +874,24 @@ selection, confirmation, No Sing and the immediate one-point incorrect-claim
 penalty. The Sings chapter also explains one attempt, negative/shared-side scores,
 the common Pair choice and valid awards at empty hands. Browsing a choice does
 not incur a penalty; confirming the incorrect declaration does.
+
+### Mobile picker and illustration sizing (2026-12-02)
+
+The owner reported excessive iOS picker spacing and oversized declaration art,
+with macOS already working well. All seven choices now share one row below the
+desktop breakpoint, in a narrower panel with smaller contained thumbnails and
+wrapped labels. Touch targets stay at least 44×44 CSS pixels. Desktop retains its
+44rem panel, larger thumbnails and text. Confirmation, penalty rules and keyboard
+selection are unchanged.
+
+Shared board-relative `singPlacement` reduces width and height to 78% on boards
+narrower than 1024 CSS pixels, then computes placement beside the seat using the
+new dimensions. All seven families and both Three of a Kind values use this
+layout in live play and playground studies. Larger boards retain their existing
+size. No runtime artwork, generation or choreography was changed.
+
+Browser layout checks pass at all ten supported landscape sizes plus 874×402,
+matching the supplied iOS screenshot proportions: one row, no choice overflow,
+44px touch targets, contained panel and readable local cards. These are browser
+checks. The owner approved the mobile result and requested commit/push on
+2026-12-02; broader native-device certification remains pending.
