@@ -1,5 +1,62 @@
 # Local Tavern match
 
+## Background and resume policy (#155)
+
+The local match queue previously waited for rendered card/Sing completion and
+the board's bonus/points feedback gate. Browsers can stop animation frames in a
+hidden page while timers and audio clocks follow different suspension policies;
+the rendering deadline alone cannot release every DOM/points gate reliably.
+
+`ui/components/flow/useMatchBackground` adapts Page Visibility through a React
+external store. Visible but unfocused windows keep normal playback. Hidden tabs
+and minimized windows unmount `PlayableBoard` and stop the atmosphere. Existing
+layout-effect disposal cancels GSAP contexts, canvas playback, pending cues,
+audio sessions, measurement listeners and illustration loading. An interrupted
+presentation is cancelled, not paused for later replay.
+
+`useLocalMatch` keeps the authoritative queue outside that presentation lifetime.
+On hide it replaces the queued transition with its final state marked as a
+snapshot. A transition already contains the outcome of the move/award, so this
+never reruns game rules. While hidden, bot/dealer/counting timers publish final
+snapshots directly without animation callbacks or presentation gates. The human
+player's card, declaration and dealer choices still require input. Explicit
+leave-dialog pause and route return still stop automatic turns; decorative bonus
+and points gates are released on hide. An unfinished lobby fade is also released.
+
+On return the board mounts against that snapshot: cards, current player, scores,
+declaration state and result all come from the same authoritative state. Historical
+awards establish the points baseline and do not replay announcements, sound or
+illustrations. Subsequent new moves retain normal motion/audio and score delivery.
+The existing frame-identity check rejects completion callbacks from disposed
+renderers after the queue advances.
+
+### Verification and browser limits (2026-12-02)
+
+- 686 tests across 126 files pass, along with formatting/lint, TypeScript and the
+  production build/shipped-license checks.
+- Added hook regressions complete seeded matches in Duel, Free-for-all and Teams
+  with full/reduced motion and repeated background transitions. They cover Sings,
+  card plays/captures, score totals, counting/new rounds, match completion, unique
+  award IDs, conservation of all 40 cards, stale callbacks, human-input boundaries,
+  explicit pause, navigation and timer cleanup.
+- Composed Tavern tests use the real board and a deliberately stalled renderer.
+  They verify visibility-driven disposal, bypass of the opening-bonus gate,
+  30-second simulated absences, bot progression to the human turn, current score
+  display, no historical points/source feedback on resume, and enabled input in
+  all three formats. Visibility subscription also runs under Strict Mode and
+  distinguishes blur from hiding. Existing motion/audio lifecycle tests cover
+  cancellation and stopping active/pending cues.
+- These are jsdom/fake-timer checks, not real browser certification. Actual tab
+  switching, short/extended absences and background/minimized-window checks on
+  macOS browsers and iOS remain **pending**; no browser/version is certified here.
+
+Browser timers can be throttled (so bot turns can take longer), and a fully frozen,
+discarded or OS-suspended page cannot execute local authority code. This policy
+does not promise wall-clock turn progression during total suspension or persist a
+discarded match. Once execution resumes, state proceeds without waiting for old
+rendering and without replaying missed presentation. Real server authority and
+durable reconnect remain separate work under #144.
+
 ## Live Sing declarations and end-of-deal settlement (#128)
 
 The approved artwork now runs in the local Tavern match as well as the playground.

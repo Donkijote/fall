@@ -11,9 +11,16 @@ export function useLocalMatch(
   reducedMotion: boolean,
   paused: boolean,
   initialFrames: MatchFrame[] = [],
+  background = false,
 ) {
   const [frames, setFrames] = useState<MatchFrame[]>(initialFrames);
   const frame = frames[0];
+
+  // Transitions already contain their authoritative final state. Drop only the
+  // presentation intermediates; never rerun a move or award to finish playback.
+  if (background && frame && (frames.length > 1 || frame.motion || !frame.snapshot)) {
+    setFrames([{ state: frames.at(-1)!.state, snapshot: true }]);
+  }
 
   useEffect(() => {
     if (ready && !returning) setFrames((current) => (current.length ? current : startMatch(mode)));
@@ -28,15 +35,22 @@ export function useLocalMatch(
           return;
         }
         const next = simulateTurn(frame.state);
-        if (next.length) setFrames((current) => (current[0] === frame ? next : current));
+        if (next.length)
+          setFrames((current) =>
+            current[0] !== frame
+              ? current
+              : background
+                ? [{ state: next.at(-1)!.state, snapshot: true }]
+                : next,
+          );
       },
       reducedMotion ? 220 : 550,
     );
     return () => window.clearTimeout(timer);
-  }, [frame, frames.length, returning, reducedMotion, paused]);
+  }, [frame, frames.length, returning, reducedMotion, paused, background]);
 
   function act(transition: (state: GameState) => MatchFrame[]) {
-    if (!frame || frame.motion || returning || paused) return;
+    if (!frame || frame.motion || returning || paused || background) return;
     setFrames((current) => {
       if (current[0] !== frame) return current;
       const next = transition(frame.state);

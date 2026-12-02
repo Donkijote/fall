@@ -13,6 +13,7 @@ import { getMatchSeats, simulatedGuests } from "../../../application/matchSeats"
 import { MatchSeatMarker, type SeatPlayer } from "../board/MatchSeatMarker";
 import { PlayableBoard } from "../board/PlayableBoard";
 import { useLocalMatch } from "../flow/useLocalMatch";
+import { useMatchBackground } from "../flow/useMatchBackground";
 import { useSimulatedLobby } from "../flow/useSimulatedLobby";
 import { LeaveMatchDialog } from "../overlays/LeaveMatchDialog";
 import { WaitingSign } from "../overlays/WaitingSign";
@@ -50,16 +51,26 @@ export function TavernMatch({
   const [waitingFaded, setWaitingFaded] = useState(false);
   const [bonusFeedbackBusy, setBonusFeedbackBusy] = useState(false);
   const [leaveOpen, setLeaveOpen] = useState(false);
+  const background = useMatchBackground();
   const leaveButton = useRef<HTMLButtonElement>(null);
   const waitingOverlay = useRef<HTMLDivElement>(null);
-  const showWaiting = !ready || (!reducedMotion && !waitingFaded);
+  const showWaiting = !ready || (!reducedMotion && !waitingFaded && !background);
   const match = useLocalMatch(
     mode,
     !showWaiting,
     returning,
     reducedMotion,
-    leaveOpen || bonusFeedbackBusy,
+    leaveOpen || (!background && bonusFeedbackBusy),
+    undefined,
+    background,
   );
+
+  useLayoutEffect(() => {
+    if (background) {
+      setBonusFeedbackBusy(false);
+      if (ready) setWaitingFaded(true);
+    }
+  }, [background, ready]);
 
   const hasBoard = Boolean(match.frame);
   const finished = match.frame?.state.phase === "gameOver" && !match.frame.motion;
@@ -72,10 +83,10 @@ export function TavernMatch({
   }, [reducedMotion]);
 
   useLayoutEffect(() => {
-    if (hasBoard && !returning && document.activeElement === document.body) {
+    if (hasBoard && !returning && !background && document.activeElement === document.body) {
       leaveButton.current?.focus({ preventScroll: true });
     }
-  }, [hasBoard, returning]);
+  }, [hasBoard, returning, background]);
 
   useEffect(() => {
     function handleEscape(event: KeyboardEvent) {
@@ -122,8 +133,8 @@ export function TavernMatch({
         >
           <img src={landscape} alt="" className="size-full object-fill" />
         </picture>
-        <TavernMatchAtmosphere playing={!reducedMotion && !returning} />
-        {match.frame ? (
+        <TavernMatchAtmosphere playing={!reducedMotion && !returning && !background} />
+        {match.frame && !background ? (
           <PlayableBoard
             mode={mode}
             title={title}
@@ -149,7 +160,7 @@ export function TavernMatch({
               </ActionButton>
             }
           />
-        ) : (
+        ) : !match.frame ? (
           <ul
             aria-label="Table seats"
             className="pointer-events-none absolute inset-[var(--safe-area-top)_var(--safe-area-right)_var(--safe-area-bottom)_var(--safe-area-left)]"
@@ -171,7 +182,7 @@ export function TavernMatch({
               />
             ))}
           </ul>
-        )}
+        ) : null}
       </div>
       {showWaiting && (
         <div
