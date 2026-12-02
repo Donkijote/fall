@@ -1,9 +1,9 @@
-import { ArrowLeft } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useState } from "react";
 import { Link } from "react-router";
 
-import { ActionButton, ChoiceButton, FramedCard, SelectField, TextInput } from "@/components";
+import { ChoiceButton, FramedCard, SelectField, TextInput } from "@/components";
+import { HallReturnAction } from "@/components/navigation/HallReturnAction";
 import { ToggleGroup } from "@/components/ui/toggle-group";
 import { HOME_PATH } from "@/routes/Routes";
 
@@ -32,14 +32,7 @@ export function ComponentGallery() {
     <main className="h-dvh overflow-y-auto bg-background px-4 py-6 text-foreground sm:px-8">
       <div className="mx-auto grid max-w-7xl gap-8">
         <header className="grid gap-3">
-          <ActionButton
-            nativeButton={false}
-            role="link"
-            render={<Link to={HOME_PATH} />}
-            className="justify-self-start"
-          >
-            <ArrowLeft aria-hidden="true" /> Hall
-          </ActionButton>
+          <HallReturnAction render={<Link to={HOME_PATH} />} className="w-fit justify-self-start" />
           <div className="flex flex-wrap items-center justify-between gap-4">
             <h1 className="text-3xl sm:text-4xl">Component gallery</h1>
             <ToggleGroup

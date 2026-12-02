@@ -32,3 +32,7 @@ as individual previews. ResourceReadout shows coin, capped energy, and unavailab
 diamond balances using the real HUD component.
 
 Card skins (#132): CardDeckPreview exercises DeckPicker with local preview state, four representative faces and the shared back. It uses complete runtime artwork and does not change the player's persisted pack.
+
+The screen uses the shared `HallReturnAction` for its header's **Back to Hall**
+control, matching the other developer screens. Its explicit home `Link` preserves
+ordinary navigation without the Help-focus restoration reserved for guide returns.

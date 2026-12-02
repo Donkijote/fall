@@ -1,8 +1,9 @@
-import { ArrowLeft, Play, RotateCcw } from "lucide-react";
+import { Play, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Link, useSearchParams } from "react-router";
 
 import { ActionButton, type PreviewSlots } from "@/components";
+import { HallReturnAction } from "@/components/navigation/HallReturnAction";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { ScoreAwardsPreview, TableBonusPreview, CleanTablePreview } from "@/modules/match";
 import { HOME_PATH } from "@/routes/Routes";
@@ -101,12 +102,7 @@ export function AnimationPlayground() {
     <main className="h-dvh overflow-y-auto bg-background text-foreground [&_*]:transition-none">
       <div className="mx-auto max-w-[100rem] space-y-4 pt-[max(var(--workspace-padding),env(safe-area-inset-top))] pr-[max(var(--workspace-padding),env(safe-area-inset-right))] pb-[max(var(--workspace-padding),env(safe-area-inset-bottom))] pl-[max(var(--workspace-padding),env(safe-area-inset-left))] [--workspace-padding:0.5rem] md:[--workspace-padding:1rem]">
         <header className="flex flex-wrap items-center justify-between gap-3">
-          <Link
-            to={HOME_PATH}
-            className="inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
-          >
-            <ArrowLeft className="size-4" aria-hidden="true" /> Back to The Fall
-          </Link>
+          <HallReturnAction render={<Link to={HOME_PATH} />} className="w-fit justify-self-start" />
           <h1 className="text-xl md:text-2xl">Animation playground</h1>
         </header>
         <Tabs

@@ -60,3 +60,14 @@ refinements remains pending.
 Verification: all ten supported landscape sizes in both themes have equal-width
 tabs, centered label/count groups and centered pill text without overflow. The
 23 playground regressions, TypeScript, lint and formatting checks pass.
+
+### Developer-screen return navigation
+
+The owner requested matching back controls for Card Collection, Animation
+Playground and Component Gallery. All three now reuse `HallReturnAction`, with
+the same left arrow, Back to Hall label and shared action styling. They preserve
+ordinary home navigation without triggering the guide-specific Help focus return.
+
+Verification: the 22 relevant screen/navigation tests, TypeScript, lint, formatting
+and production build pass. Browser verification of the new return controls could
+not run because the existing port 3000 app was unavailable.

@@ -437,3 +437,7 @@ end. Optional Sings disabled removes Big House/Small House choices. Bots always
 select correctly. The picker never highlights an answer from the private hand.
 Twenty-seven browser scenarios across Duel, Free-for-all and Teams passed,
 including phone card readability, ties, no claims and configured match wins.
+
+The screen uses the shared `HallReturnAction` for its header's **Back to Hall**
+control, matching the other developer screens. Its explicit home `Link` preserves
+ordinary navigation without the Help-focus restoration reserved for guide returns.
