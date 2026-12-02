@@ -1,5 +1,7 @@
+import type { PreviewLayoutProps } from "@/components";
+
 import { SingStudyPreview } from "./sings/SingStudyPreview";
 
-export function RegisterSingPreview() {
-  return <SingStudyPreview family="register" />;
+export function RegisterSingPreview(props: PreviewLayoutProps = {}) {
+  return <SingStudyPreview {...props} family="register" />;
 }

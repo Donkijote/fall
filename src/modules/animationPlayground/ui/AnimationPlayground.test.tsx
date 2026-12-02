@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import type { ReactNode } from "react";
 import { MemoryRouter } from "react-router";
 
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 
 import type { Experiment, Lab } from "../application/lab";
 import { AnimationPlayground } from "./AnimationPlayground";
@@ -58,6 +58,70 @@ function open() {
 }
 
 describe("Animation playground", () => {
+  it("places every composed preview in one catalog, stage, playback and modifier workspace", () => {
+    open();
+    function workspace(control: string, playback = "Reset scene") {
+      expect(document.querySelectorAll("[data-study-workspace]")).toHaveLength(1);
+      expect(screen.getAllByRole("group", { name: "Animation catalog" })).toHaveLength(1);
+      const modifiers = screen.getByRole("complementary", { name: "Animation modifiers" });
+      expect(within(modifiers).getByRole("combobox", { name: control })).toBeVisible();
+      expect(
+        within(screen.getByLabelText("Playback controls")).getByRole("button", {
+          name: playback,
+        }),
+      ).toBeVisible();
+      expect(screen.getByRole("region", { name: "Animation stage" })).toBeVisible();
+    }
+    workspace("Motion easing");
+    fireEvent.click(screen.getByRole("tab", { name: /^Deck stack/ }));
+    workspace("Motion easing");
+    fireEvent.click(screen.getByRole("tab", { name: /^Table\s*\d/ }));
+    workspace("Motion easing");
+    fireEvent.click(screen.getByRole("button", { name: "Table bonus" }));
+    workspace("Playback speed");
+    fireEvent.click(screen.getByRole("button", { name: "Clean table" }));
+    workspace("Capturing seat");
+    fireEvent.click(screen.getByRole("tab", { name: "Points" }));
+    const catalog = screen.getByRole("group", { name: "Animation catalog" });
+    expect(within(catalog).getByRole("button", { name: "Clear table" })).toBeVisible();
+    expect(
+      within(screen.getByRole("complementary", { name: "Animation modifiers" })).getByRole(
+        "button",
+        { name: "2vs2" },
+      ),
+    ).toBeVisible();
+    fireEvent.click(screen.getByRole("tab", { name: "Sings" }));
+    for (const name of [
+      "Pair",
+      "Patrol",
+      "Watchtower",
+      "Register",
+      "Big House",
+      "Small House",
+      "Three of a Kind",
+    ]) {
+      fireEvent.click(screen.getByRole("button", { name }));
+      workspace("Declaring seat");
+    }
+    expect(
+      within(screen.getByRole("complementary", { name: "Animation modifiers" })).getByRole(
+        "combobox",
+        { name: "Combination value" },
+      ),
+    ).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Open live flow" }));
+    workspace("Deal example", "Reset deal");
+    expect(document.querySelector("[data-sing-stage]")).toBeNull();
+    expect(document.querySelectorAll("[data-sing-flow-preview]")).toHaveLength(1);
+    fireEvent.click(
+      within(screen.getByRole("group", { name: "Animation catalog" })).getByRole("button", {
+        name: "Pair",
+      }),
+    );
+    workspace("Declaring seat");
+    expect(document.querySelector("[data-sing-flow-preview]")).toBeNull();
+  });
+
   it("opens Watchtower and disposes its lookout when switching to another Sing", () => {
     open();
     fireEvent.click(screen.getByRole("tab", { name: "Sings" }));
@@ -259,6 +323,12 @@ describe("Animation playground", () => {
     fireEvent.click(screen.getByRole("tab", { name: /^Table\s*\d/ }));
     fireEvent.click(screen.getByRole("button", { name: "Count cards" }));
     expect(screen.getByRole("spinbutton", { name: "Captured cards" })).toHaveValue(26);
+    expect(
+      within(screen.getByRole("complementary", { name: "Animation modifiers" })).getByRole(
+        "combobox",
+        { name: "Counting format" },
+      ),
+    ).toHaveTextContent("Teams");
     expect(screen.getByRole("combobox", { name: "Counting quota" })).toHaveTextContent("20");
     fireEvent.click(screen.getByRole("button", { name: "Play / replay" }));
     expect(scene()).toMatchObject({ tableCounts: 1, tableDeals: 0, centerDeals: 0 });

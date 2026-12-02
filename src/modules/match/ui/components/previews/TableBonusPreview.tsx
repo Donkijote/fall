@@ -1,11 +1,11 @@
 import { useState } from "react";
 
-import { ActionButton } from "@/components";
+import { ActionButton, PreviewLayout, type PreviewLayoutProps } from "@/components";
 
 import { TableBonusControls, type TableBonusSettings } from "./TableBonusControls";
 import { TableBonusTable } from "./TableBonusTable";
 
-export function TableBonusPreview() {
+export function TableBonusPreview({ renderLayout }: PreviewLayoutProps = {}) {
   const [settings, setSettings] = useState<TableBonusSettings>({
     mode: "1vs1",
     pattern: "inc",
@@ -20,35 +20,45 @@ export function TableBonusPreview() {
     setRun((current) => ({ revision: current.revision + 1, playing: false }));
   }
   return (
-    <div className="grid gap-4">
-      <TableBonusControls
-        settings={settings}
-        update={update}
-        speed={speed}
-        changeSpeed={(value) => {
-          setSpeed(value);
-          setRun((current) => ({ revision: current.revision + 1, playing: current.playing }));
-        }}
-      />
-      <TableBonusTable
-        key={run.revision}
-        settings={settings}
-        playing={run.playing}
-        speed={Number(speed)}
-      />
-      <div className="flex flex-wrap gap-2">
-        <ActionButton
-          onClick={() => setRun((current) => ({ revision: current.revision + 1, playing: true }))}
-        >
-          Play / replay
-        </ActionButton>
-        <ActionButton
-          tone="outline"
-          onClick={() => setRun((current) => ({ revision: current.revision + 1, playing: false }))}
-        >
-          Reset scene
-        </ActionButton>
-      </div>
-    </div>
+    <PreviewLayout
+      renderLayout={renderLayout}
+      controls={
+        <TableBonusControls
+          settings={settings}
+          update={update}
+          speed={speed}
+          changeSpeed={(value) => {
+            setSpeed(value);
+            setRun((current) => ({ revision: current.revision + 1, playing: current.playing }));
+          }}
+        />
+      }
+      stage={
+        <TableBonusTable
+          key={run.revision}
+          settings={settings}
+          playing={run.playing}
+          speed={Number(speed)}
+        />
+      }
+      playback={
+        <div className="flex flex-wrap gap-2">
+          <ActionButton
+            tone="primary"
+            onClick={() => setRun((current) => ({ revision: current.revision + 1, playing: true }))}
+          >
+            Play / replay
+          </ActionButton>
+          <ActionButton
+            tone="outline"
+            onClick={() =>
+              setRun((current) => ({ revision: current.revision + 1, playing: false }))
+            }
+          >
+            Reset scene
+          </ActionButton>
+        </div>
+      }
+    />
   );
 }

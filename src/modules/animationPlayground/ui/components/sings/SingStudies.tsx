@@ -1,7 +1,6 @@
 import { useState } from "react";
 
-import { ActionButton } from "@/components";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ActionButton, type PreviewSlots } from "@/components";
 import {
   PairSingPreview,
   PatrolSingPreview,
@@ -12,6 +11,8 @@ import {
   ThreeOfAKindSingPreview,
   SingFlowPreview,
 } from "@/modules/match";
+
+import { StudyWorkspace } from "../layout/StudyWorkspace";
 
 const studies = {
   "three-of-a-kind": {
@@ -68,50 +69,41 @@ const choices = [
 ] as const;
 
 export function SingStudies() {
-  const [flow, setFlow] = useState(false);
-  const [selected, setSelected] = useState<keyof typeof studies>("pair");
-  const { name, description, Preview } = studies[selected];
-  return (
+  const [selected, setSelected] = useState<keyof typeof studies | "live-flow">("pair");
+  const live = selected === "live-flow";
+  const study = live ? undefined : studies[selected];
+  const catalog = (
     <>
-      <Card>
-        <CardHeader>
-          <div role="group" aria-label="Sing studies" className="mb-2 flex flex-wrap gap-2">
-            {choices.map((choice) => (
-              <ActionButton
-                key={choice}
-                tone={selected === choice ? "primary" : "outline"}
-                aria-pressed={selected === choice}
-                onClick={() => setSelected(choice)}
-              >
-                {studies[choice].name}
-              </ActionButton>
-            ))}
-          </div>
-          <CardTitle className="title-type font-normal">
-            <h2>{name} declaration</h2>
-          </CardTitle>
-          <p className="text-sm text-muted-foreground">{description}</p>
-        </CardHeader>
-        <CardContent>
-          <Preview key={selected} />
-        </CardContent>
-      </Card>
-      <Card>
-        <CardHeader>
-          <CardTitle className="font-normal">Live declaration and deal settlement</CardTitle>
-          <p className="text-sm text-muted-foreground">
-            Play through declarations, end-of-deal awards and the match-winning handoff.
-          </p>
-          <ActionButton tone="outline" onClick={() => setFlow((value) => !value)}>
-            {flow ? "Close live flow" : "Open live flow"}
-          </ActionButton>
-        </CardHeader>
-        {flow && (
-          <CardContent>
-            <SingFlowPreview />
-          </CardContent>
-        )}
-      </Card>
+      {choices.map((choice) => (
+        <ActionButton
+          key={choice}
+          tone={selected === choice ? "primary" : "quiet"}
+          className="w-full justify-start px-3 text-left whitespace-normal"
+          aria-pressed={selected === choice}
+          onClick={() => setSelected(choice)}
+        >
+          {studies[choice].name}
+        </ActionButton>
+      ))}
+      <ActionButton
+        tone={live ? "primary" : "quiet"}
+        className="w-full justify-start px-3 text-left whitespace-normal"
+        aria-pressed={live}
+        onClick={() => setSelected("live-flow")}
+      >
+        Open live flow
+      </ActionButton>
     </>
   );
+  const renderLayout = (slots: PreviewSlots) => (
+    <StudyWorkspace
+      {...slots}
+      catalog={catalog}
+      title={study ? `${study.name} declaration` : "Live declaration and deal settlement"}
+      description={study?.description}
+    />
+  );
+  if (!study) return <SingFlowPreview renderLayout={renderLayout} />;
+  const Preview = study.Preview;
+  return <Preview key={selected} renderLayout={renderLayout} />;
 }

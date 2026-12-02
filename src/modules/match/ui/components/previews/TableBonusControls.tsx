@@ -22,7 +22,7 @@ export function TableBonusControls({
   changeSpeed: (speed: string) => void;
 }) {
   return (
-    <div className="flex flex-wrap gap-3">
+    <div className="grid gap-4">
       <Choice
         label="Format"
         value={settings.mode}

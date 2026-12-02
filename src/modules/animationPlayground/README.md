@@ -10,6 +10,74 @@ creates and unlocks the session. It delegates preferences to the audio adapters,
 stops playback on reset, replay, tuning and tab changes, and disposes it on unmount.
 It creates no audio resources during render, including Strict Mode's extra render.
 
+## Shared workspace (#156)
+
+Every tab uses `ui/components/layout/StudyWorkspace.tsx`: catalog on the left,
+preview stage and playback/reset in the center, animation modifiers on the right.
+Supporting descriptions and scene status remain with the preview. Switching to a
+bonus, Points, any Sing, or live flow replaces the current workspace content;
+there are no nested preview pages or additional stacked control cards.
+
+| Group                  | Catalog and renderer                                                              | Right panel                                                                                                                                                     |
+| ---------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Card                   | All 11 catalog experiments through the persistent `LabViewport`                   | Speed, easing, embers, pixel ratio, performance HUD, defaults                                                                                                   |
+| Deck stack             | Fan and riffle through the same viewport                                          | Speed, easing, pixel ratio, performance HUD, defaults                                                                                                           |
+| Table                  | All 10 entries: eight lab studies plus Table bonus and Clean table                | Lab tuning with count format/quota or impact options; bonus-specific format, pattern/order/example/dealer/speed; clean-table format/example/seat/reduced motion |
+| Points                 | Six award reasons, all recipients and winning amount through `ScoreAwardsPreview` | Format; reset and reconnect are center playback controls                                                                                                        |
+| Sings                  | Pair, Patrol, Watchtower, Register, Big House, Small House and Three of a Kind    | Format, declaring seat, speed and reduced motion; Three of a Kind also exposes both combination values                                                          |
+| Sings → Open live flow | The actual `SingFlowPreview` replaces the illustration study                      | Match format, deal example and winning seat; center reset, duplicate delivery and reconnect                                                                     |
+
+`StudyTabs` composes native Base UI tabs with `ActionButton`, retaining arrow-key
+navigation and selected-tab semantics without inheriting the generated tab skins.
+`ActionButton` owns actions, `ChoiceButton` owns the Points format selection,
+`SelectField`/`TextInput` own fields, `BrassCheckbox` owns checkboxes and
+`FramedCard` owns all three brass surfaces. Titles inherit Cinzel Regular.
+Generated primitives, global theme tokens, animation artwork and choreography
+are unchanged; inherited primitive transitions are disabled in this screen.
+
+The shared, framework-level `PreviewLayout`/`PreviewSlots` contract lives under
+`src/components/surfaces`. Match preview exports accept optional `renderLayout`
+props and provide `stage`, `controls`, `playback`, `information` and optional
+`catalog` nodes. They retain their state, keys and effect ownership. Their default
+composition still works standalone. The playground imports only the match module's
+public entry point; no production board or animation renderer depends on the
+playground shell. Application/domain rules remain independent of UI.
+
+`LabControls` owns lab-specific tuning; `layout/labPreview.ts` constructs UI replay
+sessions. The viewport stays mounted across Card/Deck/Table lab selections,
+replay, reset and tuning. Switching to composed match previews unmounts the
+previous renderer. Sing illustration/live-flow selection is mutually exclusive;
+Three of a Kind value changes still dispose their prior preview and audio context.
+
+Responsive behavior preserves the three columns. At narrow widths, the labelled,
+keyboard-focusable workspace scrolls horizontally instead of compressing the board
+or stacking panels. The page scrolls vertically, and focus reveals offscreen
+controls. Workspace minimum widths are 52rem below `md`, 60rem from `md`; larger
+screens distribute remaining width to the stage. Safe-area insets apply to all
+four page edges at every breakpoint. Phone users can pan between catalog, stage
+and modifiers; the desktop layout displays all three together.
+
+### Verification (2026-12-02)
+
+- `AnimationPlayground.test.tsx` now exercises the actual composed controls and
+  slots for all five tabs, both table bonuses, all seven Sings and live flow,
+  including cleanup when returning from live flow to an illustration. The counting
+  preview also checks host-controlled format changes without duplicate in-stage
+  controls, preserving reset and completion behavior.
+- Existing replay, tuning, viewport persistence, Sing asset/error/reduced-motion,
+  award queue and cancellation tests remain in their owning modules.
+- Full suite: 124 files / 671 tests pass. Lint, formatting, TypeScript, production
+  build and built third-party notice validation pass.
+- Headless Chromium against the existing port 3000 app: 640 composed-layout checks
+  (32 catalog entries × ten supported landscape sizes × two themes), plus two
+  simulated 44px safe-area checks. No page errors, page-width overflow, panel
+  reordering, undersized modifier buttons or overflowing modifier labels were found.
+  Keyboard focus reaches the right panel through the local scroll region.
+- These are browser checks, not physical-device certification. Owner visual review
+  of this presentation remains pending; #156 and its draft PR retain that criterion.
+
+Design rationale and review status: [animation playground](../../../docs/design/animation-playground/README.md).
+
 ## Approved capture audio (#125)
 
 The user-approved studies and the live match share these cues:

@@ -4,22 +4,23 @@ Start with [Fall art direction](art-direction.md) for the shared visual language
 Use the feature references to understand the approved composition, and the
 running app to check current controls and behavior.
 
-| Feature              | Approved references                                    |
-| -------------------- | ------------------------------------------------------ |
-| Home lobby           | [Card Hall](home-lobby/README.md)                      |
-| Tavern               | [Tavern format picker](tavern/README.md)               |
-| Tavern match         | [Tavern match lobby and board](tavern-match/README.md) |
-| Login                | [Login](login/README.md)                               |
-| Settings             | [Card Hall Settings](settings/README.md)               |
-| Credits and licenses | [Continuous Chronicle](credits-licenses/README.md)     |
-| How to Play          | [Rulebook](how-to-play/README.md)                      |
-| Sings                | [Sings reference](sings-reference/README.md)           |
-| Sing declarations    | [Pair scroll study](sings-celebration/README.md)       |
-| Card deck skins      | [Three complete card packs](card-deck/README.md)       |
-| Component gallery    | [Component gallery](component-gallery/README.md)       |
-| Action button        | [Action button skins](action-button/README.md)         |
-| Choice button        | [Choice button artwork](choice-button/README.md)       |
-| Text input           | [Text input artwork](text-input/README.md)             |
+| Feature              | Approved references                                       |
+| -------------------- | --------------------------------------------------------- |
+| Home lobby           | [Card Hall](home-lobby/README.md)                         |
+| Tavern               | [Tavern format picker](tavern/README.md)                  |
+| Tavern match         | [Tavern match lobby and board](tavern-match/README.md)    |
+| Login                | [Login](login/README.md)                                  |
+| Settings             | [Card Hall Settings](settings/README.md)                  |
+| Credits and licenses | [Continuous Chronicle](credits-licenses/README.md)        |
+| How to Play          | [Rulebook](how-to-play/README.md)                         |
+| Sings                | [Sings reference](sings-reference/README.md)              |
+| Sing declarations    | [Pair scroll study](sings-celebration/README.md)          |
+| Card deck skins      | [Three complete card packs](card-deck/README.md)          |
+| Component gallery    | [Component gallery](component-gallery/README.md)          |
+| Animation playground | [Shared workspace review](animation-playground/README.md) |
+| Action button        | [Action button skins](action-button/README.md)            |
+| Choice button        | [Choice button artwork](choice-button/README.md)          |
+| Text input           | [Text input artwork](text-input/README.md)                |
 
 Technical investigations: [Cross-platform distribution (#126)](platform-distribution/README.md)
 records the proposed delivery strategy, validation gates and implementation plan.

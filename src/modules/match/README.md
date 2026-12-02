@@ -855,3 +855,18 @@ broadcast, redaction and durable reconnect verification belong to #144 after the
 closed #129 research. Native packaging #140 is closed. Earlier native-review
 pending notes record historical validation state. #155 separately tracks the
 background-tab playback bug. PR #154 closes #128 on merge into `develop`.
+
+## Preview presentation slots (#156)
+
+Public bonus, score, Sing illustration and live-flow previews accept optional
+`PreviewLayoutProps` from the shared components entry point. `renderLayout` receives
+React nodes for stage, controls, playback, information and optional catalog through
+`PreviewSlots`. Without it, `PreviewLayout` supplies a standalone composition.
+The host positions these nodes; preview state, revision keys, preload errors,
+reduced motion, motion/audio cleanup and production gameplay stay with their
+existing owners. Three of a Kind forwards its combination-value control into the
+same modifier slot, preserving value-change disposal. No match application/domain
+code or production board imports playground UI. Composed placement and leave-flow
+cleanup are covered in `animationPlayground/ui/AnimationPlayground.test.tsx` alongside
+the existing preview lifecycle regressions. See the playground README for the
+supported-size and full-suite verification record.
