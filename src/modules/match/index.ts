@@ -11,3 +11,4 @@ export { RegisterSingPreview } from "./ui/components/previews/RegisterSingPrevie
 export { BigHouseSingPreview } from "./ui/components/previews/BigHouseSingPreview";
 export { SmallHouseSingPreview } from "./ui/components/previews/SmallHouseSingPreview";
 export { ThreeOfAKindSingPreview } from "./ui/components/previews/ThreeOfAKindSingPreview";
+export { SingFlowPreview } from "./ui/components/previews/SingFlowPreview";

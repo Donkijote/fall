@@ -264,3 +264,36 @@ motion and renderer failure keep static alternatives.
 The preview declares the Sing; it does not award points or end a match. End-of-deal
 settlement and live integration remain pending. Exact prompts, independent
 masters, runtime exports and credits are in `docs/design/sings-celebration`.
+
+## Live Sing flow integration (#128)
+
+Sings → **Open live flow** mounts public `SingFlowPreview` from the match module.
+It uses the routed match's actual `PlayableBoard`, `useLocalMatch`, declarations,
+Sing playback, award queue and result screen, rather than a second simulation.
+Framework-independent `singFlowPreview` supplies full, unique 40-card fixtures for
+normal award, no eligible Sing, tied Pairs, optional Sings disabled, five-point Three of a Kind and configured
+match-winning Three of a Kind. Each supports Duel, Free-for-all and Teams.
+
+The local player declares yes/no before their first card, plays three cards, and
+sees settlement only after all hands empty. Replay delivery and reconnect snapshot
+controls exercise the production event/score lifecycle without recalculating
+winners in the playground. Reset/example/format changes and closing the flow
+unmount the previous board, timers, audio and effects. Artwork is shared through
+the runtime registry; no new generation is introduced by this integration.
+
+### Viewer-specific Sing presentation (2026-12-01)
+
+The live-flow preview's **Winning seat** selector arranges the fixture for You or
+the first opponent; the normal rule resolver still determines the result. Your own
+declaration and winning-Sing animations are suppressed, without a loading or audio
+pause. Opponents' illustrations remain visible beside their seats when declared
+and alone in the center if they win the deal. No explanatory card/award dialog is
+shown before points. The existing final Victory/Defeat screen remains separate.
+
+### Settlement without an illustration replay (2026-12-02)
+
+Sing artwork now plays only for opponents' declarations during their turns.
+At empty hands, both local and opponent winners receive their points directly;
+there is no second Sing illustration. Normal next-deal and final Victory/Defeat
+handoffs still wait for the points queue. The preview's settlement metadata is
+separate from motion, and duplicate legacy result deliveries are consumed silently.

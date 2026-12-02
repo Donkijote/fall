@@ -1,15 +1,10 @@
 import type { Card } from "@/domain/entities/Card";
 
 import type { GameState } from "../entities/GameState";
+import type { SingMatch } from "../entities/SingDeal";
 import { HANDS, type Hand } from "../rules/hands";
 import { awardPoints, checkGameOver } from "./scoring";
-
-export type SingMatch = {
-  playerId: string;
-  handName: string;
-  points: number;
-  strength: number;
-};
+export type { SingMatch } from "../entities/SingDeal";
 
 export function bestHand(hand: Card[], allowOptional: boolean) {
   let chosen: Hand | undefined;

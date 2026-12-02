@@ -10,6 +10,7 @@ import {
   BigHouseSingPreview,
   SmallHouseSingPreview,
   ThreeOfAKindSingPreview,
+  SingFlowPreview,
 } from "@/modules/match";
 
 const studies = {
@@ -17,7 +18,7 @@ const studies = {
     name: "Three of a Kind",
     Preview: ThreeOfAKindSingPreview,
     description:
-      "Choose five points for matching wooden counters that roll, settle and gather into a stack, or match-winning value for shields, unfurling standards and a laurel flourish. Both declare the Sing; awards resolve at the end of the deal.",
+      "Choose five points for matching wooden counters that roll upright, spin, settle and gather into a centered pile, or match-winning value for shields, unfurling standards and a laurel flourish. Both declare the Sing; awards resolve at the end of the deal.",
   },
   "small-house": {
     name: "Small House",
@@ -67,31 +68,50 @@ const choices = [
 ] as const;
 
 export function SingStudies() {
+  const [flow, setFlow] = useState(false);
   const [selected, setSelected] = useState<keyof typeof studies>("pair");
   const { name, description, Preview } = studies[selected];
   return (
-    <Card>
-      <CardHeader>
-        <div role="group" aria-label="Sing studies" className="mb-2 flex flex-wrap gap-2">
-          {choices.map((choice) => (
-            <ActionButton
-              key={choice}
-              tone={selected === choice ? "primary" : "outline"}
-              aria-pressed={selected === choice}
-              onClick={() => setSelected(choice)}
-            >
-              {studies[choice].name}
-            </ActionButton>
-          ))}
-        </div>
-        <CardTitle className="title-type font-normal">
-          <h2>{name} declaration</h2>
-        </CardTitle>
-        <p className="text-sm text-muted-foreground">{description}</p>
-      </CardHeader>
-      <CardContent>
-        <Preview key={selected} />
-      </CardContent>
-    </Card>
+    <>
+      <Card>
+        <CardHeader>
+          <div role="group" aria-label="Sing studies" className="mb-2 flex flex-wrap gap-2">
+            {choices.map((choice) => (
+              <ActionButton
+                key={choice}
+                tone={selected === choice ? "primary" : "outline"}
+                aria-pressed={selected === choice}
+                onClick={() => setSelected(choice)}
+              >
+                {studies[choice].name}
+              </ActionButton>
+            ))}
+          </div>
+          <CardTitle className="title-type font-normal">
+            <h2>{name} declaration</h2>
+          </CardTitle>
+          <p className="text-sm text-muted-foreground">{description}</p>
+        </CardHeader>
+        <CardContent>
+          <Preview key={selected} />
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle className="font-normal">Live declaration and deal settlement</CardTitle>
+          <p className="text-sm text-muted-foreground">
+            Play through declarations, end-of-deal awards and the match-winning handoff.
+          </p>
+          <ActionButton tone="outline" onClick={() => setFlow((value) => !value)}>
+            {flow ? "Close live flow" : "Open live flow"}
+          </ActionButton>
+        </CardHeader>
+        {flow && (
+          <CardContent>
+            <SingFlowPreview />
+          </CardContent>
+        )}
+      </Card>
+    </>
   );
 }

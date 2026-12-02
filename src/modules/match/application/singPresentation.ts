@@ -1,3 +1,6 @@
+import type { CardKey } from "@/domain/entities/Card";
+import type { GameState, ScoreAward } from "@/domain/entities/GameState";
+import { HANDS } from "@/domain/rules/hands";
 import type { SingDeclaration } from "@/domain/services/singDeclarations";
 
 /** Public families intentionally collapse every ranked Pair. No score metadata. */
@@ -40,5 +43,42 @@ export function publicSingDeclaration(
     dealId,
     player: declaration.playerId,
     family,
+  };
+}
+
+/** Revealed only after empty-hand settlement. Cards/points come from its award. */
+export type SingResolutionEvent = {
+  id: string;
+  dealId: string;
+  player: string;
+  side: string;
+  family: SingFamily;
+  name: string;
+  cards: CardKey[];
+  points: number;
+  mandatory: boolean;
+  matchWinning: boolean;
+};
+
+export function resolvedSingEvent(
+  state: GameState,
+  dealId: string,
+  award: ScoreAward,
+): SingResolutionEvent | undefined {
+  if (!state.players.length || state.players.some((player) => player.hand.length)) return;
+  const family = award.detail && singFamily(award.detail);
+  const hand = HANDS.find((hand) => hand.name === award.detail);
+  if (!family || !hand || award.reason !== "sing" || award.sourceCards?.length !== 3) return;
+  return {
+    id: `${dealId}:resolve`,
+    dealId,
+    player: award.player,
+    side: award.side,
+    family,
+    name: hand.name,
+    cards: [...award.sourceCards],
+    points: award.amount,
+    mandatory: hand.mandatory,
+    matchWinning: state.phase === "gameOver" && state.winner === award.side,
   };
 }

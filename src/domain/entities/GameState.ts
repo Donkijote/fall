@@ -1,6 +1,7 @@
 import type { User } from "@/domain/entities/User";
 
 import type { Card, CardKey, CardWithKey } from "./Card";
+import type { SingDeal } from "./SingDeal";
 
 export type Phase =
   | "init"
@@ -56,6 +57,9 @@ export type ScoreAward = {
 };
 
 export interface GameState {
+  /** Private declaration ledger for the active deal; never broadcast to opponents. */
+  singDeal?: SingDeal;
+  singDealNumber?: number;
   /** Cumulative resolved awards. Snapshots establish a baseline rather than replaying history. */
   scoreAwards?: ScoreAward[];
   players: Player[];

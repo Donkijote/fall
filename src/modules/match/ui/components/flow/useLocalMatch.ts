@@ -10,8 +10,9 @@ export function useLocalMatch(
   returning: boolean,
   reducedMotion: boolean,
   paused: boolean,
+  initialFrames: MatchFrame[] = [],
 ) {
-  const [frames, setFrames] = useState<MatchFrame[]>([]);
+  const [frames, setFrames] = useState<MatchFrame[]>(initialFrames);
   const frame = frames[0];
 
   useEffect(() => {
@@ -22,13 +23,17 @@ export function useLocalMatch(
     if (!frame || frame.motion || returning || paused) return;
     const timer = window.setTimeout(
       () => {
+        if (frames.length > 1) {
+          setFrames((current) => (current[0] === frame ? current.slice(1) : current));
+          return;
+        }
         const next = simulateTurn(frame.state);
         if (next.length) setFrames((current) => (current[0] === frame ? next : current));
       },
       reducedMotion ? 220 : 550,
     );
     return () => window.clearTimeout(timer);
-  }, [frame, returning, reducedMotion, paused]);
+  }, [frame, frames.length, returning, reducedMotion, paused]);
 
   function act(transition: (state: GameState) => MatchFrame[]) {
     if (!frame || frame.motion || returning || paused) return;
@@ -41,7 +46,13 @@ export function useLocalMatch(
 
   function completeMotion() {
     setFrames((current) =>
-      current[0] === frame && current.length > 1 ? current.slice(1) : current,
+      current[0] !== frame
+        ? current
+        : current.length > 1
+          ? current.slice(1)
+          : frame?.motion?.kind === "sing-declaration" || frame?.motion?.kind === "sing-result"
+            ? [{ state: frame.state, snapshot: frame.snapshot }]
+            : current,
     );
   }
 

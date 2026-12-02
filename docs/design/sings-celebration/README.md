@@ -600,3 +600,215 @@ and Three of a Kind. Pair strengths share one illustration; Three of a Kind has
 separate five-point and match-winning treatments. No additional Sing design is
 missing. Live declaration playback and end-of-deal award/result integration remain
 open under #128.
+
+## Live match adoption (2026-12-01)
+
+Owner authorized wiring all approved scenes into play, then refined the result
+presentation and viewer policy. Before their first card of each deal, every player
+declares a Sing or no Sing on their own turn. Other players' illustrations appear
+beside their active portrait/nameplate with only the Sing name. All Pair tiers
+share the same public payload and art. Manual Sing selection and misdeclaration
+penalties remain deferred as requested.
+
+All original declared hands are retained privately until every hand is empty.
+The shared rule resolver selects the strongest eligible declared Sing, preserving
+optional-combination settings and rank/dealer-right tie breaking. After settlement,
+the winning Sing award goes directly to the existing points flight, without any
+Sing illustration replay for local or opponent winners. There is no explanatory result panel, card list or
+mandatory/points badge panel. Your own declaration and own winning-Sing events
+skip their illustrations and continue immediately to play or points. This is a
+viewer-specific rendering decision; the authority still emits the same event to
+other players and awards the same points.
+
+Configured Three of a Kind wins also wait until hands are empty. Both local and opponent winners proceed straight to points and then the separate
+final Victory/Defeat artwork. Sing illustrations play only at opponents'
+declarations, not at settlement. No new image assets are generated. Runtime composition
+and audio are shared by the playground and routed match. Loading failure or a
+stalled renderer cannot change scoring or permanently hold input. Reduced motion
+uses the static alternatives. Snapshots never replay old illustrations or points.
+The live-flow preview's **Winning seat** control permits review of both viewpoints.
+
+### Multiplayer event contract
+
+The current Tavern is a local authority with simulated guests. #129 owns the real
+server and transport; this contract is ready for that adapter, not a claim of live
+connected multiplayer verification. Do not send private `GameState` or `SingDeal`
+to opponents. Private hands, evaluated strength and undeclared/misdeclared matches
+remain server-owned. Public state snapshots need redacted opponent hands/counts and explicit per-deal
+declaration readiness, so clients can gate first-card input without receiving the
+private evaluation ledger.
+
+Commands use authenticated player identity, `matchId`, `dealId`, a unique
+`commandId`, and `declared: boolean`. Validate the active turn, current deal, three
+held cards and absence of a prior declaration atomically. Deduplicate commands;
+retrying must return the original result, not another award/event. Evaluation uses
+shared `bestHand` and `selectWinningSing`; a future selection/penalty protocol must
+be separately versioned instead of changing these yes/no semantics silently.
+
+Use a version-1 transport envelope `{ schemaVersion, matchId, sequence, type,
+event }`, with a durable monotonically increasing sequence scoped to a match.
+`type` is `sing-declaration` or `sing-result`. Broadcast the exact same resolved
+payload to every participant; clients never inspect opponents' hands or select a
+winner themselves. Current local DTOs are `SingDeclarationEvent` and
+`SingResolutionEvent` in `application/singPresentation.ts`:
+
+```json
+{
+  "id": "deal:3:declare:player-2",
+  "dealId": "deal:3",
+  "player": "player-2",
+  "family": "pair"
+}
+```
+
+This declaration payload is identical for every Pair tier. `matchValue` in the
+local motion envelope is derived solely from public match configuration for
+Three of a Kind; it must not encode private rank/strength. A no-Sing declaration
+acknowledges readiness but emits no family illustration. Do not serialize the
+private declaration alongside the public payload.
+
+```json
+{
+  "id": "deal:3:resolve",
+  "dealId": "deal:3",
+  "player": "player-2",
+  "side": "2",
+  "family": "pair",
+  "name": "Pair of 12",
+  "cards": ["coins-12", "cups-12", "swords-5"],
+  "points": 4,
+  "mandatory": true,
+  "matchWinning": false
+}
+```
+
+Emit a resolution only after all hands empty and settlement commits. Its side,
+cards and points come from the authoritative score award, never from client
+pattern inference. Settle the deal, persist its award ID (`score:N` locally;
+server IDs may differ), event ID and next-state transition in one transaction.
+`dealId:resolve` is unique within `matchId`; retries cannot award twice. No eligible
+declared Sing emits no winner illustration or phantom award. The configured
+match-winning Three of a Kind is resolved here, not at declaration; ordinary
+capture wins before the deal ends keep their existing timing.
+
+Order events with their authoritative state changes: complete final card/capture,
+apply the resolved Sing award directly, finish its points travel, then begin the
+next deal or winner screen. A settlement notification is data-only, never a request
+to replay Sing artwork. Animation acknowledgement is local readiness only and must never
+cause another score mutation. The server may advance rules without waiting for a
+slow renderer; clients sequence presentation against the supplied state stream.
+Artwork load failure/renderer expiry uses a finite fallback and releases readiness.
+
+On initial join/reconnect, apply a redacted snapshot and its sequence watermark as
+a baseline. Set displayed scores to the snapshot; discard all presentation events
+at or below that watermark. Resume only newer envelopes from the same `matchId`,
+in sequence; buffer gaps or request a snapshot rather than playing out-of-order
+results. Duplicate sequence/event IDs must not restart art or points, even across
+a reconnect. Persist the consumed cursor per match/session and namespace IDs by
+match. Clear it for a genuinely new match. Do not replay an old celebration merely
+because private hands or React components were reconstructed. The current local
+layer deduplicates completed event IDs and skips snapshot presentations; its score
+queue already deduplicates awards and establishes snapshot baselines. Server
+sequence persistence, redaction and connected-delivery tests remain #129 work.
+
+### Live integration verification (2026-12-01)
+
+- 648 tests across 123 files pass, including full seeded matches in all formats,
+  explicit declaration gates, retained-hand settlement, hidden Pair metadata,
+  ordered points/result handoffs, grouping of revealed cards, duplicate/snapshot
+  delivery, stalled artwork, Strict Mode, resize cleanup and stale callbacks.
+- Formatting/lint and production build/shipped-license checks pass (37 shipped
+  package entries; existing missing-root-notice records remain tracked).
+- All six deal examples pass in all three formats: 18 browser flow cases across
+  desktop and phone layouts with full and reduced motion. The three five-point
+  counter cases use real WebGL contacts and schedule 20 procedural voices per deal.
+- Real routed matches require declarations before card input in Duel,
+  Free-for-all and Teams. A paused active illustration remains bounded and keeps
+  its portrait clear through all ten supported landscape resize cases, in both
+  themes. Aborted illustration-image requests fall back and unlock play.
+- Winning Three of a Kind checks sample the common parent at half opacity while
+  shields, standards, laurels, artwork root and result details retain local opacity
+  1; the complete group fades together without translation. No browser page errors
+  or retained Sing layers were found after closing the flow.
+
+The supported landscape policy follows #137. Native-device certification and real
+connected-server delivery/reconnect/redaction verification remain outside these
+local browser checks; #129 owns the server/transport implementation. Runtime
+integration is ready for owner review and remains uncommitted in this iteration.
+
+### Owner refinement: artwork only and hide own Sings (2026-12-01)
+
+The owner rejected the detailed end-of-deal explanatory panel. Remove that panel,
+its visible winner/card/award breakdown, its separate fade and its unused card
+presentation helper. Keep only the approved Sing illustration before points and
+center it in the space freed by the removed panel.
+
+Suppress the current viewer's own Sing events in both declaration and settlement.
+Mark them consumed and complete immediately, without mounting/preloading artwork
+or scheduling coin clacks. Keep other players' events visible. Read viewer identity
+from the client view's `mainPlayer`, never by globally dropping the authority's
+event: every other participant must still receive it. A future server adapter must
+supply the authenticated viewer identity in that client model. Scoring, original
+hands, winner selection, event metadata and end-of-deal timing are unchanged.
+
+This decision supersedes the earlier detailed-result/card-reveal presentation and
+its shared art/details fade. The previously approved standalone artwork, including
+Three of a Kind's complete stationary fade, is unchanged. The final game-result
+Victory/Defeat screen is still shown normally. Live-flow fixtures now support both
+local and opponent winners for all six examples and all three formats.
+
+### Visual-only / viewer-specific verification (2026-12-01)
+
+649 tests across 123 files pass, with focused board checks after hiding stale
+visible points announcements during Sing artwork (accessible status remains).
+Own declaration and own result events complete once immediately in Strict Mode,
+without mounting/preloading illustrations or playing counter clacks. Opponent
+results render only the centered Sing artwork and a brief accessible status;
+no card list, explanatory panel or extra result-detail fade remains.
+
+All 18 browser cases pass: normal, five-point and match-winning Three of a Kind,
+with local and opponent winners in Duel, Free-for-all and Teams across phone and
+desktop layouts, full/reduced motion, duplicate delivery, points and next-deal or
+final-result handoffs. Own five-point cases emit no contact voices; opponent
+five-point cases still render real contacts and schedule 20 voices per deal.
+All six fixture outcomes resolve correctly for both winner selections in every
+format through the same authoritative transitions. This supersedes the earlier
+detailed-card-result presentation checks. No runtime image changes were made.
+
+### Owner refinement: award points without a winning-Sing replay (2026-12-02)
+
+After every hand is empty, the owner requested points only, with no second
+illustration for the strongest declared Sing. Keep the approved illustrations
+only for opponents' declarations during their turns; own declarations stay hidden.
+This supersedes the earlier opponent-winning-artwork replay at deal end.
+
+`localMatch` now emits a normal score-handoff frame with `singResolution` metadata
+and the already-resolved award, rather than a `sing-result` motion. The existing
+points queue runs immediately after the final card/capture and still gates the
+next deal, counting and final game-result screen. Legacy/duplicate result-motion
+deliveries complete silently, so they cannot resurrect the replay or hold input.
+Winner selection, retained hands, points, instant-win timing and the separate
+Victory/Defeat artwork are unchanged. No image changes or generation are needed.
+
+### No-replay settlement verification (2026-12-02)
+
+649 tests across 123 files, formatting/lint and production build/license checks
+pass. All six full-deck fixtures in all three formats and both winner choices now
+assert settlement metadata/awards without any `sing-result` motion. A received
+legacy opponent result also completes immediately with no images or loading.
+
+Nine browser flow cases pass: normal, five-point and configured match-winning
+Sings in Duel, Free-for-all and Teams with an opponent winner. Each shows exactly
+one opponent declaration, no result illustration, the actual Sing points, and the
+next-deal or final-result handoff. Five-point counters schedule ten voices for the
+single declaration rather than twenty for a declaration plus replay. Duplicate
+legacy deliveries do not replay, and no browser page errors were found.
+
+### Local-flow approval (2026-12-02)
+
+The owner approved declarations during player turns, hidden own illustrations,
+visual-only opponent declarations and direct end-of-deal points without a winning
+Sing replay, and requested a commit. Verification: 649 tests, nine current browser
+flows, formatting/lint and production build/license checks pass. The owner then
+authorized explicit Sing selection and a one-point incorrect-declaration penalty
+as a separate implementation step.

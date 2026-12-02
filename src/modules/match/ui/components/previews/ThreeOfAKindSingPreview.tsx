@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { SelectField } from "@/components";
 
-import { CounterAudioProvider } from "./sings/CounterAudioProvider";
+import { CounterAudioProvider } from "../flow/sings/CounterAudioProvider";
 import { SingStudyPreview } from "./sings/SingStudyPreview";
 
 export function ThreeOfAKindSingPreview() {

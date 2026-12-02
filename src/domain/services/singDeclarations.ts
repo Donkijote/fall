@@ -1,22 +1,30 @@
-import type { Card } from "../entities/Card";
 import type { GameState } from "../entities/GameState";
+import type { SingDeal } from "../entities/SingDeal";
 import { toCardKey } from "../helpers/card";
-import { bestHand, selectWinningSing, type SingMatch } from "./resolveHands";
+import { bestHand, selectWinningSing } from "./resolveHands";
 import { awardPoints, checkGameOver } from "./scoring";
+export type { SingDeal, SingDeclaration } from "../entities/SingDeal";
 
-/** Private deal record. Never serialize evaluated hands into a public declaration. */
-export type SingDeclaration = {
-  playerId: string;
-  declared: boolean;
-  match?: SingMatch;
-  cards: Card[];
-};
+/** Start a private declaration ledger without resolving or awarding any hand. */
+export function beginSingDeal(state: GameState): GameState {
+  const sequence = (state.singDealNumber ?? 0) + 1;
+  return {
+    ...state,
+    phase: state.phase === "gameOver" ? "gameOver" : "play",
+    singDealNumber: sequence,
+    singDeal: { id: `deal:${sequence}`, declarations: [], settled: false },
+  };
+}
 
-export type SingDeal = {
-  id: string;
-  declarations: SingDeclaration[];
-  settled: boolean;
-};
+export function needsSingDeclaration(state: GameState, playerId: string): boolean {
+  return (
+    state.phase === "play" &&
+    !!state.singDeal &&
+    !state.singDeal.settled &&
+    state.currentPlayer === playerId &&
+    !state.singDeal.declarations.some((entry) => entry.playerId === playerId)
+  );
+}
 
 export function declareSing(
   state: GameState,

@@ -1,5 +1,75 @@
 # Local Tavern match
 
+## Live Sing declarations and end-of-deal settlement (#128)
+
+The approved artwork now runs in the local Tavern match as well as the playground.
+`declareMatchSing` requires an explicit yes/no declaration on a player's turn
+before their first card of each deal. `playMatchCard` enforces that requirement
+independently of the UI; simulated guests declare on their own turns too. There
+is no automatic Sing scoring at deal time.
+
+Private `GameState.singDeal` retains copied original hands and evaluated declared
+matches; `singDealNumber` provides stable deal IDs within the match stream.
+Domain `beginSingDeal`, `declareSing` and `settleSingDeal` own this ledger. The
+shared `bestHand`/`selectWinningSing` rules remain authoritative, including
+optional Sings, rank strength, dealer-right ties and configured Three of a Kind
+wins. Misdeclaration selection and penalties remain deliberately deferred.
+
+`finalizeAfterPlay(..., true)` pauses the shared move transition at empty hands.
+`localMatch` settles the ledger once, emits its resolved award and settlement metadata,
+and only then calls shared `finishDeal`. A configured instant win also waits for
+empty hands and prevents another deal. Captures during a deal retain their normal
+immediate-win behavior; at empty hands the Sing settlement precedes the final
+result decision. The legacy, unmounted GameService/resolveHands entry points stay
+compatible; the routed Tavern screen uses this module's explicit flow.
+
+`singPresentation` maps every catalog entry to seven public illustration families.
+Declaration events contain only ID, deal ID, player and family; Pair ranks, cards,
+points and strength never enter them. The public match-value flag comes from
+configuration. Empty-hand resolution events retain authoritative winner/side,
+source card keys, award and match-winning metadata. Runtime presentation uses the
+approved artwork and points handoff; it does not display a detailed card/award panel.
+
+The runtime scene registry/audio provider now live under `flow/sings`; preview
+imports delegate to them. `MatchSingLayer` owns match-scoped event deduplication.
+`LiveSingPlayback` owns preload, bounded failure/renderer deadlines, one-shot
+completion and disposal. `useLiveSingPlacement` measures the active portrait and
+nameplate, retaining seat visibility on resize without replaying the animation.
+Only other players' Sing animations are shown to the viewer. Own declarations
+and own winning-Sing events complete immediately without artwork, loading or
+contact audio; the shared event and award remain unchanged. Opponent declarations
+show only the live Sing name beside their portrait. At deal end there is no Sing
+replay for any player: the resolved award goes directly to the points queue.
+`MatchFrame.singResolution` carries settlement metadata without a motion request.
+Legacy `sing-result` motions also complete immediately without rendering artwork.
+There is no explanatory card list, badge panel or additional result dialog.
+
+Approved illustrations, including match-value Three of a Kind, play only when
+opponents declare. Resolution hands straight to the existing idempotent points queue; pending points block queued deals,
+input and the winner screen. `useLocalMatch` can advance intermediate score frames
+only after the queue releases them; stale/double completion callbacks cannot skip
+a subsequent motion. Reset/navigation cancel effects and audio; failed art falls
+back to a finite name display. Snapshots establish score baselines and suppress
+historical illustration playback. No scoring depends on successful animation.
+
+Animation playground → Sings → **Open live flow** uses public `SingFlowPreview`.
+Its deterministic full-deck fixtures cover normal awards, no eligible Sing, tied
+Pairs, disabled optional Sings, five-point Three of a Kind and a configured match win in all three formats.
+It uses the actual board, transitions, points, result screen and bot turns, with
+controls for duplicate delivery and reconnect snapshots. **Winning seat** switches
+between your own outcome (hidden animation) and the first opponent's outcome
+(visible animation), using real hand fixtures and tie order. The elevated preview
+target prevents ordinary captures from ending the fixture early.
+
+Verification covers full seeded local matches, declaration/award privacy and
+ordering, special wins, all fixture decks/outcomes, Strict Mode, duplicate and
+snapshot playback, loading failures, navigation cleanup, intermediate score gates
+and stale callbacks. Browser review covers own/opponent outcomes in all three formats,
+phone/desktop, reduced motion, real routed matches and live resize through the ten
+supported landscape sizes. See the [event contract](../../../docs/design/sings-celebration/README.md#multiplayer-event-contract)
+for the #129 authority/transport handoff; connected-server delivery is not yet
+implemented in this local match module.
+
 ## Pair declaration study (#128)
 
 The public `PairSingPreview` entry point is used only by the animation
@@ -17,11 +87,12 @@ board identifies the declaring seat through the existing active-seat marker.
 `application/singPlacement` computes bounded placement beside measured seat
 rectangles; browser measurement and ResizeObserver stay in the UI adapter.
 
-The study deliberately introduces no live-match timing or scoring change.
+The original Pair-only study introduced no live-match timing or scoring change.
 Standalone `domain/services/singDeclarations` helpers retain original evaluated
 hands for explicit declarations and once-only empty-hand settlement, reusing
 the same `bestHand` and `selectWinningSing` rules as the legacy resolver. They
-are groundwork, not a wired replacement for `localMatch` or `GameService`.
+were groundwork in the original Pair study and now drive `localMatch`; the legacy
+GameService remains a compatibility entry point.
 `application/singPresentation` maps ten catalog entries to seven public families
 and constructs allowlisted declaration payloads; all Pair variants serialize
 identically. Selecting incorrect Sings and penalties remain deferred.
@@ -667,3 +738,60 @@ cancellation, preload/error recovery, renderer fallback, replay/reset/unmount an
 reduced motion. Its SelectField test adapter isolates lifecycle wiring from Base
 UI pointer geometry; browser review uses the real control and WebGL renderer.
 Artwork and provenance belong to `docs/design/sings-celebration`.
+
+### Live integration verification (2026-12-01)
+
+- 648 tests across 123 files pass, including full seeded matches in all formats,
+  explicit declaration gates, retained-hand settlement, hidden Pair metadata,
+  ordered points/result handoffs, grouping of revealed cards, duplicate/snapshot
+  delivery, stalled artwork, Strict Mode, resize cleanup and stale callbacks.
+- Formatting/lint and production build/shipped-license checks pass (37 shipped
+  package entries; existing missing-root-notice records remain tracked).
+- All six deal examples pass in all three formats: 18 browser flow cases across
+  desktop and phone layouts with full and reduced motion. The three five-point
+  counter cases use real WebGL contacts and schedule 20 procedural voices per deal.
+- Real routed matches require declarations before card input in Duel,
+  Free-for-all and Teams. A paused active illustration remains bounded and keeps
+  its portrait clear through all ten supported landscape resize cases, in both
+  themes. Aborted illustration-image requests fall back and unlock play.
+- Winning Three of a Kind checks sample the common parent at half opacity while
+  shields, standards, laurels, artwork root and result details retain local opacity
+  1; the complete group fades together without translation. No browser page errors
+  or retained Sing layers were found after closing the flow.
+
+The supported landscape policy follows #137. Native-device certification and real
+connected-server delivery/reconnect/redaction verification remain outside these
+local browser checks; #129 owns the server/transport implementation. Runtime
+integration is ready for owner review.
+
+### Visual-only / viewer-specific verification (2026-12-01)
+
+649 tests across 123 files pass, with focused board checks after hiding stale
+visible points announcements during Sing artwork (accessible status remains).
+Own declaration and own result events complete once immediately in Strict Mode,
+without mounting/preloading illustrations or playing counter clacks. Opponent
+results render only the centered Sing artwork and a brief accessible status;
+no card list, explanatory panel or extra result-detail fade remains.
+
+All 18 browser cases pass: normal, five-point and match-winning Three of a Kind,
+with local and opponent winners in Duel, Free-for-all and Teams across phone and
+desktop layouts, full/reduced motion, duplicate delivery, points and next-deal or
+final-result handoffs. Own five-point cases emit no contact voices; opponent
+five-point cases still render real contacts and schedule 20 voices per deal.
+All six fixture outcomes resolve correctly for both winner selections in every
+format through the same authoritative transitions. This supersedes the earlier
+detailed-card-result presentation checks. No runtime image changes were made.
+
+### No-replay settlement verification (2026-12-02)
+
+649 tests across 123 files, formatting/lint and production build/license checks
+pass. All six full-deck fixtures in all three formats and both winner choices now
+assert settlement metadata/awards without any `sing-result` motion. A received
+legacy opponent result also completes immediately with no images or loading.
+
+Nine browser flow cases pass: normal, five-point and configured match-winning
+Sings in Duel, Free-for-all and Teams with an opponent winner. Each shows exactly
+one opponent declaration, no result illustration, the actual Sing points, and the
+next-deal or final-result handoff. Five-point counters schedule ten voices for the
+single declaration rather than twenty for a declaration plus replay. Duplicate
+legacy deliveries do not replay, and no browser page errors were found.

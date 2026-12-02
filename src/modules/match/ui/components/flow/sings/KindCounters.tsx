@@ -6,7 +6,7 @@ import counter from "@/assets/sings-celebration/three-of-a-kind/counter.webp";
 import { SceneBoundary } from "@/components/surfaces/SceneBoundary";
 
 import type { CounterTrace } from "../../../../application/counterMotion";
-import { useCounterClacks } from "../../previews/sings/CounterAudioProvider";
+import { useCounterClacks } from "./CounterAudioProvider";
 import { kindCountersPlayback } from "./kindCountersPlayback";
 
 const CounterPhysicsCanvas = lazy(

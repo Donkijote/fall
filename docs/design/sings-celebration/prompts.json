@@ -985,6 +985,21 @@
       "date": "2026-12-01",
       "reason": "Owner rejected end-over-end turnover during entry: discs must remain upright while rolling and spinning their upright plane, then fall. Upper gathered counter appeared too far back instead of directly centered over the lower pair.",
       "changes": "No image changes. Compose world-up yaw, upright lean and local axle rotation while following the left/top/right routes. Hold the disc normal nearly horizontal for the first 65% of travel, combining rim rotation with a full turn of its upright plane; add slight lean oscillation before a late tip onto a face and physical Rapier settling. Never turn the face downward during the upright phase. Set the gathered upper counter to the exact table depth of the lower pair, x at their midpoint and y one thickness higher, removing the backward offset. Preserve shared downward exit. Review the complete real-browser sequence frame by frame and check changing face/edge orientation, late fall and centered-pile depth."
+    },
+    {
+      "date": "2026-12-01",
+      "reason": "Owner approved all seven Sing families and authorized live-match declarations and end-of-deal award integration.",
+      "changes": "No image changes or new generation. Share runtime scene registry/audio between previews and routed local match. Show only the Sing name beside active portrait/nameplate on explicit yes declaration; retain original hands privately. After all hands empty, resolve through shared domain rules and reveal actual winner/team, original Spanish cards and points using shared cards/badges/frame. Group matching revealed ranks without changing the original award data. Gate next deal/count/result behind the existing points queue. The winning Three of a Kind live result gives its parent exit ownership so art and revealed details fade together in place. Add bounded art/renderer fallback, duplicate-event suppression, snapshot baseline behavior, cleanup and resize measurement. Record server DTO/sequence/redaction/reconnect contract for #129; connected transport remains future work."
+    },
+    {
+      "date": "2026-12-01",
+      "reason": "Owner removed the detailed end-of-deal explanatory panel and asked that a player see other players' Sing animations but never their own.",
+      "changes": "No image changes. Remove the result card/winner/points/mandatory breakdown and its extra fade/helper. Center the standalone approved winning Sing art before the existing points handoff. Skip rendering/preload/audio for both own declarations and own resolved-Sing events, consume the event locally and complete immediately; preserve the shared authority event and scoring so other players still see it. Use the client viewer identity rather than suppressing the broadcast. Keep approved artist exits, including the complete stationary Three of a Kind fade, and the separate Victory/Defeat result screen. Add own/opponent winning-seat fixtures for preview/review."
+    },
+    {
+      "date": "2026-12-02",
+      "reason": "Owner requested no winning-Sing illustration replay at deal end: just award the strongest declared hand its points.",
+      "changes": "No image changes. Play approved Sing illustrations only for opponents' declarations on their turns. Publish end-of-deal resolution metadata on the plain score-handoff frame rather than as an animation motion; hand the resolved award straight to the existing points queue. Consume legacy result-motion deliveries immediately without rendering/preload/audio. Preserve scoring, winner selection, deferred configured wins, points-before-next-deal/count/result gates and the separate Victory/Defeat screen."
     }
   ],
   "three_kind_source_references": [

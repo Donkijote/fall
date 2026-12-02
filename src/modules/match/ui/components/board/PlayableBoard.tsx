@@ -5,10 +5,16 @@ import type { ReactNode } from "react";
 
 import type { GameMode, GameState } from "@/domain/entities/GameState";
 import { toCardKey } from "@/domain/helpers/card";
+import { needsSingDeclaration } from "@/domain/services/singDeclarations";
 
 import { useGSAP } from "@gsap/react";
 
-import { localPlayerId, playMatchCard, type MatchFrame } from "../../../application/localMatch";
+import {
+  declareMatchSing,
+  localPlayerId,
+  playMatchCard,
+  type MatchFrame,
+} from "../../../application/localMatch";
 import {
   getActiveSeatPlayer,
   getMatchSeats,
@@ -19,6 +25,8 @@ import { CleanTableCelebration } from "../flow/cleanTable/CleanTableCelebration"
 import { useCleanTableFeedback } from "../flow/cleanTable/useCleanTableFeedback";
 import { MatchMotionLayer } from "../flow/MatchMotionLayer";
 import { MatchPointsLayer } from "../flow/MatchPointsLayer";
+import { MatchSingLayer } from "../flow/sings/MatchSingLayer";
+import { SingDeclarationChoice } from "../flow/sings/SingDeclarationChoice";
 import { PerfectTableAward } from "../flow/tableBonus/PerfectTableAward";
 import { TableBonusFlames } from "../flow/tableBonus/TableBonusFlames";
 import { useOpeningTableBonus } from "../flow/tableBonus/useOpeningTableBonus";
@@ -72,8 +80,8 @@ export function PlayableBoard({
   );
   const feedbackBusy = bonus.busy || clean.busy;
   useLayoutEffect(() => {
-    bonusFeedbackBusy?.(feedbackBusy);
-  }, [feedbackBusy, bonusFeedbackBusy]);
+    bonusFeedbackBusy?.(feedbackBusy || points.pending.length > 0);
+  }, [feedbackBusy, points.pending.length, bonusFeedbackBusy]);
   const seats = getMatchSeats(mode);
   const activePlayer = getActiveSeatPlayer(frame);
   const landing =
@@ -86,9 +94,11 @@ export function PlayableBoard({
     !returning &&
     !motion &&
     !feedbackBusy &&
+    !points.busy &&
     !paused &&
     state.phase === "play" &&
-    state.currentPlayer === localPlayerId;
+    state.currentPlayer === localPlayerId &&
+    !needsSingDeclaration(state, localPlayerId);
   const finished = !motion && !points.busy && !clean.busy && state.phase === "gameOver";
 
   useGSAP(
@@ -196,6 +206,24 @@ export function PlayableBoard({
               );
             })}
           </ul>
+          {!motion && needsSingDeclaration(state, localPlayerId) && !returning && (
+            <SingDeclarationChoice
+              disabled={paused || feedbackBusy || points.busy}
+              declare={(declared) => {
+                restoreHandFocus.current = true;
+                act((current) => declareMatchSing(current, localPlayerId, declared));
+              }}
+            />
+          )}
+          <MatchSingLayer
+            board={scope}
+            frame={frame}
+            reducedMotion={reducedMotion}
+            returning={returning}
+            complete={completeMotion}
+            sideName={sideName}
+            playerName={playerName}
+          />
           <MatchControls
             frame={frame}
             sideName={sideName}
@@ -247,6 +275,7 @@ export function PlayableBoard({
           className={cn(
             "pointer-events-none absolute inset-x-4 top-[23%] z-30 mx-auto w-fit max-w-[calc(100%-2rem)] rounded-md bg-background/90 px-3 py-2 text-center text-sm text-foreground shadow-md",
             !reducedMotion && "sr-only",
+            (motion?.kind === "sing-declaration" || motion?.kind === "sing-result") && "sr-only",
             !points.announcement && !clean.award && "sr-only",
           )}
         >

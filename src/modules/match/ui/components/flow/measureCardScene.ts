@@ -16,7 +16,7 @@ function measureAngle(element: Element) {
 
 export function measureCardScene(root: Element, frame: MatchFrame) {
   const { state, motion } = frame;
-  if (!motion) return;
+  if (!motion || motion.kind === "sing-declaration" || motion.kind === "sing-result") return;
   const bounds = root.getBoundingClientRect();
   if (!bounds.height || !bounds.width) return;
 
