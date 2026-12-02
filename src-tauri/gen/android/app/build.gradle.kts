@@ -16,6 +16,7 @@ val tauriProperties = Properties().apply {
 
 android {
     compileSdk = 37
+    ndkVersion = "30.0.16248370"
     namespace = "com.donkijote.the_fall"
     defaultConfig {
         manifestPlaceholders["usesCleartextTraffic"] = "false"

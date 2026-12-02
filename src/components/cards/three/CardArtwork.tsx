@@ -16,7 +16,9 @@ export function createCardFaceTexture(image: CardImage, resolution = 504) {
   const canvas = document.createElement("canvas");
   canvas.width = resolution;
   canvas.height = Math.round(resolution * (88 / 63));
-  const context = canvas.getContext("2d");
+  // This canvas stages a static texture once, rather than drawing each frame.
+  // CPU backing avoids partial canvas-to-WebGL uploads in Android WebView/ANGLE.
+  const context = canvas.getContext("2d", { willReadFrequently: true });
   if (!context) throw new Error("Card artwork requires a 2D canvas context.");
   context.clearRect(0, 0, canvas.width, canvas.height);
   const scale = Math.min(canvas.width / image.width, canvas.height / image.height);
