@@ -145,6 +145,12 @@ it.each(["winning", "none", "broken"] as const)(
     view.rerender(<PlayableBoard {...props} frame={frames[0]} />);
     expect(document.querySelector("[data-score-award]")).toBeNull();
     view.rerender(<PlayableBoard {...props} frame={frames[1]} />);
+    if (document.querySelector("[data-score-award]")) {
+      expect(busy).toHaveBeenLastCalledWith(true);
+      act(() => {
+        timelines.at(-1)!.progress(1);
+      });
+    }
     expect(busy).toHaveBeenLastCalledWith(false);
     expect(document.querySelector("[data-perfect-award]")).toBeNull();
     expect(

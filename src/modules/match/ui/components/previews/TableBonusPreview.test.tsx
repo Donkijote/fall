@@ -88,7 +88,7 @@ it("interrupts and resets a running sequence without a late award", () => {
   expect(current.parent).toBeNull();
 });
 
-it("shows source and recipient feedback immediately with reduced motion", () => {
+it("holds static source artwork and a points badge before reduced-motion scoring", () => {
   preferences.reduced = true;
   render(
     <StrictMode>
@@ -96,6 +96,19 @@ it("shows source and recipient feedback immediately with reduced motion", () => 
     </StrictMode>,
   );
   fireEvent.click(screen.getByRole("button", { name: "Play / replay" }));
+  const source = timelines.at(-1)!;
+  act(() => {
+    source.time(0.5);
+  });
+  expect(document.querySelector<HTMLElement>("[data-perfect-award]")!.style.opacity).toBe("1");
+  expect(screen.getByRole("list", { name: "Scores" })).toHaveTextContent("0");
+  act(() => {
+    source.progress(1);
+  });
+  expect(document.querySelector("[data-score-award]")).toHaveTextContent("+10");
+  act(() => {
+    timelines.at(-1)!.progress(1);
+  });
   expect(screen.getByRole("status")).toHaveTextContent("Side 1 +10 points");
   expect(screen.getByRole("list", { name: "Scores" })).toHaveTextContent("10");
   expect(
@@ -104,5 +117,5 @@ it("shows source and recipient feedback immediately with reduced motion", () => 
     ),
   ).toEqual([0, 0, 0, 0]);
   expect(document.querySelector("[data-score-award]")).toBeNull();
-  expect(timelines).toHaveLength(0);
+  expect(timelines.length).toBeGreaterThanOrEqual(2);
 });

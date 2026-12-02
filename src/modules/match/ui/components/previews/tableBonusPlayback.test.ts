@@ -116,9 +116,10 @@ it("keeps the first shine bright and builds stronger lifts on later matches", ()
   }
 });
 
-it("shows reduced-motion sources immediately without a timeline", () => {
+it("shows static reduced-motion sources and holds before the points handoff", () => {
   const view = setup("broken", true);
-  expect(view.timeline).toBeUndefined();
+  expect(view.complete).not.toHaveBeenCalled();
+  view.timeline!.progress(1);
   expect(view.complete).toHaveBeenCalledOnce();
   const frames = view.root.querySelectorAll<HTMLElement>("[data-bonus-frame]");
   expect([...frames].map((node) => Number(gsap.getProperty(node, "opacity")))).toEqual([

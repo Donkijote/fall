@@ -46,7 +46,7 @@ export function MatchPointsLayer({
         award.id,
         `${callbacks.current.sideName(award.side)} ${signedPoints(award.amount)} ${Math.abs(award.amount) === 1 ? "point" : "points"} — ${scoreAwardLabel(award)}`,
       );
-    if (reducedMotion || !destination) {
+    if (!destination && !reducedMotion) {
       finish();
       return;
     }
@@ -57,7 +57,7 @@ export function MatchPointsLayer({
       const flight = pointsFlight({
         bounds: root.getBoundingClientRect(),
         source: source?.getBoundingClientRect(),
-        destination: destination.getBoundingClientRect(),
+        destination: destination?.getBoundingClientRect() ?? root.getBoundingClientRect(),
         badge: { width: element.offsetWidth || 56, height: element.offsetHeight || 56 },
         caption: {
           width: caption.current?.offsetWidth ?? 0,
@@ -72,6 +72,16 @@ export function MatchPointsLayer({
     const context = gsap.context(() => {
       gsap.set(element, { xPercent: -50, yPercent: -50, opacity: 0 });
       position();
+      if (reducedMotion) {
+        pose.reveal = 1;
+        position();
+        gsap
+          .timeline({ onComplete: finish })
+          .set(element, { opacity: 1 })
+          .to({}, { duration: 1 })
+          .set(element, { opacity: 0 });
+        return;
+      }
       gsap
         .timeline({ onComplete: finish })
         .to(element, { opacity: 1, duration: 0.18 })
@@ -82,7 +92,7 @@ export function MatchPointsLayer({
           "+=0.35",
         )
         .to(element, { opacity: 0, duration: 0.14 })
-        .fromTo(destination, { scale: 1.12 }, { scale: 1, duration: 0.2, ease: "sine.out" }, "<");
+        .fromTo(destination!, { scale: 1.12 }, { scale: 1, duration: 0.2, ease: "sine.out" }, "<");
     }, root);
     window.addEventListener("resize", position);
     const observer =

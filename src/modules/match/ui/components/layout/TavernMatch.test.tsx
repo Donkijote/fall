@@ -155,7 +155,7 @@ test.each(
     act(() => playback.complete());
     expect(playback.frame?.motion).toBeUndefined();
     expect(playback.frame?.state.players.every(({ hand }) => hand.length === 0)).toBe(true);
-    if (!reducedMotion) {
+    {
       expect(document.querySelector("[data-clean-award]")).toHaveTextContent("+4");
       expect(document.querySelector("[data-score-award]")).toBeNull();
       timelines.at(-1)!.pause();
@@ -180,10 +180,12 @@ test.each(
           timelines.at(-1)!.progress(1);
         });
       }
-      // Even after the points reach the scoreboard, retain the final settle gate.
-      act(() => vi.advanceTimersByTime(299));
-      expect(playback.frame?.motion).toBeUndefined();
-      act(() => vi.advanceTimersByTime(1));
+      // Normal motion keeps its final settle gate; reduced motion ends at disappearance.
+      if (!reducedMotion) {
+        act(() => vi.advanceTimersByTime(299));
+        expect(playback.frame?.motion).toBeUndefined();
+        act(() => vi.advanceTimersByTime(1));
+      }
     }
     expect(document.querySelector("[data-clean-award]")).toBeNull();
     expect(document.querySelector("[data-score-award]")).toBeNull();
