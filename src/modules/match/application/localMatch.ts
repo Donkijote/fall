@@ -149,14 +149,18 @@ export function playMatchCard(state: GameState, player: string, card: Card): Mat
   const captured =
     plan.kind === "none" ? played : updateTableAndHandCards(played, player, card, plan);
 
-  let next = finalizeAfterPlay(captured, player, card, analysis.isFall, !!state.singDeal);
-  if (state.singDeal && next.players.every((player) => !player.hand.length)) {
+  // Every final card needs a score/celebration handoff before dealing, including
+  // older/snapshot states without a declaration ledger.
+  let next = finalizeAfterPlay(captured, player, card, analysis.isFall, true);
+  if (next.players.every((player) => !player.hand.length)) {
     const before = next.scoreAwards?.length ?? 0;
-    const settled = settleSingDeal(next, state.singDeal);
-    next = { ...settled.state, singDeal: settled.deal };
+    if (state.singDeal) {
+      const settled = settleSingDeal(next, state.singDeal);
+      next = { ...settled.state, singDeal: settled.deal };
+    }
     if (next.phase !== "gameOver") next = checkGameOver(next, state.config.targetPoints);
     const award = next.scoreAwards?.slice(before).find((award) => award.reason === "sing");
-    const event = award && resolvedSingEvent(next, state.singDeal.id, award);
+    const event = award && state.singDeal && resolvedSingEvent(next, state.singDeal.id, award);
     // Award directly after the final card. The declaration already showed the art.
     // Keep resolution metadata separate from playback and preserve the points gate.
     frames.push({ state: next, ...(event ? { singResolution: event } : {}) });
@@ -175,17 +179,6 @@ export function playMatchCard(state: GameState, player: string, card: Card): Mat
       });
     return [...frames, { state: advanced }];
   }
-  if (next.phase === "announceSings") return [...frames, ...dealFrames(next)];
-  if (next.phase === "roundEnd" && captured.table.length)
-    frames.push({
-      state: captured,
-      motion: {
-        kind: "collect",
-        capture: "sweep",
-        targets: captured.table.map(toCardKey),
-        player: captured.lastCaptureBy ?? captured.dealer,
-      },
-    });
   return [...frames, { state: next }];
 }
 

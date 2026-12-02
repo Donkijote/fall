@@ -57,6 +57,37 @@ discarded match. Once execution resumes, state proceeds without waiting for old
 rendering and without replaying missed presentation. Real server authority and
 durable reconnect remain separate work under #144.
 
+### Owner verification and final-card ordering follow-up (2026-12-02)
+
+The owner reports natural resume after inactivity on web, macOS and iOS, and
+confirms that the #155 changes work correctly. This is owner-reported platform
+verification, superseding the pending owner review above. Browser/version names,
+exact absence durations and specific minimized-window cases were not supplied;
+no additional agent-run browser certification is claimed.
+
+The owner also reported a final-card clean-table celebration appearing after the
+next hand was dealt. A regression reproduces that ordering for match states
+without a Sing ledger: finalization used to deal immediately, so the score queue
+only received the capture award after the deal motion. All local final-card
+transitions now defer the deal and publish an empty-hand score frame first,
+whether or not a declaration ledger exists. The existing celebration and points
+queue completes there before the queued deal. Retained Sing awards use the same
+handoff; no settlement illustration replay is introduced. The parent playback
+gate now includes score settling as well as pending awards.
+
+Composed Tavern regressions cover clean table alone and clean table plus Sing,
+with and without a ledger, in every format and with full/reduced motion. They
+hold the actual celebration/points timelines to prove that even a long wait
+cannot start the next deal, then verify every point and the scoreboard before
+releasing it. Domain tests additionally check full-deck conservation across the
+empty-hand score frame and subsequent deal. Background snapshots retain their
+existing immediate reconciliation policy.
+
+Verification: 707 tests across 126 files pass; the final affected regressions,
+formatting/lint, TypeScript and production build/license checks pass. The owner
+platform report applies to the inactivity fix; this ordering follow-up is
+automated-test verified.
+
 ## Live Sing declarations and end-of-deal settlement (#128)
 
 The approved artwork now runs in the local Tavern match as well as the playground.

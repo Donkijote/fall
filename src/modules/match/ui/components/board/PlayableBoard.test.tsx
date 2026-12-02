@@ -36,6 +36,7 @@ afterEach(() => {
 it.each(["1vs1", "1vs2", "2vs2"] as const)(
   "retains opening feedback until points arrive and clears it before later plays (%s)",
   (mode) => {
+    vi.useFakeTimers();
     const { before } = tableBonusPreview(mode, "dec", "tableThenPlayers", "perfect", 0);
     const frames = openDeal(before, "tableThenPlayers", "dec");
     const busy = vi.fn();
@@ -89,13 +90,17 @@ it.each(["1vs1", "1vs2", "2vs2"] as const)(
     act(() => {
       timelines.at(-1)!.progress(1);
     });
-    expect(busy).toHaveBeenLastCalledWith(false);
+    expect(busy).toHaveBeenLastCalledWith(true);
     // Additional resolved awards retain their own ordered points flights.
     while (document.querySelector("[data-score-award]")) {
       act(() => {
         timelines.at(-1)!.progress(1);
       });
     }
+    act(() => {
+      vi.advanceTimersByTime(300);
+    });
+    expect(busy).toHaveBeenLastCalledWith(false);
     expect(
       [...document.querySelectorAll("[data-bonus-frame]")].every(
         (node) => Number(gsap.getProperty(node, "opacity")) === 0,
