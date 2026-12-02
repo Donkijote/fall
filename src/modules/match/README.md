@@ -846,3 +846,12 @@ scale to declaration scenes on boards narrower than 1024 CSS pixels before
 positioning them beside their seat. This shared application layout covers every
 family, both Three of a Kind values and the playground studies, without changing
 scene timing or scoring.
+
+### Final owner verification
+
+On 2026-12-02 the owner reported verifying the complete #128 implementation on
+macOS and iOS and approved the result. The local scope is complete; server-owned
+broadcast, redaction and durable reconnect verification belong to #144 after the
+closed #129 research. Native packaging #140 is closed. Earlier native-review
+pending notes record historical validation state. #155 separately tracks the
+background-tab playback bug. PR #154 closes #128 on merge into `develop`.

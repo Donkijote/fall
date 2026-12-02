@@ -631,8 +631,8 @@ The live-flow preview's **Winning seat** control permits review of both viewpoin
 
 ### Multiplayer event contract
 
-The current Tavern is a local authority with simulated guests. #129 owns the real
-server and transport; this contract is ready for that adapter, not a claim of live
+The current Tavern is a local authority with simulated guests. #144 owns the real
+server and transport after research #129; this contract is ready for that adapter, not a claim of live
 connected multiplayer verification. Do not send private `GameState` or `SingDeal`
 to opponents. Private hands, evaluated strength and undeclared/misdeclared matches
 remain server-owned. Public state snapshots need redacted opponent hands/counts and explicit per-deal
@@ -895,3 +895,22 @@ matching the supplied iOS screenshot proportions: one row, no choice overflow,
 44px touch targets, contained panel and readable local cards. These are browser
 checks. The owner approved the mobile result and requested commit/push on
 2026-12-02; broader native-device certification remains pending.
+
+### Final scope and platform acceptance (2026-12-02)
+
+The owner reports checking the complete implementation on macOS and iOS, with
+all functionality working, and approves completion of the platform/interaction
+review for #128. This is owner-reported physical-platform verification, separate
+from the recorded automated/browser checks. Native packaging #140 is closed.
+The local Sing implementation is complete under the approved scope: opponent
+turn declarations only, hidden own artwork, explicit family selection/penalties,
+and direct strongest-Sing points after empty hands without a result replay.
+Earlier criteria requiring revealed cards or a second winner illustration are
+superseded by those explicit owner decisions. Portrait gameplay is outside the
+supported #137 landscape policy.
+
+Actual server broadcast/redaction/reconnect verification belongs to open
+implementation #144, following closed research #129. Those checks have not been
+performed by this local-artwork feature and do not block closing #128. The
+separate background-tab bug is #155. PR #154 must include `Closes #128`, remain
+against default branch `develop`, and close #128 when merged.

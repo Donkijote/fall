@@ -81,13 +81,23 @@
 - Create draft PRs against `develop`, titled `[GHI#<issue>] <issue title>`.
   Assign the PR to its creator and copy the issue's labels, including the same
   `kind/*` type label. Preserve these fields when updating an existing PR.
-- Include `Closes #<issue>` in the PR body for every issue fully resolved by
-  the PR. `Refs #<issue>` alone does not close it. Use references for partial
-  work that should leave an issue open.
+- Every issue-based PR, including a draft, must include a standalone
+  `Closes #<primary-issue>` line. Draft status, review still pending, incremental
+  implementation and dependencies tracked in separate issues are not reasons
+  to replace that line with `Refs`. Keep it when rewriting the PR body.
+  Use `Refs #<issue>` only for additional related issues the PR does not resolve,
+  or when the user explicitly requests a partial PR that must leave its primary
+  issue open. Do not infer that exception from unfinished draft checklists.
+- Reconcile the final checklist with the owner's approved scope before handoff.
+  Record owner-reported platform verification as such. Explicitly identify
+  superseded criteria and follow-up work in its owning issue; do not claim
+  unperformed checks passed or keep a completed primary issue open because of
+  unrelated follow-up certification or implementation.
 - Confirm the target is the repository's default branch (currently `develop`)
   when automatic closure is intended; GitHub ignores closing keywords for
-  other targets. Verify the assignee, labels and closing lines after creation
-  or editing. Use `scripts/ghi-pr.sh` for the issue-to-draft workflow.
+  other targets. Verify the assignee, labels, closing lines and GitHub's linked
+  closing issue after creation or editing. Use `scripts/ghi-pr.sh` for the
+  issue-to-draft workflow.
 
 # Project licensing
 
