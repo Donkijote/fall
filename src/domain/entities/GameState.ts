@@ -49,7 +49,7 @@ export type ScoreAward = {
   side: string;
   player: string;
   amount: number;
-  reason: "opening" | "sing" | "clear" | "fall" | "count" | "other";
+  reason: "opening" | "sing" | "sing-penalty" | "clear" | "fall" | "count" | "other";
   detail?: string;
   source: "table" | "hand" | "collector";
   /** Resolved source cards, in deal order. Presentation must not infer winners. */

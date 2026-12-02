@@ -7,6 +7,7 @@ import type {
   TablePattern,
 } from "@/domain/entities/GameState";
 import { toCardKey } from "@/domain/helpers/card";
+import { singFamily, type SingFamily } from "@/domain/rules/singFamilies";
 import { dealRound } from "@/domain/services/deal";
 import { dealerCardSelection, setUpDealerSelection } from "@/domain/services/dealer";
 import { createMatchState, rotateDealer } from "@/domain/services/matchSetup";
@@ -21,7 +22,7 @@ import { bestHand, orderFromDealerRight } from "@/domain/services/resolveHands";
 import { applyCountingRule, checkGameOver, getCountingGroups } from "@/domain/services/scoring";
 import {
   beginSingDeal,
-  declareSing,
+  submitSingDeclaration,
   needsSingDeclaration,
   settleSingDeal,
 } from "@/domain/services/singDeclarations";
@@ -192,12 +193,12 @@ export function playMatchCard(state: GameState, player: string, card: Card): Mat
 export function declareMatchSing(
   state: GameState,
   player: string,
-  declared: boolean,
+  claim: SingFamily | null,
 ): MatchFrame[] {
   if (!needsSingDeclaration(state, player) || !state.singDeal) return [];
-  const deal = declareSing(state, state.singDeal, player, declared);
-  if (deal === state.singDeal) return [];
-  const next = { ...state, singDeal: deal };
+  const next = submitSingDeclaration(state, player, claim);
+  if (next === state) return [];
+  const deal = next.singDeal!;
   const declaration = deal.declarations.find((entry) => entry.playerId === player)!;
   const event = publicSingDeclaration(deal.id, declaration);
   return event
@@ -247,8 +248,10 @@ export function simulateTurn(state: GameState): MatchFrame[] {
   if (state.phase !== "play" || state.currentPlayer === localPlayerId) return [];
   const player = state.players.find(({ id }) => id === state.currentPlayer);
   if (!player?.hand.length) return [];
-  if (needsSingDeclaration(state, player.id))
-    return declareMatchSing(state, player.id, !!bestHand(player.hand, state.config.allowOptional));
+  if (needsSingDeclaration(state, player.id)) {
+    const hand = bestHand(player.hand, state.config.allowOptional);
+    return declareMatchSing(state, player.id, hand ? singFamily(hand.name)! : null);
+  }
   const card = player.hand[Math.floor(Math.random() * player.hand.length)];
   return playMatchCard(state, player.id, card);
 }

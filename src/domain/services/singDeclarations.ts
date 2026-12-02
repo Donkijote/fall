@@ -1,8 +1,9 @@
 import type { GameState } from "../entities/GameState";
 import type { SingDeal } from "../entities/SingDeal";
 import { toCardKey } from "../helpers/card";
+import { isSingFamily, type SingFamily } from "../rules/singFamilies";
 import { bestHand, selectWinningSing } from "./resolveHands";
-import { awardPoints, checkGameOver } from "./scoring";
+import { awardPoints, checkGameOver, deductPoints } from "./scoring";
 export type { SingDeal, SingDeclaration } from "../entities/SingDeal";
 
 /** Start a private declaration ledger without resolving or awarding any hand. */
@@ -30,10 +31,11 @@ export function declareSing(
   state: GameState,
   deal: SingDeal,
   playerId: string,
-  declared: boolean,
+  claimedFamily: SingFamily | null,
 ): SingDeal {
   const player = state.players.find((player) => player.id === playerId);
   if (
+    (claimedFamily !== null && !isSingFamily(claimedFamily)) ||
     deal.settled ||
     state.phase !== "play" ||
     state.currentPlayer !== playerId ||
@@ -41,14 +43,17 @@ export function declareSing(
     deal.declarations.some((entry) => entry.playerId === playerId)
   )
     return deal;
-  const best = declared ? bestHand(player.hand, state.config.allowOptional) : null;
+  const best = claimedFamily
+    ? bestHand(player.hand, state.config.allowOptional, claimedFamily)
+    : null;
   return {
     ...deal,
     declarations: [
       ...deal.declarations,
       {
         playerId,
-        declared,
+        declared: claimedFamily !== null,
+        ...(claimedFamily ? { claimedFamily } : {}),
         cards: player.hand.map((card) => ({ ...card })),
         ...(best
           ? {
@@ -65,7 +70,27 @@ export function declareSing(
   };
 }
 
-/** Settle once, only after every hand is empty; misdeclaration penalties are deferred. */
+/** Validate and consume exactly one declaration; an incorrect selection costs one point. */
+export function submitSingDeclaration(
+  state: GameState,
+  playerId: string,
+  claim: SingFamily | null,
+): GameState {
+  if (!state.singDeal) return state;
+  const deal = declareSing(state, state.singDeal, playerId, claim);
+  if (deal === state.singDeal) return state;
+  const next = { ...state, singDeal: deal };
+  const entry = deal.declarations.find((entry) => entry.playerId === playerId)!;
+  return entry.declared && !entry.match
+    ? deductPoints(next, playerId, 1, {
+        reason: "sing-penalty",
+        source: "hand",
+        detail: "Incorrect Sing declaration",
+      })
+    : next;
+}
+
+/** Settle once, only after every hand is empty; incorrect declarations are ineligible. */
 export function settleSingDeal(state: GameState, deal: SingDeal) {
   if (
     deal.settled ||

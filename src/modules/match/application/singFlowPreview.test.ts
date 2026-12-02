@@ -1,4 +1,6 @@
 import { toCardKey } from "@/domain/helpers/card";
+import { singFamily } from "@/domain/rules/singFamilies";
+import { bestHand } from "@/domain/services/resolveHands";
 import { needsSingDeclaration } from "@/domain/services/singDeclarations";
 
 import { declareMatchSing, playMatchCard, type MatchFrame } from "./localMatch";
@@ -21,7 +23,14 @@ test.each(["1vs1", "1vs2", "2vs2"] as const)(
         for (let turn = 0; turn < state.players.length * 3; turn++) {
           const active = state.players.find((player) => player.id === state.currentPlayer)!;
           if (needsSingDeclaration(state, active.id))
-            state = declareMatchSing(state, active.id, example !== "none").at(-1)!.state;
+            state = declareMatchSing(
+              state,
+              active.id,
+              example === "none"
+                ? null
+                : (singFamily(bestHand(active.hand, state.config.allowOptional)?.name ?? "") ??
+                    null),
+            ).at(-1)!.state;
           frames = playMatchCard(state, active.id, active.hand[0]);
           state = frames.at(-1)!.state;
         }

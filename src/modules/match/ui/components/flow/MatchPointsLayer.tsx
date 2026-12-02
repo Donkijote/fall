@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef, type RefObject } from "react";
 import { PointsBadge } from "@/components/cards/PointsBadge";
 import type { ScoreAward } from "@/domain/entities/GameState";
 
-import { scoreAwardLabel } from "../../../application/scorePresentation";
+import { scoreAwardLabel, signedPoints } from "../../../application/scorePresentation";
 import { pointsFlight } from "./pointsFlight";
 
 export function MatchPointsLayer({
@@ -44,7 +44,7 @@ export function MatchPointsLayer({
     const finish = () =>
       callbacks.current.arrive(
         award.id,
-        `${callbacks.current.sideName(award.side)} +${award.amount} points — ${scoreAwardLabel(award)}`,
+        `${callbacks.current.sideName(award.side)} ${signedPoints(award.amount)} ${Math.abs(award.amount) === 1 ? "point" : "points"} — ${scoreAwardLabel(award)}`,
       );
     if (reducedMotion || !destination) {
       finish();
@@ -103,7 +103,7 @@ export function MatchPointsLayer({
         data-score-award={award.id}
         className="absolute top-0 left-0 grid justify-items-center whitespace-nowrap"
       >
-        <PointsBadge points={`+${award.amount}`} className="size-14 @2xl:size-14" />
+        <PointsBadge points={signedPoints(award.amount)} className="size-14 @2xl:size-14" />
         <span
           ref={caption}
           className="absolute top-full left-1/2 mt-1 -translate-x-1/2 rounded-md bg-background/90 px-2 py-1 text-xs text-foreground shadow-md"

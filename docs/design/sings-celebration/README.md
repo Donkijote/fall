@@ -26,13 +26,14 @@ ratio; storyboard panels cannot be cropped into production artwork.
 ## Confirmed declaration rules
 
 Every player explicitly declares a Sing or no Sing before playing their first
-card. There are no automatic declarations. Misdeclaration selection rules and
-penalties will be designed later; do not invent them in this issue's exploration.
+card. The owner authorized explicit family selection and a one-point incorrect
+declaration penalty on 2026-12-02; see the current selection behavior below. Bots
+select correctly; human choices are never inferred from their hand.
 All Sings, including configured instant-win Three of a Kind, resolve only after
 every hand is empty.
 
-Tested standalone domain helpers now support explicit declarations and deferred
-settlement. They are not connected to the live match; its timing is unchanged.
+The local live match now uses the shared declaration and end-of-deal settlement
+helpers. The following visual exploration records the original staged design.
 
 ## Visual exploration
 
@@ -607,8 +608,8 @@ Owner authorized wiring all approved scenes into play, then refined the result
 presentation and viewer policy. Before their first card of each deal, every player
 declares a Sing or no Sing on their own turn. Other players' illustrations appear
 beside their active portrait/nameplate with only the Sing name. All Pair tiers
-share the same public payload and art. Manual Sing selection and misdeclaration
-penalties remain deferred as requested.
+share the same public payload and art. Manual selection and penalties were deferred in that initial integration and
+are now implemented in the follow-up documented below.
 
 All original declared hands are retained privately until every hand is empty.
 The shared rule resolver selects the strongest eligible declared Sing, preserving
@@ -638,12 +639,23 @@ remain server-owned. Public state snapshots need redacted opponent hands/counts 
 declaration readiness, so clients can gate first-card input without receiving the
 private evaluation ledger.
 
-Commands use authenticated player identity, `matchId`, `dealId`, a unique
-`commandId`, and `declared: boolean`. Validate the active turn, current deal, three
-held cards and absence of a prior declaration atomically. Deduplicate commands;
-retrying must return the original result, not another award/event. Evaluation uses
-shared `bestHand` and `selectWinningSing`; a future selection/penalty protocol must
-be separately versioned instead of changing these yes/no semantics silently.
+Declaration commands use schema version 2, authenticated player identity,
+`matchId`, `dealId`, a unique `commandId`, and `claim: SingFamily | null`.
+The seven allowed IDs are `pair`, `patrol`, `watchtower`, `register`, `big-house`,
+`small-house` and `three-of-a-kind`; null means No Sing. Reject the old boolean
+command rather than silently inferring a family. Validate active turn, current
+deal, three held cards and absence of a prior attempt atomically. Deduplicate
+commands; retrying returns the original result, never another deduction/event.
+Use `submitSingDeclaration` and shared HANDS/configuration to validate only the
+chosen family. An accepted incorrect known family consumes the attempt and emits
+one -1 `sing-penalty` ScoreAward (`source: hand`, no sourceCards), including below
+zero or against a shared team score. Unknown/malformed, stale, out-of-turn and
+duplicate commands do not charge. No Sing has no penalty. Incorrect claims emit
+no Sing illustration and cannot win settlement. Only valid public family events
+are broadcast; do not expose the private hand or alternative correct selection.
+Normal Sing awards still wait for empty hands. Declaration command v2 leaves the
+public illustration DTO unchanged; signed ScoreAwards must be supported by all
+clients before enabling this command. Server implementation/delivery is pending #129.
 
 Use a version-1 transport envelope `{ schemaVersion, matchId, sequence, type,
 event }`, with a durable monotonically increasing sequence scoped to a match.
@@ -812,3 +824,53 @@ Sing replay, and requested a commit. Verification: 649 tests, nine current brows
 flows, formatting/lint and production build/license checks pass. The owner then
 authorized explicit Sing selection and a one-point incorrect-declaration penalty
 as a separate implementation step.
+
+### Selected family and incorrect-claim follow-up (2026-12-02)
+
+The approved local-flow changes were committed as `c633179`. The owner then
+requested a family picker and a minus-one-point penalty for declaring a Sing
+not present in the hand, with bots always declaring correctly. This follow-up
+uses seven named artwork choices, no preselection, explicit Declare Sing
+confirmation, and No Sing. The choices use complete existing standalone layers,
+not cropped mockups or newly generated artwork. Pair remains one choice for all
+private rank tiers. Optional-Sing configuration controls availability, never the
+player's actual hand.
+
+One accepted declaration consumes the deal's attempt. A wrong family costs one
+point immediately, even below zero; Teams deducts from the shared side. A valid
+lower family remains valid and is not upgraded. No Sing has no penalty. Rejected
+malformed/late/out-of-turn/duplicate submissions do not charge. Wrong claims
+produce no illustration or later Sing award. Feedback is an inline status and the
+existing signed points animation, with no explanatory modal. Own illustrations
+remain hidden, and end-of-deal winners receive points without an artwork replay.
+
+669 tests across 124 files, formatting/lint and production build/license checks
+pass. Twenty-seven browser scenarios across the three formats and ten supported
+landscape sizes passed with full/reduced motion, readable phone cards, valid and
+wrong choices, lower-family claims, No Sing, optional settings, ties, configured
+match wins and correct bot declarations. No browser page errors were found.
+The owner approved the follow-up and artwork notification on 2026-12-02 and
+requested their commit. Connected multiplayer and native-device certification
+remain unverified.
+
+### Incorrect-declaration notification styling (2026-12-02)
+
+The owner approved the family picker and its behavior, then requested that the
+plain incorrect-declaration message match the artwork. The live board now reuses
+the shared warning `Callout`: existing painted gold frame, hunting-horn icon,
+Cinzel title and a separate signed point line. The existing polite atomic status
+region owns the announcement. No new artwork, generated assets, scoring changes,
+modal, timing or motion were introduced. The notice clears under the same
+first-card/turn rules as before. Phone browser review at 568×320 shows the complete
+callout and readable local hand with no page errors; 21 focused board/points tests
+and formatting/lint pass.
+
+### Rules-guide check and approval (2026-12-02)
+
+The owner approved the artwork callout and requested the complete selection and
+penalty implementation be committed. How to play and Rules open the same `/rules`
+guide. Both Your turn and Sings render the shared `RULES` content documenting
+selection, confirmation, No Sing and the immediate one-point incorrect-claim
+penalty. The Sings chapter also explains one attempt, negative/shared-side scores,
+the common Pair choice and valid awards at empty hands. Browsing a choice does
+not incur a penalty; confirming the incorrect declaration does.

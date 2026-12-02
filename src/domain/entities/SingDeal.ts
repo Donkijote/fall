@@ -1,3 +1,4 @@
+import type { SingFamily } from "../rules/singFamilies";
 import type { Card } from "./Card";
 export type SingMatch = {
   playerId: string;
@@ -10,6 +11,7 @@ export type SingMatch = {
 export type SingDeclaration = {
   playerId: string;
   declared: boolean;
+  claimedFamily?: SingFamily;
   match?: SingMatch;
   cards: Card[];
 };

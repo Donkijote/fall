@@ -54,7 +54,7 @@ export const RULES: RulesContent = {
         {
           id: "announce",
           title: "Check for a Sing",
-          body: "Before your first card of each deal, declare whether you have a Sing. Its points are resolved after every player has emptied their hand.",
+          body: "Before your first card of each deal, select your Sing and confirm Declare Sing, or choose No Sing. Confirming a Sing you do not have costs one point immediately. Valid Sing points are resolved after every player has emptied their hand.",
           badges: ["Timing"],
         },
         {
@@ -106,7 +106,7 @@ export const RULES: RulesContent = {
         {
           id: "rules",
           title: "When to announce a Sing",
-          body: "A Sing is a scoring combination of three cards. On your turn, declare a Sing or no Sing before your first card of each deal. After all hands are empty, the strongest declared combination earns its points before the next deal. Equal combinations compare rank strength, then ties go to the first tied player in order from the dealer’s right.",
+          body: "A Sing is a scoring combination of three cards. On your turn, select your Sing and confirm Declare Sing, or choose No Sing before your first card of each deal. You have one declaration per deal; confirming a Sing you do not have immediately deducts one point from your side, even below zero. Choosing No Sing has no penalty. All Pair ranks share one choice. After all hands are empty, the strongest declared combination earns its points before the next deal. Equal combinations compare rank strength, then ties go to the first tied player in order from the dealer’s right.",
         },
       ],
     },

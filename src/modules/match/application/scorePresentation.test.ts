@@ -1,5 +1,5 @@
 import { createMatchState } from "@/domain/services/matchSetup";
-import { awardPoints } from "@/domain/services/scoring";
+import { awardPoints, deductPoints } from "@/domain/services/scoring";
 
 import { arriveScore, receiveScores, snapshotScores } from "./scorePresentation";
 
@@ -65,4 +65,22 @@ it("does not replay awards after a correction or stale retry has settled", () =>
   view = receiveScores(view, scored);
   expect(view.pending).toEqual([]);
   expect(view.displayed["1"]).toBe(4);
+});
+
+test("deductions queue once, update negative totals and survive snapshots without replay", () => {
+  const start = createMatchState("local", "1vs1");
+  const state = deductPoints(start, "local", 1, {
+    reason: "sing-penalty",
+    source: "hand",
+    detail: "Incorrect Sing declaration",
+  });
+  let view = receiveScores(snapshotScores(start), state);
+  expect(view.pending).toHaveLength(1);
+  expect(view.displayed).toEqual({});
+  view = receiveScores(view, state);
+  expect(view.pending).toHaveLength(1);
+  view = arriveScore(view, state.scoreAwards![0].id, "-1 point");
+  expect(view.displayed[1]).toBe(-1);
+  expect(receiveScores(view, state).pending).toEqual([]);
+  expect(snapshotScores(state).pending).toEqual([]);
 });

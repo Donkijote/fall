@@ -2,6 +2,7 @@ import type { Card } from "@/domain/entities/Card";
 import type { GameState } from "@/domain/entities/GameState";
 import { toCardKey } from "@/domain/helpers/card";
 import { createDeck } from "@/domain/rules/deck";
+import { singFamily } from "@/domain/rules/singFamilies";
 import { bestHand } from "@/domain/services/resolveHands";
 import { needsSingDeclaration, beginSingDeal } from "@/domain/services/singDeclarations";
 
@@ -83,7 +84,7 @@ test.each([
             ? declareMatchSing(
                 state,
                 active.id,
-                !!bestHand(active.hand, state.config.allowOptional),
+                singFamily(bestHand(active.hand, state.config.allowOptional)?.name ?? "") ?? null,
               )
             : simulateTurn(state);
         expect(frames.length).toBeGreaterThan(0);
@@ -294,8 +295,8 @@ function declaredDeal(instant = false) {
 test("requires a yes/no declaration on each turn, hides Pair strength and rejects repeat/out-of-turn declarations", () => {
   const state = declaredDeal();
   expect(playMatchCard(state, localPlayerId, state.players[0].hand[0])).toEqual([]);
-  expect(declareMatchSing(state, "bot-1", true)).toEqual([]);
-  const frames = declareMatchSing(state, localPlayerId, true);
+  expect(declareMatchSing(state, "bot-1", "pair")).toEqual([]);
+  const frames = declareMatchSing(state, localPlayerId, "pair");
   expect(frames[0].motion).toEqual({
     kind: "sing-declaration",
     event: { id: "deal:1:declare:local", dealId: "deal:1", player: "local", family: "pair" },
@@ -303,9 +304,9 @@ test("requires a yes/no declaration on each turn, hides Pair strength and reject
   });
   const next = frames.at(-1)!.state;
   expect(next.scoreAwards).toBeUndefined();
-  expect(declareMatchSing(next, localPlayerId, true)).toEqual([]);
+  expect(declareMatchSing(next, localPlayerId, "pair")).toEqual([]);
   expect(playMatchCard(next, localPlayerId, next.players[0].hand[0])).not.toEqual([]);
-  const denied = declareMatchSing(state, localPlayerId, false);
+  const denied = declareMatchSing(state, localPlayerId, null);
   expect(denied).toHaveLength(1);
   expect(denied[0].state.singDeal!.declarations[0].declared).toBe(false);
 });
@@ -320,7 +321,11 @@ test.each([false, true])(
     for (let turn = 0; turn < 6; turn++) {
       const active = state.players.find((player) => player.id === state.currentPlayer)!;
       if (needsSingDeclaration(state, active.id))
-        state = declareMatchSing(state, active.id, true).at(-1)!.state;
+        state = declareMatchSing(
+          state,
+          active.id,
+          singFamily(bestHand(active.hand, state.config.allowOptional)?.name ?? "") ?? null,
+        ).at(-1)!.state;
       expect(state.scoreAwards?.some((award) => award.reason === "sing") ?? false).toBe(false);
       last = playMatchCard(state, active.id, active.hand[0]);
       if (turn < 5) expect(last.some((frame) => frame.motion?.kind === "sing-result")).toBe(false);
@@ -353,5 +358,36 @@ test.each([false, true])(
       expect(state.singDeal!.declarations).toEqual([]);
       expect(needsSingDeclaration(state, state.currentPlayer)).toBe(true);
     }
+  },
+);
+
+test("a wrong claimed family costs one point, emits no false illustration and leaves the player able to play", () => {
+  const state = declaredDeal();
+  const frames = declareMatchSing(state, localPlayerId, "register");
+  expect(frames).toHaveLength(1);
+  expect(frames[0].motion).toBeUndefined();
+  expect(frames[0].state.scoreAwards!.at(-1)).toMatchObject({
+    amount: -1,
+    reason: "sing-penalty",
+    source: "hand",
+  });
+  expect(declareMatchSing(frames[0].state, localPlayerId, "pair")).toEqual([]);
+  expect(
+    playMatchCard(frames[0].state, localPlayerId, state.players[0].hand[0]).length,
+  ).toBeGreaterThan(1);
+});
+
+test.each(["normal", "optional", "five", "instant", "none"] as const)(
+  "bots always select a correct configured hand or no Sing (%s)",
+  async (example) => {
+    const { singFlowPreview } = await import("./singFlowPreview");
+    const state = singFlowPreview("1vs1", example, "opponent")[0].state;
+    state.currentPlayer = "bot-1";
+    const next = simulateTurn(state).at(-1)!.state;
+    const entry = next.singDeal!.declarations[0];
+    const actual = bestHand(state.players[1].hand, state.config.allowOptional);
+    expect(entry.claimedFamily).toBe(actual ? singFamily(actual.name) : undefined);
+    expect(entry.declared).toBe(!!actual);
+    expect(next.scoreAwards?.some((award) => award.reason === "sing-penalty") ?? false).toBe(false);
   },
 );

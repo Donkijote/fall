@@ -3,17 +3,17 @@
 ## Live Sing declarations and end-of-deal settlement (#128)
 
 The approved artwork now runs in the local Tavern match as well as the playground.
-`declareMatchSing` requires an explicit yes/no declaration on a player's turn
+`declareMatchSing` requires an explicit Sing-family selection or No Sing on a player's turn
 before their first card of each deal. `playMatchCard` enforces that requirement
 independently of the UI; simulated guests declare on their own turns too. There
 is no automatic Sing scoring at deal time.
 
 Private `GameState.singDeal` retains copied original hands and evaluated declared
 matches; `singDealNumber` provides stable deal IDs within the match stream.
-Domain `beginSingDeal`, `declareSing` and `settleSingDeal` own this ledger. The
+Domain `beginSingDeal`, `submitSingDeclaration` and `settleSingDeal` own this ledger. The
 shared `bestHand`/`selectWinningSing` rules remain authoritative, including
 optional Sings, rank strength, dealer-right ties and configured Three of a Kind
-wins. Misdeclaration selection and penalties remain deliberately deferred.
+wins. Incorrect declarations are validated against the selected family and cost one point immediately.
 
 `finalizeAfterPlay(..., true)` pauses the shared move transition at empty hands.
 `localMatch` settles the ledger once, emits its resolved award and settlement metadata,
@@ -95,7 +95,7 @@ were groundwork in the original Pair study and now drive `localMatch`; the legac
 GameService remains a compatibility entry point.
 `application/singPresentation` maps ten catalog entries to seven public families
 and constructs allowlisted declaration payloads; all Pair variants serialize
-identically. Selecting incorrect Sings and penalties remain deferred.
+identically. The initial study deferred selection/penalties; the current live flow implements them as described below.
 
 `pairScrollPlayback.test.ts` covers ordering, inward movement, hold, close,
 reduced motion, speed and cancellation. `singPlacement.test.ts` covers bounds
@@ -795,3 +795,44 @@ one opponent declaration, no result illustration, the actual Sing points, and th
 next-deal or final-result handoff. Five-point counters schedule ten voices for the
 single declaration rather than twenty for a declaration plus replay. Duplicate
 legacy deliveries do not replay, and no browser page errors were found.
+
+## Selected Sings and incorrect-declaration penalties (2026-12-02)
+
+Before the first card, `SingDeclarationChoice` offers seven named illustration
+choices and a separate No Sing action. Selection requires explicit confirmation;
+there is no default or hand-derived suggestion. Public optional-Sing configuration
+controls availability. `SingChoiceArtwork` reuses complete standalone runtime
+layers as decorative thumbnails, without new generation or mockup crops.
+
+Framework-independent `domain/rules/singFamilies` owns the catalog-to-family mapping
+and runtime allowlist. `bestHand` optionally restricts matching to the selected
+family using the existing HANDS rules. A valid lower family is retained rather
+than promoted to a different hand. Pair has one public choice; its private tier
+is evaluated from the actual cards. Bots select their best eligible family or
+No Sing and always declare correctly.
+
+`submitSingDeclaration` atomically records one attempt and emits a signed
+`sing-penalty` ScoreAward for an incorrect known family. The one-point deduction
+applies immediately to the player's side, including shared team scores and totals
+below zero. A wrong claim cannot earn end-of-deal Sing points or produce an
+illustration. No Sing is not penalized. Malformed, duplicate, late and out-of-turn
+submissions neither consume an attempt nor charge points. Accepted incorrect
+claims consume the attempt; normal card play resumes after the score queue.
+The owner approved the family picker, penalty behavior and artwork notification
+on 2026-12-02 and requested their commit.
+Incorrect-claim feedback reuses the shared artwork warning `Callout` inside the
+board’s polite atomic status region, with a Cinzel title and signed point line.
+The low-level `declareSing` writes the private ledger; authority callers must use
+`submitSingDeclaration` to apply the complete scoring transition.
+
+The existing points queue displays and announces signed deductions, deduplicates
+events and blocks further input until delivery finishes. No explanatory modal or
+winning-Sing replay is added. Only valid opponents' declarations play artwork;
+valid Sing awards still wait until all hands are empty.
+
+Verification: 669 tests across 124 files, formatting/lint and production
+build/license checks pass. Twenty-seven browser scenarios across all three
+formats and ten landscape sizes cover valid/lower/incorrect claims, No Sing,
+optional configuration, ties, match wins, correct bots, negative scores and card
+input recovery. Full and reduced motion were exercised. Server authority remains
+part of #129; this implementation is the local authority and its UI adapter.

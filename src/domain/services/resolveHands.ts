@@ -3,13 +3,15 @@ import type { Card } from "@/domain/entities/Card";
 import type { GameState } from "../entities/GameState";
 import type { SingMatch } from "../entities/SingDeal";
 import { HANDS, type Hand } from "../rules/hands";
+import { singFamily, type SingFamily } from "../rules/singFamilies";
 import { awardPoints, checkGameOver } from "./scoring";
 export type { SingMatch } from "../entities/SingDeal";
 
-export function bestHand(hand: Card[], allowOptional: boolean) {
+export function bestHand(hand: Card[], allowOptional: boolean, claimedFamily?: SingFamily) {
   let chosen: Hand | undefined;
   for (const combination of HANDS) {
     if (
+      (!claimedFamily || singFamily(combination.name) === claimedFamily) &&
       (combination.mandatory || allowOptional) &&
       combination.points > (chosen?.points ?? 0) &&
       combination.pattern(hand)

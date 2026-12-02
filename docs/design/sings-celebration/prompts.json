@@ -1000,6 +1000,17 @@
       "date": "2026-12-02",
       "reason": "Owner requested no winning-Sing illustration replay at deal end: just award the strongest declared hand its points.",
       "changes": "No image changes. Play approved Sing illustrations only for opponents' declarations on their turns. Publish end-of-deal resolution metadata on the plain score-handoff frame rather than as an animation motion; hand the resolved award straight to the existing points queue. Consume legacy result-motion deliveries immediately without rendering/preload/audio. Preserve scoring, winner selection, deferred configured wins, points-before-next-deal/count/result gates and the separate Victory/Defeat screen."
+    },
+    {
+      "date": "2026-12-02",
+      "status": "Implemented for owner review; no new generation",
+      "request": "Explicit Sing-family selection with related icons; incorrect claims cost one point; bots declare correctly.",
+      "implementation": "Reuse full existing standalone companion, guard-leader, tower, board, manor, lodge and counter WebP layers as decorative choice thumbnails without crops. No preselection or private-hand suggestion. Pair is one family. Confirming a wrong family consumes one attempt and deducts one point immediately, including below zero/shared team scores; no false illustration or later Sing award. Valid claims settle at empty hands with no replay.",
+      "references": [
+        "../../../src/modules/match/ui/components/flow/sings/SingChoiceArtwork.tsx",
+        "../../../src/domain/services/singDeclarations.ts"
+      ],
+      "verification": "669 tests; 27 browser scenarios across three formats/ten landscape sizes; formatting/lint and production build/license checks pass."
     }
   ],
   "three_kind_source_references": [

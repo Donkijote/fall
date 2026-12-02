@@ -274,7 +274,7 @@ Framework-independent `singFlowPreview` supplies full, unique 40-card fixtures f
 normal award, no eligible Sing, tied Pairs, optional Sings disabled, five-point Three of a Kind and configured
 match-winning Three of a Kind. Each supports Duel, Free-for-all and Teams.
 
-The local player declares yes/no before their first card, plays three cards, and
+The local player selects a Sing or No Sing before their first card, plays three cards, and
 sees settlement only after all hands empty. Replay delivery and reconnect snapshot
 controls exercise the production event/score lifecycle without recalculating
 winners in the playground. Reset/example/format changes and closing the flow
@@ -297,3 +297,15 @@ At empty hands, both local and opponent winners receive their points directly;
 there is no second Sing illustration. Normal next-deal and final Victory/Defeat
 handoffs still wait for the points queue. The preview's settlement metadata is
 separate from motion, and duplicate legacy result deliveries are consumed silently.
+
+### Declaration selection and penalty review (2026-12-02)
+
+Open live flow now uses the actual icon-based Sing picker. Select a family and
+confirm Declare Sing, or choose No Sing. Try Patrol on the Normal award fixture
+(Big House cards) or Register on No eligible Sing to verify the immediate -1
+points event, visible incorrect-claim feedback, no false illustration and resumed
+card input. Pair on Normal award is a valid lower claim worth four points at deal
+end. Optional Sings disabled removes Big House/Small House choices. Bots always
+select correctly. The picker never highlights an answer from the private hand.
+Twenty-seven browser scenarios across Duel, Free-for-all and Teams passed,
+including phone card readability, ties, no claims and configured match wins.
