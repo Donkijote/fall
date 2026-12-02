@@ -76,8 +76,8 @@ Returning to Login unlocks rotation without forcing a portrait transition.
 `useNativeOrientation` observes committed router state and foreground visibility.
 It serializes requests, skips superseded navigation, and cleans up subscriptions
 on unmount. The adapter uses the supported Tauri `invoke` API; browser builds
-have no native orientation side effects. The Rust command is a no-op on desktop
-and Android; Android retains its existing static landscape policy.
+have no native orientation side effects. The Rust command is a no-op on desktop.
+Android uses the same route policy; see its validation section below.
 
 On iOS, `orientation.rs` dispatches through Tauri's `with_webview` API to the UI
 thread. `ios/orientation.mm` changes Tao's controller orientation mask and uses
@@ -241,3 +241,61 @@ normal probe-free app was restored and owner-tested with reduced motion and
 sound. The earlier rapid-launch failure and stale-report retry remain separately
 documented. Live current-source Cloudflare preview validation remains pending until the
 opted-in deployment and deep-link probe pass; local builds/tests/notices and deployment dry-run passed.
+
+## Android emulator packaging (#149)
+
+The reproducible SDK/JDK/NDK/Rust/AVD versions, standalone APK installation,
+measurement protocol, evidence and limits live in the
+[Android evaluation](../docs/design/platform-distribution/README.md#android-emulator-validation-149-2026-12-02).
+The generated Android project is checked in; do not run `android init` over its
+native edits. `app/build.gradle.kts` pins NDK 30.0.16248370. Release APKs are
+unsigned until explicitly signed; the local debug key is only for emulator
+installation. No production signing key or Play enrollment was added.
+
+Android shares `useNativeOrientation` and the `set_orientation` command with iOS.
+`orientation.rs` uses the supported Wry JNI callback to call the Activity's
+`setRequestedOrientation` on its UI thread: `SENSOR` for Login and
+`SENSOR_LANDSCAPE` elsewhere. The manifest defaults to `sensorLandscape` before
+the route hook runs. Both landscape directions are allowed. Existing
+`configChanges` handling preserves the document through rotation; returning to
+Login permits sensor-driven portrait again. Desktop/browser behavior is unchanged.
+System policies can override app orientation on large screens/windowing; the
+measured phone emulator does not certify those configurations.
+
+Verification combines the existing orientation/router source tests with native
+emulator sensor changes, touch, keyboard and Android Back. A successful command
+means Android accepted the request, not that every device completed rotation.
+WebView CSS `env(safe-area-inset-*)` supplied the measured Android insets; the
+UIKit-specific observer is not used on Android. No Android-specific UI palette,
+layout fork, test route or production diagnostic API is introduced.
+
+For an already-running web server, interactive development can skip Tauri's
+server hook with `pnpm android --config '{"build":{"beforeDevCommand":""}}'`.
+Use `pnpm exec tauri android build --apk --target aarch64 --ci` for standalone
+validation; this builds packaged assets and does not start a development server.
+A diagnostic build with `VITE_PACKAGING_SPIKE=1` must be replaced with a normal
+build before handoff/distribution. Keep raw reports and temporary WebView
+instrumentation outside the repository and preserve existing app data on install.
+
+Android Back is adapted in `MainActivity.onWebViewCreate`: visible semantic
+popups receive Escape through their existing dismissal behavior; committed React
+Router entries use browser `history.back()` because native WebView history can
+skip same-document entries. Other Back requests fall through to the original
+native dispatcher. Android owns keyboard dismissal. The lifecycle-owned callback
+serializes its WebView evaluations and restores native callback state after
+forwarding. Verify nested selects, Settings focus return, route Back and the
+Login soft keyboard in the installed app when upgrading Tauri/Base UI.
+
+### Android status bar
+
+Android hides only `WindowInsetsCompat.Type.statusBars()` through the AndroidX
+window insets controller, after creation and when window focus returns. Both
+light/dark launch themes set `android:windowFullscreen` to avoid a visible status
+bar before the Activity is ready. Transient bars remain accessible by swiping;
+the navigation bar and keyboard retain Android's normal behavior.
+
+The WebView updates its CSS safe-area values when the status bar is hidden, so
+the shared Hall header automatically reclaims that space without a feature-only
+padding override. On the rectangular API 37 emulator, top safe area becomes 0px
+and header top padding is 4px; the bottom navigation safe area remains 24px.
+Cutout insets still come from the platform; physical cutout checks remain pending.

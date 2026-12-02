@@ -624,6 +624,396 @@ package afterward. Restore by installing the normal app over the diagnostic
 build; do not uninstall or clear the owner’s app data. See the optional local
 runner README for concrete commands on this checkout.
 
+## Android emulator validation (#149, 2026-12-02)
+
+This evaluation uses the existing local Android setup on the owner's Mac; the
+older owner-reported Android run remains preliminary, with no reconstructed
+claims about its environment. This run starts from `e94bb3d` plus the
+#149 implementation changes. It evaluates packaged Tauri, not a Play release or physical Android
+performance. Raw JSON, APKs and machine-specific probe/runner scripts stay local
+under `/tmp/fall-149`; retain them elsewhere before that temporary directory is
+cleared. No test route or WebView debugging setting belongs in a shipped build.
+
+### Recorded toolchain and emulator
+
+| Component                    | Measured configuration                                                                                                                                         |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Host                         | Apple M4 Pro, arm64, macOS 27.2.1 (26B131)                                                                                                                     |
+| Android Studio               | AI-262.10968.63.2622.16975389 (2026.2)                                                                                                                         |
+| Node / pnpm                  | 26.12.1 / 12.23.0, repository pins                                                                                                                             |
+| Rust                         | 1.100.0; `aarch64-linux-android` used (armv7, i686 and x86_64 targets also installed, not validated)                                                           |
+| Tauri                        | Rust 2.12.7, CLI 2.12.6, frontend API 2.12.5; Cargo/pnpm locks                                                                                                 |
+| Java                         | Android Studio JBR OpenJDK 25.0.4+-16339643-b508.27; Gradle daemon toolchain major 25                                                                          |
+| Gradle / AGP / Kotlin        | 9.6.1 / 9.3.1 / 2.2.10, checked-in configuration                                                                                                               |
+| Android SDK                  | Platform `android-37.0` revision 2; compile/target API 37; minimum API 24 (minimum not runtime-tested)                                                         |
+| Build tools / platform tools | 37.0.0 / 37.0.3; command-line tools revision 23.0                                                                                                              |
+| NDK                          | 30.0.16248370, now explicitly selected by `android.ndkVersion`                                                                                                 |
+| Emulator / AVD               | 37.3.10.0, build 16970787; `Medium_Phone_API_37.0`                                                                                                             |
+| System image                 | `system-images;android-37.0;google_apis_playstore;arm64-v8a`, revision 7, extension 22; Android 17 / API 37                                                    |
+| Guest build                  | `google/sdk_gphone64_arm64/emu64a:17/CE2A.260420.051.A2/16418371:user/release-keys`                                                                            |
+| Display / CPU / RAM          | 1080 × 2400, 420 dpi, DPR 2.625; 411 × 914 portrait / 914 × 411 landscape CSS viewport; one virtual CPU; configured 2GiB, emulator increased to 4GiB at launch |
+| Acceleration                 | `emulator -accel-check` succeeds with Hypervisor.Framework; gfxstream, ANGLE on Vulkan, Apple M4 Pro; guest GLES 3.1. This is host-translated GPU work.        |
+| Android WebView              | `com.google.android.webview` 145.0.7632.218, versionCode 763221804; record again after automatic updates                                                       |
+
+The API/image and dependency pins describe the measured combination. They do not
+establish coverage of API 24, older WebViews, large-screen orientation overrides,
+other ABIs or physical GPUs. Keep the existing Gradle 9 compatibility flags;
+the build reports AGP legacy-DSL, Java 8 source/target and generated API
+deprecation warnings. Those need an upgrade pass before AGP 10, not blanket
+warning suppression.
+
+### Setup and standalone reproduction
+
+Use Android Studio's SDK Manager to install the recorded platform, build tools,
+NDK, emulator and arm64 Google Play image; accept its SDK licenses. Install Rust
+1.100.0 and add `aarch64-linux-android` for that toolchain. Restore JS dependencies
+with the repository-pinned pnpm and lockfile. The checked-in Android project is
+already initialized; do not regenerate it and overwrite deliberate native edits.
+On another machine, create an arm64 AVD with the recorded image and record its
+actual hardware settings and acceleration rather than assuming this AVD exists.
+
+```sh
+export ANDROID_HOME="$HOME/Library/Android/sdk"
+export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+export NDK_HOME="$ANDROID_HOME/ndk/30.0.16248370"
+export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+
+emulator -list-avds
+emulator -accel-check
+emulator -avd Medium_Phone_API_37.0 -no-snapshot-save
+# In a second terminal, wait for Android boot completion, then:
+adb devices -l
+adb shell getprop sys.boot_completed
+pnpm exec tauri android build --apk --target aarch64 --ci
+```
+
+This is the optimized Rust/Gradle release variant, with local embedded frontend
+assets, cleartext traffic disabled and no development server. It outputs
+`src-tauri/gen/android/app/build/outputs/apk/universal/release/app-universal-release-unsigned.apk`.
+The name "universal" does not imply all ABIs: this command builds arm64 only.
+Sign a **copy** for emulator installation with the local Android debug keystore,
+using `build-tools/37.0.0/apksigner`; never treat that test signature as a release
+credential. The default debug-keystore password is `android`:
+
+```sh
+"$ANDROID_HOME/build-tools/37.0.0/apksigner" sign \
+  --ks "$HOME/.android/debug.keystore" --ks-key-alias androiddebugkey \
+  --ks-pass pass:android --key-pass pass:android \
+  --out /tmp/fall-test.apk \
+  src-tauri/gen/android/app/build/outputs/apk/universal/release/app-universal-release-unsigned.apk
+adb install -r /tmp/fall-test.apk
+adb shell am start -W -n com.donkijote.the_fall/.MainActivity
+```
+
+Preserve app data with `install -r`; do not uninstall or clear the owner's store.
+A package previously signed with a different key needs its original signing key,
+not an automatic uninstall. The tested normal APK has versionName 0.2.0,
+versionCode 2000, arm64-v8a, and no debuggable package flag. Its signed size was
+43,874,558 bytes (41.84MiB). Installed APK/code, app data, process memory and host
+GPU allocation are different measurements; this APK size is not a Play download
+estimate.
+
+For interactive development, reuse the existing server on port 3000. If invoking
+`pnpm android`, override `beforeDevCommand` to an empty string when that server is
+already running; otherwise Tauri starts it. Standalone validation above never
+starts a server and does not need port forwarding to one.
+
+### Android orientation and input
+
+The shared route hook now reaches Android `Activity.setRequestedOrientation`
+through Tauri/Wry's UI-thread JNI callback. Login uses `SENSOR` (4); all other
+routes use `SENSOR_LANDSCAPE` (6), allowing both landscape directions. The manifest
+starts at `sensorLandscape` so cold Hall/direct match launches do not begin in an
+unsupported portrait layout. Existing `configChanges` handling keeps the same
+Activity/WebView document through rotation. Native errors reach the serialized
+route hook; any JNI exception is cleared before returning to Wry's UI thread.
+No React, browser integration or platform dependency enters game rules.
+
+Measured checks: portrait Login; both landscapes; portrait-held touch navigation
+from Login to Hall; Android Back restoring portrait Login; direct rules/match
+navigation; keyboard text entry with the soft keyboard enabled despite the AVD's
+hardware keyboard; and Back dismissal of that keyboard. Route changes from
+Login to Hall and Back and sensor rotations kept the same `performance.timeOrigin`.
+The WebView supplied CSS safe areas of 24px top/bottom and 0px left/right on this
+rectangular image. Native screenshots were inspected; cutout devices, gesture
+variants, keyboard/password-manager combinations and tablet/windowing behavior
+remain physical/device-matrix checks.
+
+The final Back pass exposed two Android host behaviors: Back with Settings open
+left the Hall, and native `WebView.goBack()` could skip React Router's
+same-document history entries. `MainActivity.onWebViewCreate` now registers a
+lifecycle-owned Back callback. For visible semantic dialogs, menus or listboxes,
+it sends Escape to the focused element so the existing component owns dismissal,
+prevented dismissal and focus. Otherwise, a positive React Router history index
+uses `history.back()`; root/document history falls through to the existing native
+dispatcher. Android still handles IME dismissal first. A pending-request guard
+prevents overlapping WebView evaluations; the native callback is disabled only
+while forwarding to the original dispatcher. No global JS bridge is installed. The installed candidate passed a nested
+Deck selector → Settings → Login Back sequence: the first Back collapsed the
+selector and restored its trigger focus, the second closed Settings and restored
+the Settings button focus, and the third returned to Login without replacing the
+document. With the Login soft keyboard open, Back restored the visual viewport
+from about 126px to 411px in landscape while staying on Login. These checks used
+native adb touches/Back, not synthetic DOM clicks for the controls under test.
+
+### Packaged resources and graphics/lifecycle checks
+
+A temporary **local-only** `MainActivity.onWebViewCreate` override enabled
+`WebView.setWebContentsDebuggingEnabled(true)` for an optimized diagnostic APK
+built with `VITE_PACKAGING_SPIKE=1`. The override was restored after building;
+Chrome DevTools Protocol through `adb forward` provided read-only measurements
+and controlled fault injection. CDP scripts install page-local listeners before
+navigation; they are not production globals or committed native APIs. A fresh
+normal build must be restored after diagnostics, with no fixture flag and no
+WebView debugging override.
+
+With browser cache disabled/cleared, an interceptor allowed only
+`http://tauri.localhost/` and rejected external HTTP/HTTPS. `/login`, `/`, `/rules`,
+`/sings`, `/credits` and `/game/tavern-7f3a` each loaded and reloaded: 12 checks,
+zero uncaught JS exceptions, zero attempted external requests, zero broken visible
+images, and loaded Cinzel/Spline Sans. This tests packaged local navigation and
+lazy chunks, not OS deep-link registration or server reconnect.
+
+A local capture of WebGL contexts and AudioContexts recorded preserved document,
+opening-choice state and route after Home/background and lock/unlock. Background
+and lock durations exceeded 30 seconds; the initial background-state CDP reads
+waited for the WebView to resume, so these are lower bounds rather than precise
+30-second trials. Hidden rendering contexts were disposed and fresh ones created
+on return. Explicit `WEBGL_lose_context` loss left the DOM opening controls
+available; a restore request did not immediately restore those old contexts.
+With WebGL creation disabled before a fresh match document, the match still dealt,
+showed Sing choices and playable DOM cards. A native touch dismissed No Sing and
+played a hand card, reducing the local hand from three cards to two. This is
+usable graceful degradation, not proof of seamless GPU animation replay.
+
+Final handoff verification rebuilt and installed the normal optimized APK with
+no fixture flag. `dist` contained no fixture route/status strings, the release DEX
+retained the Back adapter, and the running package exposed no WebView debug socket
+or debuggable flag. Native touch opened Settings; native Back closed it and
+restored the Settings button focus in the Hall. The owner's stored identity and
+preferences were preserved. The final emulator APK is 43,874,558 bytes; its local
+SHA-256 is `51546bc846bde8857dfda5ed6f6ac15b01058af121bc7e999985386d31b3ba0c`.
+The focused orientation/router suite passed 23 tests; the final web/native release
+build, shipped-notice check, Rust formatting and changed-document formatting
+checks passed. Source changes and the summarized evidence are delivered through
+the #149 pull request; no release upload was performed.
+
+### Android status-bar follow-up (2026-12-02)
+
+At the owner's request, hide Android's status bar as on iOS, allowing the Hall
+header to use the space. `MainActivity` hides status bars with the AndroidX
+controller after creation and on returning window focus. Both launch themes also
+request fullscreen; only status bars are hidden. Navigation/IME remain available,
+and edge swipes can reveal transient system bars. No shared header/CSS padding
+was overridden: the WebView publishes a 0px top safe area, so the existing header
+uses its 4px base padding. Bottom safe area remains 24px on this emulator.
+
+The earlier 24px top safe-area measurements describe the initial validation
+before this approved change. A separate installed-build check covers both
+landscape directions, background/foreground, portrait Login and return to the
+Hall. Physical display-cutout behavior remains a device-matrix check. The
+renderer/effects were not changed and the 20-minute measurements above were not
+repeated for this native chrome change.
+
+### Android triangular-card correction (2026-12-02)
+
+The owner reported that animated cards lost a diagonal half. The initial
+20-minute fixture completed its timing/audio workload despite that visual defect;
+its scheduling and memory results remain pre-fix evidence, not visual acceptance
+or a repeated soak of the corrected build.
+
+An isolated card reproduced the defect in the same Android WebView/ANGLE host.
+Both cap meshes had complete geometry, and canvas pixel reads contained artwork
+on both sides of the diagonal. Disabling alpha testing exposed black pixels in
+the missing region; changing the mesh/culling was not the fix. Fresh accelerated
+staging canvases uploaded only half the artwork to WebGL. In a repeated controlled
+check using the same mesh, camera and source image, accelerated uploads produced
+118,400 opaque framebuffer pixels and CPU-backed uploads 235,889, twice in
+alternating order, with no WebGL errors. Source pixels and geometry were intact.
+
+`src/components/cards/three/CardArtwork.tsx` now requests a 2D context with
+`willReadFrequently: true`, choosing CPU backing for the static texture staging
+canvas. This avoids the broken accelerated canvas-to-WebGL interop path on the
+measured emulator. The complete artwork, alpha, proportions, sRGB, texture
+resolution and disposal stay unchanged. Canvas preprocessing happens once per
+texture; animation still uses the shared GPU renderer. This is a shared adapter
+correction, without an Android-specific mesh or disabled capture effects.
+
+The corrected diagnostic APK was rebuilt and installed after restarting the AVD.
+Isolated front/back GPU readbacks and native screenshots showed complete card
+silhouettes; native animation screenshots for plain, ice, heat, flame and cascade
+also showed complete cards. The existing artwork tests passed (2). A separate 46.433-second fixture retest
+completed five warmups and ten measured captures (two each of plain, ice, heat,
+flame and cascade), with no capture failures or uncaught exceptions and running
+audio contexts. This short retest is separate from the original 20-minute run.
+Raw scripts, images and reports remain local under `/tmp/fall-149`.
+
+### Repeating the diagnostic measurements
+
+1. Save `MainActivity.kt`, then temporarily override `onWebViewCreate`, call its
+   superclass implementation and enable WebView debugging there. Build with
+   `VITE_PACKAGING_SPIKE=1 pnpm exec tauri android build --apk --target aarch64 --ci`.
+   Preserve/sign/install a diagnostic copy, and restore the Kotlin source in a
+   `finally` step. Keep that setting out of Git and distributable artifacts.
+2. Launch the installed package, find its PID with `adb shell pidof
+   com.donkijote.the_fall`, and forward a local TCP port to
+   `localabstract:webview_devtools_remote_<PID>`. Read `/json` from that port and
+   connect to its page WebSocket. A local Node runner can use its built-in
+   `WebSocket`; no server or new dependency is required.
+3. Enable CDP Page/Runtime, register a Runtime binding, and install a
+   `Page.addScriptToEvaluateOnNewDocument` listener for `fall:packaging` that
+   forwards each `event.detail` to that binding. Install it **before** navigation,
+   including reloads. Write raw events to local JSONL; retain warmup and failed
+   events separately rather than dropping evidence.
+4. Navigate to
+   `http://tauri.localhost/packaging-spike?runs=30&soak=1200&manual=1`, wait until
+   visible and tap the native emulator window once. Keep the emulator foreground
+   and unlocked for the entire run. The fixture warms up each of the five cases,
+   then continues until both its repetition count and soak duration are met.
+   A hidden document aborts the run and must not be reported as a successful soak.
+5. Every 15 seconds, capture `adb shell ps -A -o PID,PPID,RSS,NAME` and
+   `adb shell dumpsys meminfo -s <PID>` for the app and its bound isolated WebView
+   renderer. Confirm the connection in `dumpsys activity processes`; exclude
+   unrelated Chrome/Play processes. Save PSS and RSS separately. Shared host GPU
+   allocations and emulator memory are not attributable Android app memory.
+6. Report per-case frame interval median/p95 (nearest rank) and intervals above
+   33.3ms from non-warmup captures. These are `requestAnimationFrame` scheduling
+   intervals during active playback, not GPU render/compositor durations. Record
+   capture errors, cues, AudioContext state and the final `complete` event.
+7. Run route/input, offline interception, fault injection and background tests
+   separately so those deliberate interruptions do not invalidate the soak.
+   Source tests and builds are separate from sustained measurement. Rebuild and
+   reinstall the normal package afterward without clearing its store; confirm
+   no fixture chunk/route and no WebView debug socket remain.
+
+### Launch measurements
+
+Thirty force-stop/relaunch cycles each reached the Hall with its visible images
+loaded. The host clock starts immediately before `adb shell am start -W` and
+stops after a CDP readiness poll: this includes adb/CDP connection/polling
+latency and is an observed upper bound, not an instrumented OS compositor or
+first-touch timestamp. Force-stop is process-cold with OS/filesystem caches
+retained; no claim of 30 pristine first installs is made. Each cycle also issued
+an intent to the already-running foreground Activity. That "warm" series measures
+intent delivery overhead, not background restoration or a fresh renderer load.
+
+| Observation                                                            | Samples |  Median | p95 (nearest rank) |  Maximum |
+| ---------------------------------------------------------------------- | ------: | ------: | -----------------: | -------: |
+| Process-cold launch to loaded Hall                                     |      30 |   662ms |            1,022ms |  1,117ms |
+| Intent to already-running Hall                                         |      30 |    33ms |               57ms |     64ms |
+| Direct match document navigation to opening control                    |      13 | 1,607ms |            1,903ms |  1,903ms |
+| Direct match document navigation through opponent deal to enabled hand |      17 | 8,576ms |           11,967ms | 11,967ms |
+
+Match times start at the subsequent CDP `Page.navigate`, separately from app
+launch. The bot-dealer path includes matchmaking/intro/deal and automated
+"No Sing" dismissal; the other path becomes actionable at the opening-deal
+control. These paths do not measure the same work, and the final hand selector
+excludes declaration thumbnails and disabled cards. A first runner attempt read
+the document before `body` existed; another used an overly broad image selector.
+Both were discarded, retained locally and replaced by this complete 30-sample
+run. No failed/partial samples were silently included as successful launches.
+
+### Sustained capture results
+
+The shared live renderer fixture completed **20m01.139s**, emitting `complete`
+with **383 measured captures**, following five warmup captures. There were no
+capture errors/timeouts or uncaught JavaScript exceptions. Every capture reported
+AudioContext `running`; the owner confirmed audible, impact-aligned playback.
+The diagnostic workload used the unchanged shared renderer/fixture, at the
+recorded 914 × 411 CSS viewport and canvas DPR cap of 2. A later host-only Back
+fix was validated separately. The later texture-staging correction above was
+verified with its own short retest; these measurements are from before that fix.
+
+| Effect  | Measured captures | Frame intervals | Median |    p95 | Intervals >33.3ms | Maximum |
+| ------- | ----------------: | --------------: | -----: | -----: | ----------------: | ------: |
+| Plain   |                77 |           9,316 | 16.7ms | 16.8ms |                 0 |  33.3ms |
+| Ice     |                77 |           9,314 | 16.7ms | 16.8ms |                 3 | 133.4ms |
+| Heat    |                77 |           9,311 | 16.7ms | 16.8ms |                 4 |  50.0ms |
+| Flame   |                76 |          20,289 | 16.7ms | 16.8ms |                 2 |  66.6ms |
+| Cascade |                76 |          18,145 | 16.7ms | 16.8ms |                11 | 116.6ms |
+
+Twenty of 66,375 measured scheduling intervals exceeded 33.3ms. The proposed p95
+budget was met on this emulator; the isolated longer stalls remain evidence and
+must not be described as uniformly smooth or a physical-device GPU benchmark.
+Warmup is retained in the raw report and excluded from this table. Cue timestamps
+measure adapter scheduling, not speaker output latency.
+
+Eighty-one guest memory samples (15-second cadence plus endpoints) covered the
+app host and its bound isolated WebView renderer. Combined **PSS** was 304.6MiB
+initially, ranged 275.6–304.6MiB, and ended at 285.5MiB. Combined **RSS** peaked at
+617.6MiB and ended at 603.8MiB; RSS double-counts shared mappings, so it is not
+interchangeable with PSS. The samples show no sustained growth across this run,
+not proof that no leak exists. Host emulator/Metal/Vulkan allocations, shared GPU
+memory and the unrelated WebView service/zygote are excluded. Android's virtual
+thermal status was 0; virtual temperatures are not physical thermal evidence.
+The Mac was kept awake, the emulator remained visible/unlocked, and builds and
+source tests were kept outside the sustained measurement window.
+
+### Audio, network and release boundaries
+
+The Settings mute switch stored `muted: true`, then false; keyboard input on the
+volume slider stored 1.0, with its original 0.48/null-storage state restored
+afterward. Setting the emulator system music stream to zero did **not** change
+its reported index from 5; system-volume attenuation is unverified. A page-local
+AudioContext suspension in a live match changed `running` to `suspended`; a native
+touch on the opening control restored running audio contexts and dealt cards.
+This verifies the app's simulated suspension recovery, not Android's entire
+audio-focus stack. During the sustained emulator fixture, the owner separately
+confirmed that sounds were audible and aligned with the impacts. This is
+owner-reported listening evidence, not an instrumented audio/video latency test. A synthetic emulator GSM call/cancel was
+accepted, and the app remained usable, but no confirmed telecom/audio-focus state
+transition was captured; do not count it as a passed incoming-call interruption.
+
+Enabling airplane mode, reloading the Hall and restoring connectivity worked
+without changing the document's packaged resource origin. Original Wi-Fi,
+airplane-mode, keyboard and timeout settings were restored; no app store was
+cleared. Local match state survives ordinary background/lock, whereas a terminated
+process starts a new local simulation and preserves user preferences. Authoritative
+authentication/reconnect/match restoration remains separate backend work (#129).
+
+**Decision:** retain Tauri for continued Android development on the measured
+emulator, supported by the rendering results above. No evidence currently warrants
+a Capacitor comparison; both wrappers would still depend on Android WebView.
+This is a technical packaging decision, not a Play production-release approval.
+
+Follow-ups remain explicit:
+
+- Test physical Android GPUs, temperatures/throttling, battery, audible cues and
+  impact alignment, Bluetooth/headphones, real calls/audio focus, hardware/system
+  mute and volume, extended suspension/process death, cutouts, TalkBack and the
+  intended minimum Android/WebView versions. Emulator frame scheduling, guest
+  memory and host graphics translation cannot certify these.
+- Validate large-screen and Android orientation policy overrides, both landscape
+  directions on physical phones, keyboard/password managers and tablet/windowing.
+- Build an AAB with `pnpm exec tauri android build --aab --target aarch64 --ci`;
+  inspect supported ABIs, native library alignment/16KiB page compatibility and
+  Play target/minimum API policy before uploading. The SDK target here is 37,
+  not evidence of store acceptance or testing API 24.
+- Establish a private upload key/secure CI secret, Play App Signing, version-code
+  increments, internal-track install/update and release rollback. Debug-keystore
+  APKs are emulator artifacts. No public release, enrollment or signing credential
+  was created by this spike.
+- Add Android CI with pinned JDK/SDK/NDK/Rust/Node/pnpm, locked dependency restores,
+  release APK/AAB builds and installed-emulator probes, cache measurements and
+  archived summaries. Keep `VITE_PACKAGING_SPIKE` and WebView debugging off for
+  distributable jobs. The existing CI has no Android release/certification gate.
+
+### Acceptance of #149
+
+Accept the Android emulator packaging evaluation for continued development. Its
+six task/checklist items are complete with the evidence limits above: installed
+standalone packaging, input/orientation/lifecycle exercises, recorded performance
+observations and a corrected visual defect have been evaluated on the documented
+emulator. The Tauri decision is supported for that environment.
+
+This acceptance does not certify physical Android or Play release readiness.
+The original 20-minute workload predates the texture fix; a full soak of the
+corrected build remains recommended before release qualification, alongside the
+physical-device, OS/WebView, audio-focus/system-volume, AAB/alignment, signing,
+store and CI checks already listed. Those are follow-up validation gates, not
+claims of checks performed here. Close #149 through its implementation PR merge;
+keep the project's automated preview/review/Done transitions authoritative.
+
 ## Proposed decision
 
 Test **Tauri 2 across all five native platforms**, preserving the current web
@@ -889,7 +1279,7 @@ Agree the device/OS floor before using them to accept a release.
 | iOS     | Measured physical iPhone 17 Pro standalone package, startup/routes/offline assets and capture soak; owner-verified orientation, touch/match/settings, audio, 30-second background and lock return | Context loss, renderer/GPU memory, longer suspension/forced termination, older hardware/iOS 17, iPad/windowing, output-device changes and production signing                  |
 | Windows | Owner-reported initial run; toolchain, WebView2, hardware and timings not captured                                                                                                                | Reproducible Windows setup, installed build, DPI/GPU/input checks and exact environment                                                                                       |
 | Linux   | Untested; no VM evidence collected                                                                                                                                                                | Owner's VirtualBox guest: OS, guest additions, graphics acceleration, WebKitGTK and traces; VM results must remain distinct from physical GPU validation                      |
-| Android | Owner-reported initial run; physical/emulator environment and timings not captured                                                                                                                | Reproducible SDK/NDK/emulator image and acceleration evidence; physical Android GPU, thermal and audio checks remain untested                                                 |
+| Android | Measured API 37 arm64 emulator: standalone APK, routes/offline assets, orientation/Back, 30 launches and 20-minute capture soak; owner-confirmed audio                                            | Physical GPU/thermal/audio focus, system volume, minimum OS/WebView, large screens, signed AAB/store/CI and wider device matrix                                               |
 
 Record exact commands, fixture seed/config, artifacts/checksums and raw timings
 alongside the final decision in this folder. Mark failures and inferred targets
