@@ -73,6 +73,10 @@ and modifiers; the desktop layout displays all three together.
   simulated 44px safe-area checks. No page errors, page-width overflow, panel
   reordering, undersized modifier buttons or overflowing modifier labels were found.
   Keyboard focus reaches the right panel through the local scroll region.
+- Additional Chromium checks cover all six live-flow examples in all three formats
+  at all ten sizes in both themes (360 checks). The declaration picker stays inside
+  the stage and above the playable cards. Both Three of a Kind values replay/reset,
+  and native tab arrow-key navigation works. No page errors were observed.
 - These are browser checks, not physical-device certification. Owner visual review
   of this presentation remains pending; #156 and its draft PR retain that criterion.
 
