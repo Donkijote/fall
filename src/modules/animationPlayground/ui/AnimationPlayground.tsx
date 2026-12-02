@@ -20,6 +20,7 @@ import { MotionContext } from "../adapters/three/MotionSettings";
 import { lessonsByStudy, studies, type PlaygroundExperiment } from "../application/catalog";
 import { createLab } from "../application/lab";
 import type { CardDropEffect, Experiment, Study } from "../application/lab";
+import { SingStudies } from "./components/sings/SingStudies";
 
 type Settings = {
   speed: number;
@@ -87,13 +88,13 @@ function createPreview(
 
 export function AnimationPlayground() {
   const [audio] = useState(createHowlerAudio);
-  const [study, setStudy] = useState<Study | "points">("card");
+  const [study, setStudy] = useState<Study | "points" | "sings">("card");
   const [selected, setSelected] = useState<PlaygroundExperiment>("flip");
   const [settings, setSettings] = useState(defaults);
   const [preview, setPreview] = useState(() => createPreview(audio, 0, settings.effect));
   const { lab } = preview;
   const state = useSyncExternalStore(lab.subscribe, lab.getState);
-  const lessons = study === "points" ? [] : lessonsByStudy[study];
+  const lessons = study === "points" || study === "sings" ? [] : lessonsByStudy[study];
 
   useEffect(() => () => audio.dispose(), [audio]);
 
@@ -139,9 +140,10 @@ export function AnimationPlayground() {
           value={study}
           onValueChange={(value) => {
             audio.stop();
-            const nextStudy = value as Study | "points";
+            const nextStudy = value as Study | "points" | "sings";
             setStudy(nextStudy);
-            if (nextStudy !== "points") setSelected(lessonsByStudy[nextStudy][0].experiment);
+            if (nextStudy !== "points" && nextStudy !== "sings")
+              setSelected(lessonsByStudy[nextStudy][0].experiment);
             setPreview((current) => createPreview(audio, current.revision + 1, settings.effect));
           }}
           className="gap-6"
@@ -157,9 +159,12 @@ export function AnimationPlayground() {
               </TabsTrigger>
             ))}
             <TabsTrigger value="points">Points</TabsTrigger>
+            <TabsTrigger value="sings">Sings</TabsTrigger>
           </TabsList>
           <TabsContent value={study} keepMounted>
-            {study === "points" ? (
+            {study === "sings" ? (
+              <SingStudies />
+            ) : study === "points" ? (
               <Card>
                 <CardHeader>
                   <CardTitle className="title-type font-normal">

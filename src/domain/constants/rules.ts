@@ -54,7 +54,7 @@ export const RULES: RulesContent = {
         {
           id: "announce",
           title: "Check for a Sing",
-          body: "If you have exactly three cards and they form a scoring combination, you may announce the Sing before you play.",
+          body: "Before your first card of each deal, select your Sing and confirm Declare Sing, or choose No Sing. Confirming a Sing you do not have costs one point immediately. Valid Sing points are resolved after every player has emptied their hand.",
           badges: ["Timing"],
         },
         {
@@ -106,7 +106,7 @@ export const RULES: RulesContent = {
         {
           id: "rules",
           title: "When to announce a Sing",
-          body: "A Sing is a scoring combination of three cards. Announce it while you still hold all three, before you play. If several players announce Sings, the highest-ranking combination wins. If they tie, the player closest to the dealer wins.",
+          body: "A Sing is a scoring combination of three cards. On your turn, select your Sing and confirm Declare Sing, or choose No Sing before your first card of each deal. You have one declaration per deal; confirming a Sing you do not have immediately deducts one point from your side, even below zero. Choosing No Sing has no penalty. All Pair ranks share one choice. After all hands are empty, the strongest declared combination earns its points before the next deal. Equal combinations compare rank strength, then ties go to the first tied player in order from the dealer’s right.",
         },
       ],
     },
@@ -127,7 +127,7 @@ export const RULES: RulesContent = {
         {
           id: "end",
           title: "Win the match",
-          body: "The first player or team to reach 24 points wins immediately. If you agreed before the match that Three of a Kind is an instant win, announcing it also ends the match.",
+          body: "The first player or team to reach 24 points wins. Sing points are awarded only after all hands are empty. If Three of a Kind is configured to win the match, it also resolves at the end of the deal, rather than when declared.",
         },
       ],
     },

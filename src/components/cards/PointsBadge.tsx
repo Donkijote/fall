@@ -29,7 +29,7 @@ export function PointsBadge({
         {points}
       </span>
       <span aria-hidden={label ? true : undefined} className="text-xs leading-none @2xl:text-sm">
-        {Number(points) === 1 ? "pt" : "pts"}
+        {Math.abs(Number(points)) === 1 ? "pt" : "pts"}
       </span>
       {label && <span className="sr-only">{label}</span>}
     </span>

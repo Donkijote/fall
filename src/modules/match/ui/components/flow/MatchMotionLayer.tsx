@@ -53,7 +53,14 @@ export function MatchMotionLayer({
 
   useLayoutEffect(() => {
     const root = board.current;
-    if (!root || !motion || returning) return;
+    if (
+      !root ||
+      !motion ||
+      returning ||
+      motion.kind === "sing-declaration" ||
+      motion.kind === "sing-result"
+    )
+      return;
     if (playback.current.motion !== motion) playback.current = { motion, started: false };
     const counters =
       motion.kind === "count" ? createCaptureCounterPlayback(root, motion.groups) : undefined;
@@ -225,7 +232,13 @@ export function MatchMotionLayer({
     };
   }, [animate, audio, board, channel, countSpeed, frame, motion, returning, openingTable]);
 
-  if (!animate || returning) return null;
+  if (
+    !animate ||
+    returning ||
+    motion?.kind === "sing-declaration" ||
+    motion?.kind === "sing-result"
+  )
+    return null;
   return (
     <div
       data-card-flights=""

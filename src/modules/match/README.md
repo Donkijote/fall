@@ -1,5 +1,184 @@
 # Local Tavern match
 
+## Live Sing declarations and end-of-deal settlement (#128)
+
+The approved artwork now runs in the local Tavern match as well as the playground.
+`declareMatchSing` requires an explicit Sing-family selection or No Sing on a player's turn
+before their first card of each deal. `playMatchCard` enforces that requirement
+independently of the UI; simulated guests declare on their own turns too. There
+is no automatic Sing scoring at deal time.
+
+Private `GameState.singDeal` retains copied original hands and evaluated declared
+matches; `singDealNumber` provides stable deal IDs within the match stream.
+Domain `beginSingDeal`, `submitSingDeclaration` and `settleSingDeal` own this ledger. The
+shared `bestHand`/`selectWinningSing` rules remain authoritative, including
+optional Sings, rank strength, dealer-right ties and configured Three of a Kind
+wins. Incorrect declarations are validated against the selected family and cost one point immediately.
+
+`finalizeAfterPlay(..., true)` pauses the shared move transition at empty hands.
+`localMatch` settles the ledger once, emits its resolved award and settlement metadata,
+and only then calls shared `finishDeal`. A configured instant win also waits for
+empty hands and prevents another deal. Captures during a deal retain their normal
+immediate-win behavior; at empty hands the Sing settlement precedes the final
+result decision. The legacy, unmounted GameService/resolveHands entry points stay
+compatible; the routed Tavern screen uses this module's explicit flow.
+
+`singPresentation` maps every catalog entry to seven public illustration families.
+Declaration events contain only ID, deal ID, player and family; Pair ranks, cards,
+points and strength never enter them. The public match-value flag comes from
+configuration. Empty-hand resolution events retain authoritative winner/side,
+source card keys, award and match-winning metadata. Runtime presentation uses the
+approved artwork and points handoff; it does not display a detailed card/award panel.
+
+The runtime scene registry/audio provider now live under `flow/sings`; preview
+imports delegate to them. `MatchSingLayer` owns match-scoped event deduplication.
+`LiveSingPlayback` owns preload, bounded failure/renderer deadlines, one-shot
+completion and disposal. `useLiveSingPlacement` measures the active portrait and
+nameplate, retaining seat visibility on resize without replaying the animation.
+Only other players' Sing animations are shown to the viewer. Own declarations
+and own winning-Sing events complete immediately without artwork, loading or
+contact audio; the shared event and award remain unchanged. Opponent declarations
+show only the live Sing name beside their portrait. At deal end there is no Sing
+replay for any player: the resolved award goes directly to the points queue.
+`MatchFrame.singResolution` carries settlement metadata without a motion request.
+Legacy `sing-result` motions also complete immediately without rendering artwork.
+There is no explanatory card list, badge panel or additional result dialog.
+
+Approved illustrations, including match-value Three of a Kind, play only when
+opponents declare. Resolution hands straight to the existing idempotent points queue; pending points block queued deals,
+input and the winner screen. `useLocalMatch` can advance intermediate score frames
+only after the queue releases them; stale/double completion callbacks cannot skip
+a subsequent motion. Reset/navigation cancel effects and audio; failed art falls
+back to a finite name display. Snapshots establish score baselines and suppress
+historical illustration playback. No scoring depends on successful animation.
+
+Animation playground → Sings → **Open live flow** uses public `SingFlowPreview`.
+Its deterministic full-deck fixtures cover normal awards, no eligible Sing, tied
+Pairs, disabled optional Sings, five-point Three of a Kind and a configured match win in all three formats.
+It uses the actual board, transitions, points, result screen and bot turns, with
+controls for duplicate delivery and reconnect snapshots. **Winning seat** switches
+between your own outcome (hidden animation) and the first opponent's outcome
+(visible animation), using real hand fixtures and tie order. The elevated preview
+target prevents ordinary captures from ending the fixture early.
+
+Verification covers full seeded local matches, declaration/award privacy and
+ordering, special wins, all fixture decks/outcomes, Strict Mode, duplicate and
+snapshot playback, loading failures, navigation cleanup, intermediate score gates
+and stale callbacks. Browser review covers own/opponent outcomes in all three formats,
+phone/desktop, reduced motion, real routed matches and live resize through the ten
+supported landscape sizes. See the [event contract](../../../docs/design/sings-celebration/README.md#multiplayer-event-contract)
+for the #129 authority/transport handoff; connected-server delivery is not yet
+implemented in this local match module.
+
+## Pair declaration study (#128)
+
+The public `PairSingPreview` entry point is used only by the animation
+playground's Sings tab. Supporting controls/stage live under
+`ui/components/previews`; reusable feature presentation lives under
+`ui/components/flow/sings`. `PairScroll` composes five standalone artwork layers
+and live Pair text. `pairScrollPlayback` owns the 4.45-second GSAP timeline and
+static reduced-motion interval; its caller reverts the context on cancellation.
+One GSAP-controlled roller offset also drives the paper aperture, converting
+between scroll and paper height so the paper cannot advance ahead of either
+roll. The figures share a feathered lower mask; the right figure's inner-image
+alignment is separate from its animated entrance.
+The component receives no player name, cards, rank or score. The surrounding
+board identifies the declaring seat through the existing active-seat marker.
+`application/singPlacement` computes bounded placement beside measured seat
+rectangles; browser measurement and ResizeObserver stay in the UI adapter.
+
+The original Pair-only study introduced no live-match timing or scoring change.
+Standalone `domain/services/singDeclarations` helpers retain original evaluated
+hands for explicit declarations and once-only empty-hand settlement, reusing
+the same `bestHand` and `selectWinningSing` rules as the legacy resolver. They
+were groundwork in the original Pair study and now drive `localMatch`; the legacy
+GameService remains a compatibility entry point.
+`application/singPresentation` maps ten catalog entries to seven public families
+and constructs allowlisted declaration payloads; all Pair variants serialize
+identically. The initial study deferred selection/penalties; the current live flow implements them as described below.
+
+`pairScrollPlayback.test.ts` covers ordering, inward movement, hold, close,
+reduced motion, speed and cancellation. `singPlacement.test.ts` covers bounds
+and seat separation across supported landscape sizes. `PairSingPreview.test.tsx`
+covers preload, title-only content, Strict Mode, reset/replay, failed loads,
+reduced motion and disposal. The playground test covers entering and leaving
+the Sings study. Domain declaration and presentation tests cover deferred
+settlement and hidden Pair metadata separately.
+
+Artwork direction and reproducible exports are in
+[`docs/design/sings-celebration`](../../../docs/design/sings-celebration/README.md).
+The 54 focused tests and production build pass. Browser review on port 3000
+covered all ten supported landscape sizes, all seat positions across the three
+formats, light/dark themes, reduced motion, resize/reset and tab leave, with no
+page errors or retained scrolls. Full-issue gameplay/multiplayer acceptance
+criteria and native-device certification remain pending.
+
+## Patrol declaration study (#128)
+
+The public `PatrolSingPreview` owns the owner-authorized side-on procession in
+the playground. `ui/components/flow/sings/PatrolMarch.tsx` composes three distinct
+torso images, reusable front/back leg and cloak layers, a short cobbled path,
+live Patrol text and decorative dust. `patrolPlayback.ts` owns all 6.4 seconds
+of constant-speed traversal, slower opposing leg swings, staggered body lift,
+cloak sway, dust pulses and a title rising from below in one GSAP context. A shared
+GSAP-controlled pass coordinate positions the guards and a soft trailing mask
+over the title/path, clearing both left to right behind the rear guard. Reduced
+motion shows a static scene for 2.5 seconds. No audio or scoring is introduced.
+
+Both public preview wrappers now delegate to `previews/sings/SingStudyPreview`
+and `SingStudyStage`. The small `singStudies` UI mapping supplies each scene,
+preload list and aspect ratio. `application/singPlacement` is framework-free;
+the stage owns measurement, ResizeObserver and window listeners. Pair retains
+its existing artwork, timing and position. Switching scene, replaying, changing
+settings or leaving the tab unmounts and disposes the prior owner. The
+playground's `SingStudies` component owns the selector and feature description.
+
+`patrolPlayback.test.ts` checks traversal, distinct gait phases, opposing legs,
+body/cloth/dust motion, static reduced motion, speed and interruption.
+`PatrolSingPreview.test.tsx` covers six-layer preload, Strict Mode, title-only
+content, replay/reset, failed loads, reduced motion and disposal. The shared
+placement tests check both aspect ratios across supported landscape sizes.
+The playground integration test switches between Pair and Patrol during motion.
+The owner approved the final Patrol visuals and motion on 2026-11-30;
+live-match adoption remains pending.
+Verification: 64 focused tests across nine files, scoped lint, formatting and
+the production build/license-notice checks pass. Browser review covered all ten
+supported landscape sizes, all seats/formats, light/dark themes, reduced motion,
+resize/reset and tab leave with no page errors or retained effects. Pair's
+intermediate opening/closing regression checks also pass after shared hosting.
+
+## Watchtower declaration study (#128)
+
+The public `WatchtowerSingPreview` reuses the study host with its own
+`WatchtowerReveal` illustration and `watchtowerPlayback` timeline. The scene
+composes three standalone image layers (tower, mist and pennant), a DOM lookout
+glow/soft beam anchored to the lantern, and live Watchtower text. Two mist copies
+drift independently; the pennant stirs around the painted pole. All motion runs
+in one 6.5-second GSAP timeline/context. Reduced motion is a static lit lookout
+for 2.5 seconds without mist drift, cloth movement or sweep.
+Mist drift/expansion runs through the full 6.5-second exit fade at its original
+rate, so fog never freezes while still visible. The playback regression samples
+both layers immediately before and during the last fade, then verifies complete
+transparency and handoff at the unchanged end time.
+
+The UI `singStudies` mapping adds Watchtower's preload list, scene and 4:5 aspect
+ratio. The playground selector imports its preview through this module's public
+entry point. Existing Pair and Patrol renderers and timings are unchanged.
+`watchtowerPlayback.test.ts` verifies reveal/light/retreat ordering, beam sweep,
+independent cloth/mist poses, reduced motion, speed and cancellation.
+`WatchtowerSingPreview.test.tsx` covers preload, Strict Mode, title-only content,
+replay/reset, errors, reduced motion and unmount. The playground integration test
+switches from an active lookout to Patrol. This is a presentation study only;
+the live match does not yet consume it. The owner approved the final visuals
+and motion on 2026-11-30, including the complete fog exit.
+Verification: 73 focused tests across eleven files, scoped lint, formatting and
+the production build/license-notice checks pass. Browser review covers all ten
+supported landscape sizes, every seat position and the three formats, light/dark
+themes, reduced motion, resize/reset and tab leave with no page errors or retained
+vignettes. The checked mid-sequence poses include reveal, sweep and retreat.
+
+## Live match
+
 Landscape presentation (#137): use the small landscape layout as the unprefixed Tailwind base and standard width breakpoints for larger layouts. There are no portrait layout branches or compact-orientation variants. See [the supported viewport policy](../../../docs/design/README.md#supported-viewport-policy) for verification targets. Orientation enforcement is deferred to #140; historical portrait reviews below do not imply current support.
 
 `index.ts` exports `MatchScreen` at `/game/:matchId`. The local table uses
@@ -459,3 +638,220 @@ static frame geometry, and score arrival clears persistent decoration. Focused
 measurement, motion, playback and interruption tests cover these boundaries.
 
 Card skins (#132): board/hand images and all Three.js flight, bonus and counting textures resolve the current visual pack through shared artwork adapters. Full generated card images already contain their paper and frames; the renderer adds no inset or replacement card face. Hidden piles share the selected pack's single back. Game rules and card keys are unchanged.
+
+## Register declaration study (#128)
+
+Public `RegisterSingPreview` composes the shared study host with `RegisterBoard`
+and `registerPlayback`. Its five preloaded artwork layers form an empty register,
+three independently moving fixed 12/11/1 plaques and a reused wax seal. This is
+presentation iconography of Register's fixed pattern, not actual private cards;
+there are no suits, points or player-name captions. Domain rules remain in the
+shared catalog, and live gameplay integration remains pending.
+
+The GSAP timeline owns arrival, staggered entries, seal stamps, the live title,
+withdrawal and downward fade. Context reversion cancels all parts on reset/replay/unmount.
+Normal duration is 5.8 seconds; reduced motion is a static 2.5-second hold.
+`singStudies` supplies the scene, assets and 4:3 placement to the unchanged shared
+host. `registerPlayback.test.ts` verifies phase ordering, sealed withdrawal,
+speed, completion, cancellation and reduced motion; `RegisterSingPreview.test.tsx`
+verifies Strict Mode, preload/errors, replay/reset/unmount and title-only content.
+Artwork and generation evidence belong to `docs/design/sings-celebration`.
+
+## Big House declaration study (#128)
+
+Public `BigHouseSingPreview` composes the shared study host with `BigHouseReveal`
+and `bigHousePlayback`. The scene owns seven standalone illustrated layers and
+DOM light/crest effects. Two stationary kings stand behind mirrored hinged doors;
+separate cloth layers move while their bodies and feet remain planted. Doors
+close before the manor fades downward. Fixed 12 clasps and the Ace crest refer
+to the catalog pattern, without revealing actual card suits or awarding points.
+The shared domain catalog remains authoritative; live integration is pending.
+
+`singStudies` supplies preload assets, the scene and a 4:3 aspect ratio to the
+unchanged shared placement/lifecycle owner. One GSAP context cancels every effect
+on replay/reset/unmount. Normal duration is 6.5 seconds; reduced motion is a static
+2.5-second open-house presentation. `bigHousePlayback.test.ts` verifies doors
+closing before retreat, planted bodies, separate cloth, highlight cleanup,
+reduced motion, speed and cancellation. `BigHouseSingPreview.test.tsx` covers
+Strict Mode, preloading, recoverable asset errors, replay/reset and unmount.
+Generation records belong to `docs/design/sings-celebration`.
+
+## Small House declaration study (#128)
+
+Public `SmallHouseSingPreview` composes the shared study host with
+`SmallHouseReveal` and `smallHousePlayback`. Six standalone layers form the
+modest lodge, two stationary half-body knights, four mirrored shutter leaves and
+two smoke wisps, with warm tavern interiors behind the knights. UI-owned window light and live title complete the scene. The
+illustrated 11 clasps/Ace crest are fixed combination iconography; eligibility
+and scoring remain authoritative in the shared domain catalog. Live integration
+is pending.
+
+The scene owns aperture composition; its GSAP timeline owns shutter hinges,
+window light, title, downward lodge fade and independent continuous smoke drift.
+Shutters close before the lodge exits. Smoke moves through its whole fade until
+6.9 seconds. Lodge and smoke inherit one shared parent translation, with opacity
+envelopes finishing together. Reduced motion is a static 2.5-second open-lodge hold. One context
+reversion cancels every effect on replay/reset/unmount. `singStudies` provides
+the preload list and 4:3 geometry to the existing shared placement/lifecycle owner.
+`smallHousePlayback.test.ts` verifies reveal/close/retreat ordering, stationary
+knights, late smoke motion/fade, reduced motion, speed and cancellation.
+`SmallHouseSingPreview.test.tsx` covers Strict Mode, preloading, recoverable asset
+errors, replay/reset/unmount and title-only content. Generation and credits
+records belong to `docs/design/sings-celebration`.
+
+## Three of a Kind value studies (#128)
+
+Public `ThreeOfAKindSingPreview` selects between two independent UI scenes:
+`KindCounters`/`kindCountersPlayback` for five points and
+`KindHeraldry`/`kindHeraldryPlayback` for match-winning value. The shared `singStudies`
+UI registry has two study IDs for this one domain family: `three-of-a-kind` (4:3,
+360 px maximum) and `three-of-a-kind-match` (4:5, 320 px maximum). The authoritative
+catalog and public declaration family mapping remain unchanged. No ranks, suits,
+awards or result transitions are emitted by either preview; configured match wins
+still settle after all hands are empty. Live integration remains pending.
+
+The framework-independent `application/counterMotion` samples physical poses and
+owns programmed left/top/right upright rolling and spinning paths plus row-to-triangle
+choreography. `adapters/three/sings/counterPhysics` bakes kinematic entry paths
+followed by dynamic Rapier settling with the Drop chip experiment's contact
+settings, then frees its world/event queue. The lazy `CounterPhysicsCanvas`
+renders textured cylinders,
+wooden edges, brass rims and contact shadows against one seekable GSAP clock.
+`adapters/audio/counterClacks` synthesizes contact taps with live mute/volume
+preferences; the preview's `CounterAudioProvider` prepares audio on gestures and
+owns visibility and disposal. Cancellation stops pending cues and active voices.
+Reduced motion or renderer failure uses the original static counter image.
+
+The heraldic scene owns three shields, separately composed poles/standards,
+laurels behind the shield faces, masked face/border/laurel glints and small motes.
+One parent opacity tween fades the complete composition in place; standards stay
+unfurled and cloth keeps moving until transparent. Each scene uses one reverting
+GSAP context. Durations are 7.3/6.8 seconds, with static 2.5-second alternatives.
+Value changes unmount the previous host and reset controls; preloading/errors and
+measured seat placement remain owned by that host.
+
+Colocated tests verify the real Rapier trace, grounded contacts, nonintersecting
+centered triangular pile geometry, sound lifecycle and preferences, timeline timing, whole-crest
+stationary exit, completion, reduced motion, speed and cancellation.
+`ThreeOfAKindSingPreview.test.tsx` verifies both values, Strict Mode, value-change
+cancellation, preload/error recovery, renderer fallback, replay/reset/unmount and
+reduced motion. Its SelectField test adapter isolates lifecycle wiring from Base
+UI pointer geometry; browser review uses the real control and WebGL renderer.
+Artwork and provenance belong to `docs/design/sings-celebration`.
+
+### Live integration verification (2026-12-01)
+
+- 648 tests across 123 files pass, including full seeded matches in all formats,
+  explicit declaration gates, retained-hand settlement, hidden Pair metadata,
+  ordered points/result handoffs, grouping of revealed cards, duplicate/snapshot
+  delivery, stalled artwork, Strict Mode, resize cleanup and stale callbacks.
+- Formatting/lint and production build/shipped-license checks pass (37 shipped
+  package entries; existing missing-root-notice records remain tracked).
+- All six deal examples pass in all three formats: 18 browser flow cases across
+  desktop and phone layouts with full and reduced motion. The three five-point
+  counter cases use real WebGL contacts and schedule 20 procedural voices per deal.
+- Real routed matches require declarations before card input in Duel,
+  Free-for-all and Teams. A paused active illustration remains bounded and keeps
+  its portrait clear through all ten supported landscape resize cases, in both
+  themes. Aborted illustration-image requests fall back and unlock play.
+- Winning Three of a Kind checks sample the common parent at half opacity while
+  shields, standards, laurels, artwork root and result details retain local opacity
+  1; the complete group fades together without translation. No browser page errors
+  or retained Sing layers were found after closing the flow.
+
+The supported landscape policy follows #137. Native-device certification and real
+connected-server delivery/reconnect/redaction verification remain outside these
+local browser checks; #129 owns the server/transport implementation. Runtime
+integration is ready for owner review.
+
+### Visual-only / viewer-specific verification (2026-12-01)
+
+649 tests across 123 files pass, with focused board checks after hiding stale
+visible points announcements during Sing artwork (accessible status remains).
+Own declaration and own result events complete once immediately in Strict Mode,
+without mounting/preloading illustrations or playing counter clacks. Opponent
+results render only the centered Sing artwork and a brief accessible status;
+no card list, explanatory panel or extra result-detail fade remains.
+
+All 18 browser cases pass: normal, five-point and match-winning Three of a Kind,
+with local and opponent winners in Duel, Free-for-all and Teams across phone and
+desktop layouts, full/reduced motion, duplicate delivery, points and next-deal or
+final-result handoffs. Own five-point cases emit no contact voices; opponent
+five-point cases still render real contacts and schedule 20 voices per deal.
+All six fixture outcomes resolve correctly for both winner selections in every
+format through the same authoritative transitions. This supersedes the earlier
+detailed-card-result presentation checks. No runtime image changes were made.
+
+### No-replay settlement verification (2026-12-02)
+
+649 tests across 123 files, formatting/lint and production build/license checks
+pass. All six full-deck fixtures in all three formats and both winner choices now
+assert settlement metadata/awards without any `sing-result` motion. A received
+legacy opponent result also completes immediately with no images or loading.
+
+Nine browser flow cases pass: normal, five-point and configured match-winning
+Sings in Duel, Free-for-all and Teams with an opponent winner. Each shows exactly
+one opponent declaration, no result illustration, the actual Sing points, and the
+next-deal or final-result handoff. Five-point counters schedule ten voices for the
+single declaration rather than twenty for a declaration plus replay. Duplicate
+legacy deliveries do not replay, and no browser page errors were found.
+
+## Selected Sings and incorrect-declaration penalties (2026-12-02)
+
+Before the first card, `SingDeclarationChoice` offers seven named illustration
+choices and a separate No Sing action. Selection requires explicit confirmation;
+there is no default or hand-derived suggestion. Public optional-Sing configuration
+controls availability. `SingChoiceArtwork` reuses complete standalone runtime
+layers as decorative thumbnails, without new generation or mockup crops.
+
+Framework-independent `domain/rules/singFamilies` owns the catalog-to-family mapping
+and runtime allowlist. `bestHand` optionally restricts matching to the selected
+family using the existing HANDS rules. A valid lower family is retained rather
+than promoted to a different hand. Pair has one public choice; its private tier
+is evaluated from the actual cards. Bots select their best eligible family or
+No Sing and always declare correctly.
+
+`submitSingDeclaration` atomically records one attempt and emits a signed
+`sing-penalty` ScoreAward for an incorrect known family. The one-point deduction
+applies immediately to the player's side, including shared team scores and totals
+below zero. A wrong claim cannot earn end-of-deal Sing points or produce an
+illustration. No Sing is not penalized. Malformed, duplicate, late and out-of-turn
+submissions neither consume an attempt nor charge points. Accepted incorrect
+claims consume the attempt; normal card play resumes after the score queue.
+The owner approved the family picker, penalty behavior and artwork notification
+on 2026-12-02 and requested their commit.
+Incorrect-claim feedback reuses the shared artwork warning `Callout` inside the
+board’s polite atomic status region, with a Cinzel title and signed point line.
+The low-level `declareSing` writes the private ledger; authority callers must use
+`submitSingDeclaration` to apply the complete scoring transition.
+
+The existing points queue displays and announces signed deductions, deduplicates
+events and blocks further input until delivery finishes. No explanatory modal or
+winning-Sing replay is added. Only valid opponents' declarations play artwork;
+valid Sing awards still wait until all hands are empty.
+
+Verification: 669 tests across 124 files, formatting/lint and production
+build/license checks pass. Twenty-seven browser scenarios across all three
+formats and ten landscape sizes cover valid/lower/incorrect claims, No Sing,
+optional configuration, ties, match wins, correct bots, negative scores and card
+input recovery. Full and reduced motion were exercised. Server authority remains
+part of #129; this implementation is the local authority and its UI adapter.
+
+### Mobile Sing sizing
+
+`SingDeclarationChoice` uses seven compact columns on phone landscape layouts,
+with contained thumbnails, wrapping labels and minimum 44px touch targets. Larger
+layouts retain the desktop panel and icon sizes. `singPlacement` applies a 0.78
+scale to declaration scenes on boards narrower than 1024 CSS pixels before
+positioning them beside their seat. This shared application layout covers every
+family, both Three of a Kind values and the playground studies, without changing
+scene timing or scoring.
+
+### Final owner verification
+
+On 2026-12-02 the owner reported verifying the complete #128 implementation on
+macOS and iOS and approved the result. The local scope is complete; server-owned
+broadcast, redaction and durable reconnect verification belong to #144 after the
+closed #129 research. Native packaging #140 is closed. Earlier native-review
+pending notes record historical validation state. #155 separately tracks the
+background-tab playback bug. PR #154 closes #128 on merge into `develop`.

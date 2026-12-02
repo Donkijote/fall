@@ -3,12 +3,19 @@ import gsap from "gsap";
 import { useLayoutEffect, useRef } from "react";
 import type { ReactNode } from "react";
 
+import { Callout } from "@/components/surfaces/Callout";
 import type { GameMode, GameState } from "@/domain/entities/GameState";
 import { toCardKey } from "@/domain/helpers/card";
+import { needsSingDeclaration } from "@/domain/services/singDeclarations";
 
 import { useGSAP } from "@gsap/react";
 
-import { localPlayerId, playMatchCard, type MatchFrame } from "../../../application/localMatch";
+import {
+  declareMatchSing,
+  localPlayerId,
+  playMatchCard,
+  type MatchFrame,
+} from "../../../application/localMatch";
 import {
   getActiveSeatPlayer,
   getMatchSeats,
@@ -19,6 +26,8 @@ import { CleanTableCelebration } from "../flow/cleanTable/CleanTableCelebration"
 import { useCleanTableFeedback } from "../flow/cleanTable/useCleanTableFeedback";
 import { MatchMotionLayer } from "../flow/MatchMotionLayer";
 import { MatchPointsLayer } from "../flow/MatchPointsLayer";
+import { MatchSingLayer } from "../flow/sings/MatchSingLayer";
+import { SingDeclarationChoice } from "../flow/sings/SingDeclarationChoice";
 import { PerfectTableAward } from "../flow/tableBonus/PerfectTableAward";
 import { TableBonusFlames } from "../flow/tableBonus/TableBonusFlames";
 import { useOpeningTableBonus } from "../flow/tableBonus/useOpeningTableBonus";
@@ -72,8 +81,8 @@ export function PlayableBoard({
   );
   const feedbackBusy = bonus.busy || clean.busy;
   useLayoutEffect(() => {
-    bonusFeedbackBusy?.(feedbackBusy);
-  }, [feedbackBusy, bonusFeedbackBusy]);
+    bonusFeedbackBusy?.(feedbackBusy || points.pending.length > 0);
+  }, [feedbackBusy, points.pending.length, bonusFeedbackBusy]);
   const seats = getMatchSeats(mode);
   const activePlayer = getActiveSeatPlayer(frame);
   const landing =
@@ -86,9 +95,19 @@ export function PlayableBoard({
     !returning &&
     !motion &&
     !feedbackBusy &&
+    !points.busy &&
     !paused &&
     state.phase === "play" &&
-    state.currentPlayer === localPlayerId;
+    state.currentPlayer === localPlayerId &&
+    !needsSingDeclaration(state, localPlayerId);
+  const ownDeclaration = state.singDeal?.declarations.find(
+    (entry) => entry.playerId === localPlayerId,
+  );
+  const incorrectDeclaration =
+    !!ownDeclaration?.claimedFamily &&
+    !ownDeclaration.match &&
+    state.currentPlayer === localPlayerId &&
+    state.players.find((player) => player.id === localPlayerId)?.hand.length === 3;
   const finished = !motion && !points.busy && !clean.busy && state.phase === "gameOver";
 
   useGSAP(
@@ -196,6 +215,25 @@ export function PlayableBoard({
               );
             })}
           </ul>
+          {!motion && needsSingDeclaration(state, localPlayerId) && !returning && (
+            <SingDeclarationChoice
+              allowOptional={state.config.allowOptional}
+              disabled={paused || feedbackBusy || points.busy}
+              declare={(declared) => {
+                restoreHandFocus.current = true;
+                act((current) => declareMatchSing(current, localPlayerId, declared));
+              }}
+            />
+          )}
+          <MatchSingLayer
+            board={scope}
+            frame={frame}
+            reducedMotion={reducedMotion}
+            returning={returning}
+            complete={completeMotion}
+            sideName={sideName}
+            playerName={playerName}
+          />
           <MatchControls
             frame={frame}
             sideName={sideName}
@@ -240,20 +278,30 @@ export function PlayableBoard({
             bonus.clearAward(id);
           }}
         />
-        <p
+        <div
           role="status"
           aria-live="polite"
           aria-atomic="true"
           className={cn(
-            "pointer-events-none absolute inset-x-4 top-[23%] z-30 mx-auto w-fit max-w-[calc(100%-2rem)] rounded-md bg-background/90 px-3 py-2 text-center text-sm text-foreground shadow-md",
-            !reducedMotion && "sr-only",
-            !points.announcement && !clean.award && "sr-only",
+            "pointer-events-none absolute inset-x-4 top-[23%] z-30 mx-auto w-fit max-w-[calc(100%-2rem)] text-center text-sm",
+            !incorrectDeclaration &&
+              "rounded-md bg-background/90 px-3 py-2 text-foreground shadow-md",
+            !reducedMotion && !incorrectDeclaration && "sr-only",
+            (motion?.kind === "sing-declaration" || motion?.kind === "sing-result") && "sr-only",
+            !points.announcement && !clean.award && !incorrectDeclaration && "sr-only",
           )}
         >
-          {clean.award
-            ? `Clean table! ${sideName(clean.award.side)} +${clean.award.amount} points.`
-            : points.announcement}
-        </p>
+          {incorrectDeclaration ? (
+            <Callout tone="warning" className="text-left">
+              <p className="title-type font-normal">Incorrect Sing declaration</p>
+              <p className="text-primary">-1 point</p>
+            </Callout>
+          ) : clean.award ? (
+            `Clean table! ${sideName(clean.award.side)} +${clean.award.amount} points.`
+          ) : (
+            points.announcement
+          )}
+        </div>
       </div>
       {finished && (
         <MatchResult

@@ -58,6 +58,64 @@ function open() {
 }
 
 describe("Animation playground", () => {
+  it("opens Watchtower and disposes its lookout when switching to another Sing", () => {
+    open();
+    fireEvent.click(screen.getByRole("tab", { name: "Sings" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Watchtower$/ }));
+    expect(screen.getByRole("heading", { name: "Watchtower declaration" })).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Play / replay" }));
+    document
+      .querySelectorAll("[data-watchtower-stage] .hidden img")
+      .forEach((img) => fireEvent.load(img));
+    expect(document.querySelector("[data-watchtower-reveal]")).toHaveTextContent(/^Watchtower$/);
+    fireEvent.click(screen.getByRole("button", { name: /^Patrol$/ }));
+    expect(document.querySelector("[data-watchtower-stage]")).toBeNull();
+    expect(screen.getByRole("heading", { name: "Patrol declaration" })).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Play / replay" }));
+    document
+      .querySelectorAll("[data-patrol-stage] .hidden img")
+      .forEach((img) => fireEvent.load(img));
+    expect(document.querySelectorAll("[data-patrol-guard]")).toHaveLength(3);
+  });
+
+  it("switches between the distinct Pair and Patrol studies and cancels the departing scene", () => {
+    open();
+    fireEvent.click(screen.getByRole("tab", { name: "Sings" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Patrol$/ }));
+    expect(screen.getByRole("heading", { name: "Patrol declaration" })).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Play / replay" }));
+    document
+      .querySelectorAll("[data-patrol-stage] .hidden img")
+      .forEach((img) => fireEvent.load(img));
+    expect(document.querySelectorAll("[data-patrol-guard]")).toHaveLength(3);
+    fireEvent.click(screen.getByRole("button", { name: /^Pair$/ }));
+    expect(document.querySelector("[data-patrol-stage]")).toBeNull();
+    expect(screen.getByRole("heading", { name: "Pair declaration" })).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Play / replay" }));
+    document
+      .querySelectorAll("[data-pair-stage] .hidden img")
+      .forEach((img) => fireEvent.load(img));
+    expect(document.querySelector("[data-pair-scroll]")).toHaveTextContent(/^Pair$/);
+    fireEvent.click(screen.getByRole("tab", { name: "Points" }));
+    expect(document.querySelector("[data-pair-stage]")).toBeNull();
+  });
+
+  it("isolates the Pair declaration study and disposes it when leaving Sings", () => {
+    open();
+    fireEvent.click(screen.getByRole("tab", { name: "Sings" }));
+    expect(screen.getByRole("heading", { name: "Pair declaration" })).toBeVisible();
+    expect(screen.queryByLabelText("Scene state")).not.toBeInTheDocument();
+    expect(screen.queryByRole("spinbutton", { name: "Timeline speed" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Play / replay" }));
+    document
+      .querySelectorAll("[data-pair-stage] .hidden img")
+      .forEach((img) => fireEvent.load(img));
+    expect(document.querySelector("[data-pair-scroll]")).toHaveTextContent(/^Pair$/);
+    fireEvent.click(screen.getByRole("tab", { name: /^Card/ }));
+    expect(document.querySelector("[data-pair-stage]")).toBeNull();
+    expect(screen.getByLabelText("Scene state")).toBeVisible();
+  });
+
   it("isolates the shared points animation and resets or leaves an active flight", () => {
     open();
     fireEvent.click(screen.getByRole("tab", { name: "Points" }));

@@ -46,3 +46,41 @@ test.each(["init", "chooseDealer", "roundEnd", "gameOver"] as const)(
     expect(getActiveSeatPlayer({ state })).toBeUndefined();
   },
 );
+
+test("declaration and resolved-winning events own the active seat even after the last turn rotates", () => {
+  const state = {
+    ...createMatchState("local", "1vs1"),
+    phase: "gameOver" as const,
+    currentPlayer: "local",
+  };
+  expect(
+    getActiveSeatPlayer({
+      state,
+      motion: {
+        kind: "sing-declaration",
+        event: { id: "d", dealId: "deal:1", player: "bot-1", family: "pair" },
+        matchValue: false,
+      },
+    }),
+  ).toBe("bot-1");
+  expect(
+    getActiveSeatPlayer({
+      state,
+      motion: {
+        kind: "sing-result",
+        event: {
+          id: "r",
+          dealId: "deal:1",
+          player: "bot-1",
+          side: "2",
+          family: "pair",
+          name: "Pair",
+          cards: [],
+          points: 1,
+          mandatory: true,
+          matchWinning: true,
+        },
+      },
+    }),
+  ).toBe("bot-1");
+});

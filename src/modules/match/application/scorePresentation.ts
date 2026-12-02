@@ -68,10 +68,15 @@ export function scoreAwardLabel(award: ScoreAward) {
     {
       opening: "Opening bonus",
       sing: "Sing",
+      "sing-penalty": "Incorrect Sing declaration",
       clear: "Clear table",
       fall: "Fall",
       count: "Captured cards",
       other: "Points earned",
     }[award.reason]
   );
+}
+
+export function signedPoints(amount: number): string {
+  return `${amount > 0 ? "+" : ""}${amount}`;
 }

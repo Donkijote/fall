@@ -1,20 +1,17 @@
 import type { Card } from "@/domain/entities/Card";
 
 import type { GameState } from "../entities/GameState";
+import type { SingMatch } from "../entities/SingDeal";
 import { HANDS, type Hand } from "../rules/hands";
+import { singFamily, type SingFamily } from "../rules/singFamilies";
 import { awardPoints, checkGameOver } from "./scoring";
+export type { SingMatch } from "../entities/SingDeal";
 
-type Match = {
-  playerId: string;
-  handName: string;
-  points: number;
-  strength: number;
-};
-
-function bestHand(hand: Card[], allowOptional: boolean) {
+export function bestHand(hand: Card[], allowOptional: boolean, claimedFamily?: SingFamily) {
   let chosen: Hand | undefined;
   for (const combination of HANDS) {
     if (
+      (!claimedFamily || singFamily(combination.name) === claimedFamily) &&
       (combination.mandatory || allowOptional) &&
       combination.points > (chosen?.points ?? 0) &&
       combination.pattern(hand)
@@ -44,21 +41,30 @@ export function resolveHands(state: GameState): GameState {
   if (state.phase !== "announceSings") return state;
   if (!state.players.every((p) => p.hand.length === 3)) return state;
 
-  // Gather each player's best hand (if any)
-  const matches: Match[] = [];
-  for (const p of state.players) {
-    const best = bestHand(p.hand, state.config.allowOptional);
-    if (best) {
-      matches.push({
-        playerId: p.id,
-        handName: best.name,
-        points: best.points,
-        strength: best.strength,
-      });
-    }
-  }
+  const matches: SingMatch[] = state.players.flatMap((player) => {
+    const best = bestHand(player.hand, state.config.allowOptional);
+    return best
+      ? [{ playerId: player.id, handName: best.name, points: best.points, strength: best.strength }]
+      : [];
+  });
+  const winner = selectWinningSing(state, matches);
+  if (!winner) return state;
 
-  if (matches.length === 0) return state;
+  let next = awardPoints(state, winner.playerId, winner.points, {
+    reason: "sing",
+    source: "hand",
+    detail: winner.handName,
+  });
+  next = checkGameOver(next, state.config.targetPoints);
+  return next;
+}
+
+/** Resolve evaluated declarations without depending on cards still being in hand. */
+export function selectWinningSing(
+  state: GameState,
+  matches: readonly SingMatch[],
+): SingMatch | undefined {
+  if (matches.length === 0) return undefined;
 
   // Step 1: highest points
   const maxPts = Math.max(...matches.map((m) => m.points));
@@ -84,13 +90,5 @@ export function resolveHands(state: GameState): GameState {
     }
   }
 
-  // Award and check game over
-  let next = awardPoints(state, winner.playerId, winner.points, {
-    reason: "sing",
-    source: "hand",
-    detail: winner.handName,
-  });
-  next = checkGameOver(next, state.config.targetPoints);
-
-  return next;
+  return winner;
 }

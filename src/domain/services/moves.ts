@@ -108,6 +108,7 @@ export const finalizeAfterPlay = (
   playerId: string,
   card: Card,
   isFall: boolean,
+  deferDeal = false,
 ): GameState => {
   let nextState = cloneState(state);
   const isLastRound = nextState.deck.length === 0;
@@ -132,34 +133,27 @@ export const finalizeAfterPlay = (
     nextState = awardPoints(nextState, playerId, pts, { reason: "fall", source: "table" });
   }
 
+  // The explicit-declaration flow settles Sings before a new deal can replace
+  // empty hands. Captures during a deal retain their normal immediate win rules.
+  const allHandsEmpty = nextState.players.every((p) => p.hand.length === 0);
+  if (allHandsEmpty && deferDeal) return nextState;
   nextState = checkGameOver(nextState, nextState.config.targetPoints);
   if (nextState.phase === "gameOver") return nextState;
-
-  // End-of-deal handling
-  const allHandsEmpty = nextState.players.every((p) => p.hand.length === 0);
-  if (allHandsEmpty) {
-    if (nextState.deck.length > 0) {
-      nextState = dealRound(nextState);
-    } else {
-      const lastCap: string | null = nextState.lastCaptureBy;
-      if (nextState.table.length > 0 && lastCap) {
-        const lastPlayer = nextState.players.find((p) => p.id === lastCap);
-        if (lastPlayer) {
-          lastPlayer.collected.push(...nextState.table);
-          nextState.table = [];
-        }
-      } else {
-        const dealer = nextState.players.find((p) => p.id === nextState.dealer)!;
-        dealer.collected.push(...nextState.table);
-        nextState.table = [];
-      }
-      nextState.lastCaptureBy = null;
-      nextState.phase = "roundEnd";
-    }
-  }
-
-  return nextState;
+  return allHandsEmpty ? finishDeal(nextState) : nextState;
 };
+
+/** Shared card/deck transition after end-of-deal awards have been settled. */
+export function finishDeal(state: GameState): GameState {
+  if (state.phase === "gameOver" || state.players.some((p) => p.hand.length)) return state;
+  if (state.deck.length > 0) return dealRound(state);
+  const next = cloneState(state);
+  const lastPlayer = next.players.find((p) => p.id === (next.lastCaptureBy ?? next.dealer))!;
+  lastPlayer.collected.push(...next.table);
+  next.table = [];
+  next.lastCaptureBy = null;
+  next.phase = "roundEnd";
+  return next;
+}
 
 const fallPoints = (rank: number): number => {
   if (rank === 10) return 2;

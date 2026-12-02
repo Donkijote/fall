@@ -1,0 +1,1039 @@
+{
+  "art_direction": "../art-direction.md",
+  "status": "The owner approved final Pair, Patrol, Watchtower, Register, Big House and Small House artwork and playground choreography on 2026-11-30. Both Three of a Kind concepts are approved for implementation: five-point wooden counters and match-winning heraldic shields/standards/laurels. Their independent runtime layers are adopted for playground review; final motion approval and live-match integration remain pending.",
+  "source_reference": {
+    "file": "../../artwork-provenance/pair-scroll-source-storyboard.png",
+    "sha256": "09d5f1ff8d55b42627805895562b3a0bb3b77fa949c12582e7580d1887287668",
+    "role": "Generation input evidence only. The owner selected A (left parchment). B and C are unapproved and unused. This source storyboard is not a runtime asset.",
+    "creator": "Generated with OpenAI image_gen for Fall on 2026-11-30"
+  },
+  "outputs": [
+    {
+      "file": "pair-paper.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["../../artwork-provenance/pair-scroll-source-storyboard.png"],
+      "prompt": "Use case: illustration-story. Create a standalone production animation layer for PAIR ONLY in Fall, a medieval Spanish-deck card game. The attached storyboard is a reference ONLY: match OPTION A, the parchment scroll in the LEFT column. Do not use B or C. Matte painterly aged parchment, subdued brass, cool blue-gray mountain shadows, warm ivory; selective detail, no glossy bevels or excessive orange. Genuine transparent RGBA outside the requested object. No text, lettering, numbers, cards, points, player names, UI, background rectangle, shadow plane or watermark. The asset will be composited in code with separately generated layers and live Cinzel title. Do not produce a mockup or contact sheet. Asset: ONE FLAT unfurled parchment sheet viewed straight on, portrait 4:5 canvas, intended runtime 640x800. Occupy approximately x=5%-95%, y=2%-98%, with gently irregular worn vertical edges and flat top and bottom edges. NO rollers, rods, finials, seal, cords, people or figures. Paint the quiet cool mountain valley and distant medieval hill settlement from option A into the upper 74% of the parchment, fading organically into blank ivory paper at bottom. Leave bottom 23% blank parchment to receive the live word PAIR. Keep the left and right foreground of the landscape quiet so two separately composited cloaked men can stand there. Match option A's parchment colour and brushwork. All four outer corners of the canvas must be transparent.",
+      "source_sha256": "631cce9c4b626877c53905c05cc2cf8c4a3baca0469e4006d5d59e6fdd877205",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/pair/paper.webp",
+        "size": [640, 800],
+        "format": "webp",
+        "quality": 90,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "2f0b87a0363f145e9743fffd2c3f4b3b48b647e47b9a8177c14d71470812783a"
+      }
+    },
+    {
+      "file": "pair-roller-top.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["../../artwork-provenance/pair-scroll-source-storyboard.png"],
+      "prompt": "Use case: illustration-story. Create a standalone production animation layer for PAIR ONLY in Fall, a medieval Spanish-deck card game. The attached storyboard is a reference ONLY: match OPTION A, the parchment scroll in the LEFT column. Do not use B or C. Matte painterly aged parchment, subdued brass, cool blue-gray mountain shadows, warm ivory; selective detail, no glossy bevels or excessive orange. Genuine transparent RGBA outside the requested object. No text, lettering, numbers, cards, points, player names, UI, background rectangle, shadow plane or watermark. The asset will be composited in code with separately generated layers and live Cinzel title. Do not produce a mockup or contact sheet. Asset: ONE horizontal rolled parchment cylinder on a dark wooden rod with small aged-brass finials at BOTH ends, matching the TOP roller of option A. Very wide shallow landscape canvas 8:1, intended runtime 800x100. The cylinder runs perfectly horizontally from x=5% to95%, full finials included. Narrow translucent empty margins all sides. NO unrolled paper hanging down, NO seal, tassels, characters, mountains or any other object. Front view. Neutral soft illumination, parchment wrapping textured and slightly irregular. This is just the single top roller for a scroll animation.",
+      "source_sha256": "c06f0cbe005e5dbb99a14197b4dc0e5b52813933dec4458a1fe18e3cd797cc36",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/pair/roller-top.webp",
+        "size": [800, 120],
+        "format": "webp",
+        "quality": 90,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": true,
+        "trim_threshold": 10,
+        "sha256": "5180b471367f50abc62d89edb6800dd45d2ed467171f725ab63cb67b79bb948a"
+      }
+    },
+    {
+      "file": "pair-roller-bottom.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": [
+        "pair-roller-top.png",
+        "../../artwork-provenance/pair-scroll-source-storyboard.png"
+      ],
+      "prompt": "Use case: illustration-story. Generate ONE standalone BOTTOM ROLLER animation layer for the PAIR scroll in Fall. The FIRST image is the production top roller: match its exact horizontal parchment cylinder, dark wood axle, small aged brass finials, matte painterly texture and colour. The SECOND image is a style/composition reference ONLY: use ONLY option A in the LEFT column. Produce just one horizontal bottom roller with an attached small oxblood wax seal and two short hanging ochre cords at its centre, like option A. Genuine transparent RGBA background. Wide landscape 5:1 canvas, intended runtime 800x160. Roller spans x=4% to96%, cylinder is centred vertically in the upper half, seal hangs just below centre and cords reach the lower edge leaving safe transparent padding. No unrolled paper above or below the cylinder, no mountains, figures, scenery, cast shadow, text, lettering, digits, title, badges or UI. The wax seal may have a tiny neutral botanical embossing, no readable symbols. The whole object must fit with transparent margins. This is a standalone runtime layer, not a storyboard crop.",
+      "source_sha256": "4e7380a8b042b8eac5a3442772314a23ccb7b80a91d5f4a52327a18f1f2a2959",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/pair/roller-bottom.webp",
+        "size": [800, 240],
+        "format": "webp",
+        "quality": 90,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": true,
+        "trim_threshold": 10,
+        "sha256": "3244f2790a74afdb3ccc1f1ddbe48de85a3f5d22891a0a12841c166cc281a5f0"
+      }
+    },
+    {
+      "file": "pair-figure-left.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["../../artwork-provenance/pair-scroll-source-storyboard.png"],
+      "prompt": "Use case: illustration-story. Create a standalone production animation layer for PAIR ONLY in Fall, a medieval Spanish-deck card game. The attached storyboard is a reference ONLY: match OPTION A, the parchment scroll in the LEFT column. Do not use B or C. Matte painterly aged parchment, subdued brass, cool blue-gray mountain shadows, warm ivory; selective detail, no glossy bevels or excessive orange. Genuine transparent RGBA outside the requested object. No text, lettering, numbers, cards, points, player names, UI, background rectangle, shadow plane or watermark. The asset will be composited in code with separately generated layers and live Cinzel title. Do not produce a mockup or contact sheet. Asset: ONE waist-up hooded medieval male companion, occupying most of a portrait 2:3 canvas, intended runtime 480x720, fully isolated on transparency. The LEFT man from option A, facing RIGHT in clear three-quarter profile, looking toward another man's eyes at the same height. Mid-30s, short brown beard, hood lowered over forehead, muted brown hood and restrained oxblood cloak, simple round brass clasp on shoulder. His outer left shoulder and lower cloak included in frame; head has ample transparent margin. Feather ONLY lower torso into transparency with painterly brush edges, keep face and hood silhouette clear. No floor, scenery, parchment, frame, text or second person. Relaxed neutral respectful expression. Light comes softly from upper-left. Must face RIGHT.",
+      "source_sha256": "3d0c3186e0396488d017c3453861c2b9166887dc8820a6896317dd8500cc02bc",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/pair/figure-left.webp",
+        "size": [480, 720],
+        "format": "webp",
+        "quality": 90,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "89f40f3adb413a7e4e54e720376057b14425895b3ad19ca66c8431a693e65bb7"
+      }
+    },
+    {
+      "file": "pair-figure-right.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": [
+        "pair-figure-left.png",
+        "../../artwork-provenance/pair-scroll-source-storyboard.png"
+      ],
+      "prompt": "Use case: illustration-story. Create ONE standalone figure layer for the PAIR scroll in Fall. FIRST attached image is the LEFT companion production layer; match its exact matte painterly brushwork, hood and cloak materials, realistic understated proportions and soft illumination. SECOND image is composition reference ONLY, use the RIGHT-HAND MAN INSIDE OPTION A in the LEFT COLUMN of that storyboard. This new man must face LEFT toward the first man, not right. One waist-up hooded medieval male companion, fully isolated on genuine transparent RGBA, portrait 2:3 canvas intended runtime480x720. Slightly older distinct face, short dark beard, muted brown hood, slate-brown cloak with a subtle oxblood shoulder fold and a simple round muted brass clasp; equal social standing to the first companion. Clear left-facing three-quarter profile, eyes horizontal, calm respectful expression, no crown, rank insignia or different status. Include shoulders and chest with soft painterly feathering at the lower torso only; keep head and hood silhouette crisp and fully inside transparent margins. No second character, scenery, parchment, scroll, frame, cards, words, text, numbers, UI, shadow plane or watermark. Match the first man's relative head height and scale on the canvas to make them meet eye-to-eye in composition. This is an independently generated animation layer, not a crop from a mockup.",
+      "refinements": [
+        "Precise object edit / background removal. Edit FIRST image only. Preserve this right-hand companion exactly: same face, leftward gaze, hood, brass clasp, cloak, scale and placement. Remove ALL of the brown/gray radial haze and smoky background surrounding the figure. Output a clean isolated character with real transparent alpha immediately outside his hood and shoulders, like the clean isolation in the SECOND image. Do not remove fabric. Keep ONLY a small painterly feather at the bottom of his torso; no halo or fog around his head, no black background, no colour plane or scenery. The second image is a cutout-quality reference only, not an identity to copy. Keep portrait2:3 canvas and full silhouette. Do not add text, frames, glow or objects. This right-facing-on-screen figure must continue to face LEFT."
+      ],
+      "notes": "Final master is the background-removal refinement of the initially generated right figure, with the left figure as isolation reference. The intermediate output remains outside the approved tree.",
+      "source_sha256": "c6afbb42511659b573558e007ccf6bc3e3b47a1027d1551182febab677a3fca9",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/pair/figure-right.webp",
+        "size": [480, 720],
+        "format": "webp",
+        "quality": 90,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "65d96363097b038ac34913317bcf8d5c307573b9542d414eb23c12658a472607"
+      }
+    },
+    {
+      "file": "patrol-guard-leader.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["pair-figure-left.png"],
+      "reference_role": "Medieval painterly style and materials only; Pair composition is not reused",
+      "prompt": "Use case: illustration-story. Create ONE standalone animation layer for the owner-approved PATROL vignette in Fall, a medieval Spanish-deck card game. Attached companion artwork is a STYLE/MATERIAL reference only, not a composition or pose to copy. Matte hand-painted medieval realism with clear silhouettes, aged steel, cool slate shadows, earthy leather and restrained muted brass. No glossy fantasy armour, cartoon outlines, orange wash or photorealism. Real transparent RGBA outside the requested object. No parchment, scroll, frame, UI, lettering, digits, title, card suits, ranks, badges, watermark or cast shadow plane. This is a single independent production layer, not a mockup, contact sheet or asset atlas. One medieval town-watch guard's UPPER BODY ONLY, in clear SIDE PROFILE facing RIGHT. Portrait 2:3 canvas intended runtime512x768. Same neutral grounded proportions as reference, calm alert adult man with short dark beard, simple open steel kettle helmet, practical slate-grey padded coat and shallow steel breastplate, plain leather belt and a short muted oxblood shoulder drape. Head top around y=8%, eyes at y=23%, waist/belt at y=83%, upper hips terminate around y=95%. Entire upper body centered around x=48%, no lower legs or boots. One arm holds a modest spear vertically at x=78%, spearhead fully inside the top margin, relaxed other arm near torso. The spear and arm must stay inside the canvas. NO long flowing cloak behind the body; a separate cloak layer will be attached in code. Side-on rather than facing camera. Bottom ends just below the hips with a clean soft painterly edge so independent leg layers can attach behind the belt. Transparent all around. Make this a convincing patrolling guard, not a regal knight.",
+      "source_sha256": "3e3efa87fbdfc31b5080a921264265134cb0c0c82806cbc9b7a1bd7e69b3823b",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/patrol/guard-leader.webp",
+        "size": [512, 768],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "2631eb7bb9394ef6df33f8f1176a66545c34bdaa1795537ca0a2176111c0c791"
+      }
+    },
+    {
+      "file": "patrol-guard-middle.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["patrol-guard-leader.png"],
+      "reference_role": "Guard pose, proportions, equipment, materials and lighting",
+      "prompt": "Use case: illustration-story. Create ONE independently generated standalone UPPER BODY animation layer for the PATROL vignette in Fall. The attached image is the production lead guard: match its matte painted steel, cloth and leather, scale, exact side-on RIGHT-facing pose, head and waist height, torso silhouette and vertical spear position. This is a different member of the SAME ordinary medieval town-watch patrol. An older man with a close-cropped graying beard, weathered calm face, plain slate-brown shoulder cloth and practical iron kettle helmet. Same rank and armour quality. Portrait2:3 canvas, intended512x768. Helmet top around y8%, eyes y23%, plain leather waist belt around y83%, hips end at y95%; no legs or boots. Facing RIGHT, relaxed walking posture, one arm holding a modest vertical spear at x78%, fully inside margins. A separate leg pair and a separate swaying cloak will attach in code. Include only a short shoulder drape, not a large flowing cape behind the body. Preserve the first guard's camera, proportions and lighting so all three march at the same apparent depth. Genuine transparent RGBA immediately outside the person and spear. NO fog/halo/hazy backdrop, scenery, ground, frame, scroll, parchment, text, numbers, UI, symbols, rank insignia, other people, watermark, or shadow plane. Keep the whole upper body and spear inside transparent margins. Full production layer, not a mockup or crop.",
+      "source_sha256": "bc403e0894efd93558fa082f62a1982efa8ada442e101ff04b3d889b636a250d",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/patrol/guard-middle.webp",
+        "size": [512, 768],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "5441c6378d76d63b68f2f5811892edec11decf246a4aa57cbde90594cdc52864"
+      }
+    },
+    {
+      "file": "patrol-guard-rear.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["patrol-guard-leader.png"],
+      "reference_role": "Guard pose, proportions, equipment, materials and lighting",
+      "prompt": "Use case: illustration-story. Create ONE independently generated standalone UPPER BODY animation layer for the PATROL vignette in Fall. The attached image is the production lead guard: match its matte painted steel, cloth and leather, scale, exact side-on RIGHT-facing pose, head and waist height, torso silhouette and vertical spear position. This is a different member of the SAME ordinary medieval town-watch patrol. A younger clean-shaven man with short brown hair beneath the same practical kettle helmet, a plain muted olive-brown shoulder cloth, same rank and armour quality. Portrait2:3 canvas, intended512x768. Helmet top around y8%, eyes y23%, plain leather waist belt around y83%, hips end at y95%; no legs or boots. Facing RIGHT, relaxed walking posture, one arm holding a modest vertical spear at x78%, fully inside margins. A separate leg pair and a separate swaying cloak will attach in code. Include only a short shoulder drape, not a large flowing cape behind the body. Preserve the first guard's camera, proportions and lighting so all three march at the same apparent depth. Genuine transparent RGBA immediately outside the person and spear. NO fog/halo/hazy backdrop, scenery, ground, frame, scroll, parchment, text, numbers, UI, symbols, rank insignia, other people, watermark, or shadow plane. Keep the whole upper body and spear inside transparent margins. Full production layer, not a mockup or crop.",
+      "source_sha256": "0cf668adbdd53d241f8e0784a03d2611838d5373f7669606f120c6aa93aa18e5",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/patrol/guard-rear.webp",
+        "size": [512, 768],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "aa93e8324e1b654f10a0dad588e3dc1093be830c7d8441437764ec067d12a4d5"
+      }
+    },
+    {
+      "file": "patrol-leg.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["pair-figure-left.png"],
+      "reference_role": "Medieval painterly style and materials only; Pair composition is not reused",
+      "prompt": "Use case: illustration-story. Create ONE standalone animation layer for the owner-approved PATROL vignette in Fall, a medieval Spanish-deck card game. Attached companion artwork is a STYLE/MATERIAL reference only, not a composition or pose to copy. Matte hand-painted medieval realism with clear silhouettes, aged steel, cool slate shadows, earthy leather and restrained muted brass. No glossy fantasy armour, cartoon outlines, orange wash or photorealism. Real transparent RGBA outside the requested object. No parchment, scroll, frame, UI, lettering, digits, title, card suits, ranks, badges, watermark or cast shadow plane. This is a single independent production layer, not a mockup, contact sheet or asset atlas. ONE SINGLE medieval guard leg, from the upper thigh attachment to the boot sole, in SIDE PROFILE facing RIGHT, isolated on alpha. Very narrow portrait1:4 canvas intended runtime256x1024. Top attachment center x=50%, y=5%; long neutral almost-straight leg hangs downward to a worn dark brown boot with its toe pointing RIGHT at y=93%. Steel-grey wool trousers, a small practical dull steel knee guard, plain dark leather shin boot. No torso, pelvis, cloak, arm, weapon, second leg, scenery or floor. No dramatic knee bend or diagonal lean: this neutral leg will swing around the upper-thigh pivot in code, and the same boot direction is needed for both legs. Keep the full silhouette with transparent margins. Good legibility at32pixels wide.",
+      "source_sha256": "998cc83a4594bb72722810949fb033c8156bfeab5e3145ef3d5b2c2cf55996ab",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/patrol/leg.webp",
+        "size": [256, 1024],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "73b13ed70b226d12a9661adac6bc3ddea8dc072b3c8114c7cde80ec2e7a71b42"
+      }
+    },
+    {
+      "file": "patrol-cloak.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["pair-figure-left.png"],
+      "reference_role": "Medieval painterly style and materials only; Pair composition is not reused",
+      "prompt": "Use case: illustration-story. Create ONE standalone animation layer for the owner-approved PATROL vignette in Fall, a medieval Spanish-deck card game. Attached companion artwork is a STYLE/MATERIAL reference only, not a composition or pose to copy. Matte hand-painted medieval realism with clear silhouettes, aged steel, cool slate shadows, earthy leather and restrained muted brass. No glossy fantasy armour, cartoon outlines, orange wash or photorealism. Real transparent RGBA outside the requested object. No parchment, scroll, frame, UI, lettering, digits, title, card suits, ranks, badges, watermark or cast shadow plane. This is a single independent production layer, not a mockup, contact sheet or asset atlas. ONE unattached flowing town-watch CLOAK only, isolated cloth with no person, no head or limbs. Portrait3:4 canvas intended runtime384x512. Muted oxblood-brown rough wool, fastened at a small plain shoulder point near x=72%, y=12%, hangs down and slightly back to the LEFT, lower hem near y=94% with painterly irregular folds. Narrow at the shoulder, broader toward the knee-length hem; cloth swept gently leftward as a person walks to the RIGHT. Shallow cool shadow folds, restrained highlights, no bright red, no gold trim or insignia. The upper fastening point and full hem must remain inside generous transparent margins. This layer will sit behind three marching guard torsos and sway around its shoulder attachment.",
+      "source_sha256": "9ba131ffb3502133e5037af0f2412bf6c3b788e31b575eb1280f87c33ae4c94a",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/patrol/cloak.webp",
+        "size": [384, 512],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "82c6acadc715afa3ed5cd710b95c62473f2340cb647e6d565324f2ee1a4195c7"
+      }
+    },
+    {
+      "file": "patrol-path.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["pair-figure-left.png"],
+      "reference_role": "Medieval painterly style and materials only; Pair composition is not reused",
+      "prompt": "Use case: illustration-story. Create ONE standalone animation layer for the owner-approved PATROL vignette in Fall, a medieval Spanish-deck card game. Attached companion artwork is a STYLE/MATERIAL reference only, not a composition or pose to copy. Matte hand-painted medieval realism with clear silhouettes, aged steel, cool slate shadows, earthy leather and restrained muted brass. No glossy fantasy armour, cartoon outlines, orange wash or photorealism. Real transparent RGBA outside the requested object. No parchment, scroll, frame, UI, lettering, digits, title, card suits, ranks, badges, watermark or cast shadow plane. This is a single independent production layer, not a mockup, contact sheet or asset atlas. ONE short horizontal strip of uneven medieval cobblestone road in shallow side-on perspective, wide landscape4:1 canvas intended runtime1024x256. Centre path stones around y=55%, top and bottom dissolve into soft irregular transparent edges. Cool slate and earth-brown worn stones, a few small dusty gaps. NO people, boots, plants, trees, buildings, distant landscape, sky, parchment or objects. No rectangle, border or large flat plane. Sparse restrained hand-painted ground vignette, just enough cobbles to ground three miniature guards marching from LEFT to RIGHT, quiet central contact surface. Fully transparent beyond the irregular cobblestone strip.",
+      "source_sha256": "517b6179938ac2552f452e078bfac5db462dc8a48e3125b8bfeafe9b7f786cbe",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/patrol/path.webp",
+        "size": [1024, 256],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "b97791b6c0b2a1904537803d7c6556fc74d3b38f028ab17249bc816983f429a5"
+      }
+    },
+    {
+      "file": "watchtower-tower.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["pair-figure-left.png"],
+      "reference_role": "Medieval matte painterly materials and brushwork only; do not reuse Pair composition",
+      "prompt": "Use case: illustration-story. Generate ONE standalone runtime animation layer for the owner-approved WATCHTOWER vignette in Fall, a medieval Spanish-deck card game. Attached image is ONLY a reference for the game's matte painterly materials, restrained medieval realism and brushwork; do not reuse its character, pose, scroll or composition. Cool slate/blue-gray shadows, believable aged stone or cloth, restrained muted brass, no glossy fantasy styling or orange wash. Genuine transparent RGBA outside the requested layer. No text, lettering, digits, card faces or suits, score badges, UI, frame, parchment, scroll, watermark, or rectangular backdrop. This is a production layer, not a mockup, contact sheet, sprite atlas or crop. One small solitary medieval STONE WATCHTOWER, nearly front-on with a subtle view of its right side, portrait4:5 canvas intended runtime640x800. Simple strong recognisable silhouette, cylindrical grey stone shaft, modest square crenellated lookout crown, wooden door and a few slit windows, shallow worn masonry detail. Tower occupies approximately x20% to78%, y14% to94%; include a small irregular rocky footing, but NO ground plane, fog, sky, trees, landscape, people, second tower or building. A plain unlit glass-and-brass watch lantern sits in the FRONT of the upper lookout at x50%, y27% of the canvas: its small dark glass aperture should be visible so code can add a light and beam from there later. Keep the lantern unlit with NO baked glow, flame or light rays. A thin bare wooden pennant pole rises beside the right battlement at x67%, extending from y20% up to y6%; NO FLAG OR CLOTH on it, because the pennant will be a separate animated layer. Soft cool top-left illumination, charcoal crevices and slightly warmer neutral stone faces. Keep generous transparent margin around all parts, including the bare pole and the footing.",
+      "source_sha256": "54fafc468433ce21ece80dcba99319c01755259080e2efb3fadc9431af2de40d",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/watchtower/tower.webp",
+        "size": [640, 800],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "1507d41a2e48072350292013bdbc13a2d101f7c7d6b085b8118974101118cb6b"
+      }
+    },
+    {
+      "file": "watchtower-mist.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["pair-figure-left.png"],
+      "reference_role": "Medieval matte painterly materials and brushwork only; do not reuse Pair composition",
+      "prompt": "Use case: illustration-story. Generate ONE standalone runtime animation layer for the owner-approved WATCHTOWER vignette in Fall, a medieval Spanish-deck card game. Attached image is ONLY a reference for the game's matte painterly materials, restrained medieval realism and brushwork; do not reuse its character, pose, scroll or composition. Cool slate/blue-gray shadows, believable aged stone or cloth, restrained muted brass, no glossy fantasy styling or orange wash. Genuine transparent RGBA outside the requested layer. No text, lettering, digits, card faces or suits, score badges, UI, frame, parchment, scroll, watermark, or rectangular backdrop. This is a production layer, not a mockup, contact sheet, sprite atlas or crop. One shallow horizontal wisp of LOW GROUND MIST, isolated on actual alpha. Very wide landscape4:1 canvas intended runtime1024x256. Quiet painterly grey-blue and pale ivory fog, several low overlapping soft curls with slightly irregular wispy edges, medium transparency at the centre and smoothly fading to completely transparent on all sides. Only the mist itself; no tower, people, ground, stones, objects or scenery. No dark rectangle, radial spotlight, opaque white cloud mass or dramatic storm. The fog should look like a thin natural ankle-high bank drifting across a small medieval tower's base, with enough subtle texture to see movement at low opacity. Keep it lightweight and restrained.",
+      "source_sha256": "69b9a573734ae521f23b3f2b8b17494a69ad99977bc83daeeed19a2b426936a6",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/watchtower/mist.webp",
+        "size": [1024, 256],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "faf0c6fcf0fe938a5d5f41277c3ecdd4f49547c389285032863264bcb43ad5ad"
+      }
+    },
+    {
+      "file": "watchtower-pennant.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["watchtower-tower.png"],
+      "reference_role": "Tower materials and bare pole attachment reference; do not include the tower in this cloth layer",
+      "prompt": "Use case: illustration-story. Generate ONE standalone cloth PENNANT layer for the Watchtower animation in Fall. The attached tower is a style and attachment reference only; DO NOT include the tower or its pole. Real transparent RGBA background. Wide landscape3:1 canvas intended runtime384x128. One small plain muted oxblood wool pennant, seen nearly straight-on with two shallow soft folds from a gentle breeze. Its vertical attachment seam is at x5%, from y20% to80%, and the cloth tapers to a pointed trailing end at x94%, y50%, flying toward the RIGHT. Keep the entire cloth silhouette and a little transparent padding on all sides. Restrained matte painterly medieval brushwork, cool shadow folds, quiet warm edge highlights. No coat of arms, printed symbols, lettering, digits, UI, frame, flagpole, rope, stone, tower, lantern, mist, landscape, people or watermark. The cloth will be attached to the top of the existing bare pole and animated subtly around its left edge in code. This is one production layer, not a mockup or crop.",
+      "source_sha256": "331e36ced863d8ca04917ab27fed581d33b3ed941bc5714b2c01a56b8ee417a6",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/watchtower/pennant.webp",
+        "size": [384, 128],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "ebe86afcc3bcd1b635d0df678f033db38ac2eecbec4f1a249faaad4663c35dc7"
+      }
+    },
+    {
+      "file": "register-storyboard.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by tool",
+      "generated_on": "2026-11-30",
+      "prompt": "Use case: stylized-concept.\nCreate ONE polished landscape storyboard mockup for the medieval card game Fall, proposing an alternative REGISTER Sing animation. Preview only, not a runtime asset.\nConcept: \"The royal register\": the defining combination 12, 11, 1 is visibly entered into an official registration board. This is NOT an open book or quill illustration. A small aged parchment register sheet hangs within a simple dark oak and worn brass frame. Three matching tall ivory rank plaques sit side by side in fitted registration slots on the parchment. Left plaque: clear number \"12\" and a small engraved royal crown. Middle plaque: clear number \"11\" and engraved horse-head emblem evoking the knight. Right plaque: clear number \"1\" and a single elegant ornamental radial mark for the Ace, no card suit. Each plaque has its own small red wax approval seal at the bottom. This is illustrative iconography of the fixed combination, not actual player cards. NO suits, points, player names, bonus values.\nLayout: top two thirds large beautiful hero of this compact official register with the three plaques and seals, sitting over dark tavern oak. Clear Cinzel-like regular-weight serif word \"REGISTER\" below the illustration, not inside a HUD. Bottom third: four small chronological storyboard frames with thin arrows and concise captions: \"Arrive\", \"Enter ranks\", \"Seal\", \"Withdraw\". Frame1 empty register frame/parchment, rank plaques arriving nearby; frame2 three plaques 12 11 1 sliding upward into their slots (small directional arrows); frame3 all three registered with red seals and REGISTER below; frame4 plaques sliding down and board lifting away. Show motion through the frames, not through smudgy blurred artwork. Keep all frames consistent with hero.\nStyle: sophisticated painterly medieval game illustration, warm parchment, worn wood, restrained antique brass and red wax, tactile hand-painted materials, soft directional light. Match the artisanal medieval mood of the previous Register ledger mockup but give this alternative a clearly different silhouette and action. Beautiful readable illustration with believable compact scale next to a player at a card table. No sprawling UI or other sing designs. No glows or magical beams, no extra props or clutter. Only header \"REGISTER · RANK REGISTRATION\" at top; hero word REGISTER and the four frame captions. The large hero should make the 12–11–1 combination immediately understandable.",
+      "references": [],
+      "source_sha256": "94db539373130d5af6d260f329d798759e4c25a29f9033e5d704cd8018de939e",
+      "role": "Owner-approved storyboard and runtime generation reference only; never imported or cropped at runtime."
+    },
+    {
+      "file": "register-board.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["register-storyboard.png"],
+      "reference_role": "Owner-approved composition/material reference only; independently generated standalone layer, no crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Paint matte believable materials with broad value groups and selective detail: cool shadows, aged oak, warm ivory parchment and muted aged brass, small oxblood accents. Avoid orange wash, saturated yellow gold, bloom and glossy surfaces.\nUse case: illustration-story. Standalone production animation layer, NOT a mockup, contact sheet or crop. The attached approved Register storyboard is a composition/material reference only. Generate just the requested isolated object, front-on orthographic view, with REAL transparent RGBA everywhere outside its silhouette, no backdrop/table/drop shadow, UI, title or watermark. Keep entire object visible with narrow transparent padding. One landscape 5:3 wooden registration board with parchment backing, dark aged oak rectangular frame, worn muted brass corners and two small top hanging hooks, matching the hero. Parchment inside has THREE empty recessed tall arched registration slots aligned horizontally, equally spaced at x=28%,50%,72%, spanning y=23% to87%. Little faded crown and botanical flourish above. NO rank plaques, numbers, seals or writing, no protruding plaque retaining clips. Board fills x3%-97%, y3%-97%. Slots are quiet slightly darker parchment flat recesses, not holes; only outside board is transparent.",
+      "source_sha256": "1a0224d9af3d39108bbdd2c007dfdc471b198d18fd9e3aa165fb6c046d1f2864",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/register/board.webp",
+        "size": [960, 576],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "4c000b8c8ca24748a1f2bda403e490837927996ab9394476cbcdee384308379b"
+      }
+    },
+    {
+      "file": "register-plaque-12.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["register-storyboard.png"],
+      "reference_role": "Owner-approved composition/material reference only; independently generated standalone layer, no crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Paint matte believable materials with broad value groups and selective detail: cool shadows, aged oak, warm ivory parchment and muted aged brass, small oxblood accents. Avoid orange wash, saturated yellow gold, bloom and glossy surfaces.\nUse case: illustration-story. Standalone production animation layer, NOT a mockup, contact sheet or crop. The attached approved Register storyboard is a composition/material reference only. Generate just the requested isolated object, front-on orthographic view, with REAL transparent RGBA everywhere outside its silhouette, no backdrop/table/drop shadow, UI, title or watermark. Keep entire object visible with narrow transparent padding. One single tall portrait 5:9 ivory parchment rank plaque with shaped shallow arched top and subtle bevel, dark brown engraved number \"12\" in top third, small engraved crown centred below in middle third. Lower quarter blank for a separate seal later. No wax seal, brass hardware, frame, second plaque or other object. Entire plaque x5%-95%, y3%-97%, straight vertical sides; matching the left plaque in approved hero. Number must be exactly 12.",
+      "source_sha256": "7a7398e2eb05ad18e17865c5bc46cee63b97ee3f3a77ea81c810e7e83f5a40fb",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/register/plaque-12.webp",
+        "size": [200, 360],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "515482cb5a4cd82ed09c7ca18d100548b90dbd03a45344d39fc3c7bb2a07fd3d"
+      }
+    },
+    {
+      "file": "register-plaque-11.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["register-storyboard.png"],
+      "reference_role": "Owner-approved composition/material reference only; independently generated standalone layer, no crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Paint matte believable materials with broad value groups and selective detail: cool shadows, aged oak, warm ivory parchment and muted aged brass, small oxblood accents. Avoid orange wash, saturated yellow gold, bloom and glossy surfaces.\nUse case: illustration-story. Standalone production animation layer, NOT a mockup, contact sheet or crop. The attached approved Register storyboard is a composition/material reference only. Generate just the requested isolated object, front-on orthographic view, with REAL transparent RGBA everywhere outside its silhouette, no backdrop/table/drop shadow, UI, title or watermark. Keep entire object visible with narrow transparent padding. One single tall portrait 5:9 ivory parchment rank plaque with shaped shallow arched top and subtle bevel, dark brown engraved number \"11\" in top third, small engraved horse-head emblem centred below in middle third. Lower quarter blank for a separate seal later. No wax seal, brass hardware, frame, second plaque or other object. Entire plaque x5%-95%, y3%-97%, straight vertical sides; matching the middle plaque in approved hero. Number must be exactly 11.",
+      "source_sha256": "252b8c9f3ab71ba569fdb45f2cc801dbb321a0f01d688977cf5af70ae2aec5f9",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/register/plaque-11.webp",
+        "size": [200, 360],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "04aee11d317c4b72ca02d6778115ea5c57cab89123f00cad9ff39443b9149e76"
+      }
+    },
+    {
+      "file": "register-plaque-1.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["register-storyboard.png"],
+      "reference_role": "Owner-approved composition/material reference only; independently generated standalone layer, no crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Paint matte believable materials with broad value groups and selective detail: cool shadows, aged oak, warm ivory parchment and muted aged brass, small oxblood accents. Avoid orange wash, saturated yellow gold, bloom and glossy surfaces.\nUse case: illustration-story. Standalone production animation layer, NOT a mockup, contact sheet or crop. The attached approved Register storyboard is a composition/material reference only. Generate just the requested isolated object, front-on orthographic view, with REAL transparent RGBA everywhere outside its silhouette, no backdrop/table/drop shadow, UI, title or watermark. Keep entire object visible with narrow transparent padding. One single tall portrait 5:9 ivory parchment rank plaque with shaped shallow arched top and subtle bevel, dark brown engraved number \"1\" in top third, small engraved radial star ornament centred below in middle third. Lower quarter blank for a separate seal later. No wax seal, brass hardware, frame, second plaque or other object. Entire plaque x5%-95%, y3%-97%, straight vertical sides; matching the right plaque in approved hero. Number must be exactly 1.",
+      "source_sha256": "50d5d39a1ec97f136abca930f1017aa05bd04962d14438d73f8900ae5d7115f4",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/register/plaque-1.webp",
+        "size": [200, 360],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "2bf51ed2ba92419e9bfc76e5a0a38ce2490cf2f1b2c3d429b09a31c1a41322ce"
+      }
+    },
+    {
+      "file": "register-seal.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["register-storyboard.png"],
+      "reference_role": "Owner-approved composition/material reference only; independently generated standalone layer, no crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Paint matte believable materials with broad value groups and selective detail: cool shadows, aged oak, warm ivory parchment and muted aged brass, small oxblood accents. Avoid orange wash, saturated yellow gold, bloom and glossy surfaces.\nUse case: illustration-story. Standalone production animation layer, NOT a mockup, contact sheet or crop. The attached approved Register storyboard is a composition/material reference only. Generate just the requested isolated object, front-on orthographic view, with REAL transparent RGBA everywhere outside its silhouette, no backdrop/table/drop shadow, UI, title or watermark. Keep entire object visible with narrow transparent padding. One single round oxblood red wax seal with small embossed crown, slightly uneven handmade perimeter, restrained wax highlights. Square canvas, seal occupies central90% of canvas, entire silhouette visible. No parchment, plaque, strings, brass or other object. Match red seals below the rank plaques in approved hero.",
+      "source_sha256": "4a64674ff1db0b9b91f93759ae639b2e916a13c7128f3b8c21254c441ed3b949",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/register/seal.webp",
+        "size": [160, 160],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "d899bcc50b502e9a1ecc3cacd6fe2df795cc1cc3b8305f3fb3364a5a6ebd3287"
+      }
+    },
+    {
+      "file": "big-house-storyboard.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": [],
+      "source_sha256": "a634a9923fdb78e3e35acf819c8beaadfc3efefdf843faba598e4b6efcc885a1",
+      "role": "Owner-approved manor composition reference. Original walking arrows are superseded by the approved stationary-kings choreography; never cropped or imported at runtime."
+    },
+    {
+      "file": "big-house-manor.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["big-house-storyboard.png"],
+      "reference_role": "Manor materials/composition reference; revised choreography keeps kings stationary. Independently generated standalone layer, not a crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Matte painterly medieval materials: cool slate shadows, aged oak, ivory stone, restrained brass and oxblood accents. No orange wash, glossy fantasy effects or modern objects. Use case: illustration-story. One standalone production layer on genuine transparent RGBA, not a crop, mockup or contact sheet. The attached Big House storyboard is ONLY a style/composition reference; the owner revised choreography to stationary kings revealed behind swinging doors, no walking. No title, UI, points, player names, suits, backdrop or watermark. Include entire silhouette with narrow transparent padding. One wide 8:5 grand medieval manor facade, symmetric timber and pale stone wings, low broad silhouette, slate roofs, small ivy accents and shallow stone doorstep. Front-on symmetrical camera. Central arched doorway deliberately LARGE enough for two standing kings: outer opening x32%..68%, apex y35%, arch shoulders y47%, floor y90% of canvas. Opening is an empty dark charcoal interior, no doors, people, crest, light rays or props inside. House occupies x3%..97%, y5%..94%. Leave a small quiet spot above doorway around x50%,y24% for a separate Ace crest. No text/numbers anywhere. No surrounding landscape or rectangular ground plane.",
+      "source_sha256": "b138a87c6d1f9a3777c4da34b2a9042755ad9a95b11be8672b7c3672ac423819",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/big-house/manor.webp",
+        "size": [1024, 640],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "809737b3f832552f86768f99b1f9126779a4aa21bf290f1d860f7633702c62e6"
+      }
+    },
+    {
+      "file": "big-house-door.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["big-house-storyboard.png"],
+      "reference_role": "Manor materials/composition reference; revised choreography keeps kings stationary. Independently generated standalone layer, not a crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Matte painterly medieval materials: cool slate shadows, aged oak, ivory stone, restrained brass and oxblood accents. No orange wash, glossy fantasy effects or modern objects. Use case: illustration-story. One standalone production layer on genuine transparent RGBA, not a crop, mockup or contact sheet. The attached Big House storyboard is ONLY a style/composition reference; the owner revised choreography to stationary kings revealed behind swinging doors, no walking. No title, UI, points, player names, suits, backdrop or watermark. Include entire silhouette with narrow transparent padding. ONE LEFT LEAF of a medieval paired arched oak door, front-on CLOSED position. Tall portrait1:2 canvas. LEFT outer edge is vertical from y26% to96%; the upper silhouette curves from left at x5%,y26% UP to right at x95%,y4%. RIGHT meeting edge is straight vertical from y4% to96%. Bottom straight horizontal. Visible wood panel occupies x5%..95%. Thus this is exactly the LEFT HALF of an arch, not a full arched door. Dark weathered oak vertical planks, two restrained brass hinges near LEFT edge, one small brass ring handle near RIGHT edge at y65%. No stone frame, second leaf, people, light or surround. The same layer will be reflected to form its symmetric right counterpart.",
+      "source_sha256": "41b41e50575841e2db64fee86e031fa2722c47c6d598c624b7fc1958f7e43b4d",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/big-house/door.webp",
+        "size": [320, 640],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "fill",
+        "transparent_padding": false,
+        "trim_empty_margin": true,
+        "trim_threshold": 10,
+        "sha256": "5cee4a3abae0bd334ee9d01a0acc42da253567645a61a2c30debc24d8aed6cd8"
+      }
+    },
+    {
+      "file": "big-house-king-left.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["big-house-storyboard.png"],
+      "reference_role": "Manor materials/composition reference; revised choreography keeps kings stationary. Independently generated standalone layer, not a crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Matte painterly medieval materials: cool slate shadows, aged oak, ivory stone, restrained brass and oxblood accents. No orange wash, glossy fantasy effects or modern objects. Use case: illustration-story. One standalone production layer on genuine transparent RGBA, not a crop, mockup or contact sheet. The attached Big House storyboard is ONLY a style/composition reference; the owner revised choreography to stationary kings revealed behind swinging doors, no walking. No title, UI, points, player names, suits, backdrop or watermark. Include entire silhouette with narrow transparent padding. One full-body crowned medieval king, facing slightly RIGHT toward centre, STANDING STILL with both feet planted, arms relaxed, modest welcoming expression. Left king from storyboard: dark hair and short brown beard, small plain brass crown, ivory and dark brown richly textured tunic, leather belt/boots. NO OUTER CLOAK: cloak will be generated separately and placed behind this figure. Small round clasp engraved exactly \"12\" at collar. Head x50% y9%, shoulders y23%, boots at y95%. Figure fills x18%..82%, y4%..96% in portrait1:2 canvas. No other objects, ground or cast shadow plane. Soft warm doorway illumination with cool shadow side. Entire silhouette isolated.",
+      "source_sha256": "53e242d51d29c70b2fe11d24de7bdb5bc6c38c4df0889c87f55bdfccb1b842b0",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/big-house/king-left.webp",
+        "size": [384, 768],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "153b55e0192acf138164ae493c82efd7c8cd43ab36c34a26050990f820097e21"
+      }
+    },
+    {
+      "file": "big-house-king-right.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["big-house-storyboard.png"],
+      "reference_role": "Manor materials/composition reference; revised choreography keeps kings stationary. Independently generated standalone layer, not a crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Matte painterly medieval materials: cool slate shadows, aged oak, ivory stone, restrained brass and oxblood accents. No orange wash, glossy fantasy effects or modern objects. Use case: illustration-story. One standalone production layer on genuine transparent RGBA, not a crop, mockup or contact sheet. The attached Big House storyboard is ONLY a style/composition reference; the owner revised choreography to stationary kings revealed behind swinging doors, no walking. No title, UI, points, player names, suits, backdrop or watermark. Include entire silhouette with narrow transparent padding. One full-body crowned medieval king, facing slightly LEFT toward centre, STANDING STILL with both feet planted, arms relaxed, modest welcoming expression. Right king from storyboard: gray hair and short gray beard, small plain brass crown, ivory and dark brown richly textured tunic, leather belt/boots. NO OUTER CLOAK: cloak will be generated separately behind this figure. Small round clasp engraved exactly \"12\" at collar. Head x50% y9%, shoulders y23%, boots at y95%. Figure fills x18%..82%, y4%..96% in portrait1:2 canvas. No other objects, ground or cast shadow plane. Soft warm doorway illumination with cool shadow side. Entire silhouette isolated.",
+      "source_sha256": "aaa7b2855cdd6689f34b3aa1dbb5cc4b4410a102bbf75ce5a3d5e1f67cf427ea",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/big-house/king-right.webp",
+        "size": [384, 768],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "6965d8c338b3ec7d3d647a4aa7b9e1465750addd7085bd4b0dc3c6775330f6e1"
+      }
+    },
+    {
+      "file": "big-house-cloak-left.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["big-house-storyboard.png"],
+      "reference_role": "Manor materials/composition reference; revised choreography keeps kings stationary. Independently generated standalone layer, not a crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Matte painterly medieval materials: cool slate shadows, aged oak, ivory stone, restrained brass and oxblood accents. No orange wash, glossy fantasy effects or modern objects. Use case: illustration-story. One standalone production layer on genuine transparent RGBA, not a crop, mockup or contact sheet. The attached Big House storyboard is ONLY a style/composition reference; the owner revised choreography to stationary kings revealed behind swinging doors, no walking. No title, UI, points, player names, suits, backdrop or watermark. Include entire silhouette with narrow transparent padding. ONE stationary king's hanging oxblood wool cloak, EMPTY garment layer with no body/head/arms/legs. Portrait3:5 canvas. Broad simple flowing cape viewed from front at slight angle, top attachment gathers at x65%,y5%, drapes down and outward left to x8%,y93%, right hem x90%,y93%, soft vertical folds, restrained brass embroidered edging. Fits behind a standing king facing slightly right. Narrow upper section, broad hem. Matte painterly fabric, quiet warm highlights and cool folds. No clasp, crown, digits, person or other object.",
+      "source_sha256": "811aa653492b5365328587ef7a1635a5e48e0ec5aa50340b6789c58e0f81b6a4",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/big-house/cloak-left.webp",
+        "size": [384, 640],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "459110cad3cbae4d1387eba69b0fe09e98a68845a5187bd82bc035926023ed61"
+      }
+    },
+    {
+      "file": "big-house-cloak-right.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["big-house-storyboard.png"],
+      "reference_role": "Manor materials/composition reference; revised choreography keeps kings stationary. Independently generated standalone layer, not a crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Matte painterly medieval materials: cool slate shadows, aged oak, ivory stone, restrained brass and oxblood accents. No orange wash, glossy fantasy effects or modern objects. Use case: illustration-story. One standalone production layer on genuine transparent RGBA, not a crop, mockup or contact sheet. The attached Big House storyboard is ONLY a style/composition reference; the owner revised choreography to stationary kings revealed behind swinging doors, no walking. No title, UI, points, player names, suits, backdrop or watermark. Include entire silhouette with narrow transparent padding. ONE stationary king's hanging slate-blue wool cloak, EMPTY garment layer with no body/head/arms/legs. Portrait3:5 canvas. Broad simple flowing cape viewed from front at slight angle, top attachment gathers at x35%,y5%, drapes down and outward right to x92%,y93%, left hem x10%,y93%, soft vertical folds, restrained brass embroidered edging. Fits behind a standing king facing slightly left. Narrow upper section, broad hem. Matte painterly fabric, quiet warm highlights and cool folds. No clasp, crown, digits, person or other object.",
+      "source_sha256": "5d7f77c239e24df92f0b6b994186d96fd765a18b834d50dabb55c5b938b9a040",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/big-house/cloak-right.webp",
+        "size": [384, 640],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "ad25df041d2f204411f88bc0b35f028123dc44e1c2b7c771f7b9dfff9b8726f3"
+      }
+    },
+    {
+      "file": "big-house-crest.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["big-house-storyboard.png"],
+      "reference_role": "Manor materials/composition reference; revised choreography keeps kings stationary. Independently generated standalone layer, not a crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Matte painterly medieval materials: cool slate shadows, aged oak, ivory stone, restrained brass and oxblood accents. No orange wash, glossy fantasy effects or modern objects. Use case: illustration-story. One standalone production layer on genuine transparent RGBA, not a crop, mockup or contact sheet. The attached Big House storyboard is ONLY a style/composition reference; the owner revised choreography to stationary kings revealed behind swinging doors, no walking. No title, UI, points, player names, suits, backdrop or watermark. Include entire silhouette with narrow transparent padding. One carved ivory wood heraldic shield crest, square canvas, modest botanical scroll accents, central engraved clear digit \"1\" with small radial rays to represent the Ace. Match crest above manor door in approved storyboard, but compact and restrained. Entire object within central90% of canvas. No crown, person, building, frame, background or other writing. Soft upper-left illumination, no baked glow or glint because code adds highlight.",
+      "source_sha256": "43c7456068f4eaf42f640a10f737513a7242528aa0b6cadddc53c32c5c3ec4c8",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/big-house/crest.webp",
+        "size": [320, 320],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "7f2c08a66a9312c4509489f9559b649918bc41865b936079c7471dac1c202056"
+      }
+    },
+    {
+      "file": "small-house-storyboard.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "prompt": "Use case: stylized-concept.\nCreate ONE polished landscape 3:2 animation storyboard mockup for SMALL HOUSE in Fall, a painterly medieval Spanish-deck card game. Draft for owner review only; not a production asset.\nRule grounding: Small House is two 11s (knights) plus an Ace (1). Express this as a modest knightly household, distinct from the grand royal manor of Big House.\nTop two thirds: large readable hero of a compact, welcoming single-storey medieval KNIGHTS' LODGE. Low thatched/slate mixed weathered roof, pale stone base and warm oak framing, simple central CLOSED oak door, two generous square shuttered windows one each side, short stone chimney. Clearly a modest small dwelling, not a palace, castle or watchtower. Both window shutters are OPEN in the hero. A stationary helmeted medieval knight is visible from chest upward inside EACH window, resting naturally near the sill, equal depth and size; no crowns, no walking, no horse or other people. Slightly different faces, practical chainmail and restrained leather, each has a small clear \"11\" on a brass collar clasp. One small carved ivory shield above the central door bears digit \"1\" and a radial ornament for the Ace. Thin soft chimney smoke curls upward. Quiet warm light in both windows. Keep the whole low silhouette, two knights, chimney and shallow doorstep visible. A small irregular grass/earth footing may soften into transparency visually over a dark tavern oak table. Avoid surrounding landscape.\nBelow the illustration: live-looking Cinzel REGULAR serif title \"SMALL HOUSE\", with quiet thin flank lines. Top header \"SMALL HOUSE · THE KNIGHTS' LODGE\".\nBottom third: FOUR consistent chronological storyboard thumbnails of the SAME lodge and knights, with thin arrows and captions: \"Arrive\", \"Open shutters\", \"Hold\", \"Close\".\nArrive: cottage settles into view, both window shutters closed, central door stays closed.\nOpen shutters: each window's wooden shutters swing outward to reveal its stationary knight; small curved motion arrows clarify hinge action. Knights do not move or slide out.\nHold: complete hero, two knights visible at their separate windows, warm window glow and softly drifting chimney smoke; SMALL HOUSE below.\nClose: shutters close over the knights, lodge and title begin to fade downward while smoke continues drifting through its final fade. No exiting or walking people.\nStyle: matte hand-painted believable medieval materials and grounded proportions, cool slate shadows, aged oak, ivory stone, restrained brass and muted earthy accents. High-quality game illustration with clear silhouettes at a compact beside-player size. No orange wash, glossy fantasy styling, magical effects, UI panels, actual card faces, suits, points, player names, badges or other Sing treatments. Keep camera, scale and design consistent across all panels. One concept, not several alternatives. This direction should feel smaller and more rustic than a royal manor, with windows and chimney providing its own motion character.",
+      "references": [],
+      "source_sha256": "36df41def0fba51390e4649b310e6c95655106aa6a9ec3877a68008d0c75d4a5",
+      "role": "Owner-approved Small House composition and choreography reference; never cropped or imported at runtime."
+    },
+    {
+      "file": "small-house-lodge.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["small-house-storyboard.png"],
+      "reference_role": "Owner-approved knight-lodge materials/composition reference; independently generated standalone layer, not a crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Matte painterly believable materials, cool slate shadows, aged oak, ivory stone, restrained brass and earthy accents, no scene-wide orange wash, bloom or glossy fantasy styling. Use case: illustration-story. ONE independent production animation layer, NOT a mockup, contact sheet, atlas or crop. The attached approved Small House storyboard is ONLY a composition/material reference. Genuine transparent RGBA outside the requested object; no table/background rectangle, title, player names, points, card suits, UI or watermark. Include entire silhouette with transparent padding. One wide 8:5 compact single-storey medieval KNIGHTS' LODGE facade from the reference. Low weathered slate-and-thatch roof, pale stone base and warm oak framing, simple central CLOSED oak door. Two generous square window openings, centred x28% and72%, spanning approximately x16%..40% and60%..84%, y40%..72%. Window interiors empty dark charcoal, NO PEOPLE or shutters, because they are separate layers. Complete timber window frames and sills, no shutters baked open or closed anywhere. Short stone chimney near x83%, opening around y10%; NO smoke. Carved ivory shield with exactly \"1\" and small radial rays above central door, matching reference. House occupies x3%..97%, y5%..94%, include shallow doorstep and a small soft irregular grass footing, no landscape or other objects. Front-on near-symmetric view, welcoming modest dwelling, not a palace/manor or tower. No lanterns or window glow baked into empty windows.",
+      "source_sha256": "e738b2b18b375677e4d372c90467b62ae65bcecd76004ac02537ff4f735088f0",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/small-house/lodge.webp",
+        "size": [1024, 640],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "d46f92d4a6a92864ad11dea348469e2aaec0de1cac427d6719f57dab82e576e2"
+      }
+    },
+    {
+      "file": "small-house-shutter.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["small-house-storyboard.png"],
+      "reference_role": "Owner-approved knight-lodge materials/composition reference; independently generated standalone layer, not a crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Matte painterly believable materials, cool slate shadows, aged oak, ivory stone, restrained brass and earthy accents, no scene-wide orange wash, bloom or glossy fantasy styling. Use case: illustration-story. ONE independent production animation layer, NOT a mockup, contact sheet, atlas or crop. The attached approved Small House storyboard is ONLY a composition/material reference. Genuine transparent RGBA outside the requested object; no table/background rectangle, title, player names, points, card suits, UI or watermark. Include entire silhouette with transparent padding. One LEFT LEAF of a simple medieval wooden window shutter in CLOSED front-on position. Tall portrait1:2 canvas; perfectly rectangular oak panel with straight top/bottom edges and all four corners visible, silhouette x5%..95%, y3%..97%. Warm aged oak vertical planks, two dark iron horizontal strap hinges attached at LEFT edge near y25% and75%. No frame, wall, window, people or background, no handle or rounded/arched top. Match rustic Small House shutters in reference. Single leaf will be reflected for the right leaf of each window.",
+      "source_sha256": "f75c61074dad899d53ac99532476bc3f685e74fd78fd9099fec6bed95ed334e8",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/small-house/shutter.webp",
+        "size": [256, 512],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "fill",
+        "transparent_padding": false,
+        "trim_empty_margin": true,
+        "trim_threshold": 10,
+        "sha256": "0d379dd0c78b372c14da8b992a48a1d1abfd37849095e9bc80bd1d91e44fc27b"
+      }
+    },
+    {
+      "file": "small-house-knight-left.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["small-house-storyboard.png"],
+      "reference_role": "Owner-approved knight-lodge materials/composition reference; independently generated standalone layer, not a crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Matte painterly believable materials, cool slate shadows, aged oak, ivory stone, restrained brass and earthy accents, no scene-wide orange wash, bloom or glossy fantasy styling. Use case: illustration-story. ONE independent production animation layer, NOT a mockup, contact sheet, atlas or crop. The attached approved Small House storyboard is ONLY a composition/material reference. Genuine transparent RGBA outside the requested object; no table/background rectangle, title, player names, points, card suits, UI or watermark. Include entire silhouette with transparent padding. One medieval knight visible from lower chest to helmet top, square1:1 canvas. Stocky bearded man in practical conical steel helmet, chainmail and brown leather shoulder armour, calm welcoming expression, facing slightly RIGHT. Both forearms rest quietly near the bottom edge as if leaning on an unseen window sill. Small brass collar clasp engraved exactly \"11\". Helmet safely inside top5%, shoulder edges inside x5%..95%, lower torso ends y96%. Standing still, no gesture or walking. No window, sill, wall, lantern, cloak, crown, background or other figure. Soft warm upper-left light and cool shadow side. Entire half-body silhouette isolated.",
+      "source_sha256": "160ea469208f1adeff6f569eb583d7f562e0c319225456ebea8a58048563d66f",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/small-house/knight-left.webp",
+        "size": [512, 512],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "311509ff211770a77af78450a17b37d697ce11e0f85d5a8c375c45222260e4d1"
+      }
+    },
+    {
+      "file": "small-house-knight-right.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["small-house-storyboard.png"],
+      "reference_role": "Owner-approved knight-lodge materials/composition reference; independently generated standalone layer, not a crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Matte painterly believable materials, cool slate shadows, aged oak, ivory stone, restrained brass and earthy accents, no scene-wide orange wash, bloom or glossy fantasy styling. Use case: illustration-story. ONE independent production animation layer, NOT a mockup, contact sheet, atlas or crop. The attached approved Small House storyboard is ONLY a composition/material reference. Genuine transparent RGBA outside the requested object; no table/background rectangle, title, player names, points, card suits, UI or watermark. Include entire silhouette with transparent padding. One medieval knight visible from lower chest to helmet top, square1:1 canvas. Clean-shaven man in practical conical steel helmet, chainmail and brown leather shoulder armour, calm welcoming expression, facing slightly LEFT. Both forearms rest quietly near the bottom edge as if leaning on an unseen window sill. Small brass collar clasp engraved exactly \"11\". Helmet safely inside top5%, shoulder edges inside x5%..95%, lower torso ends y96%. Standing still, no gesture or walking. No window, sill, wall, lantern, cloak, crown, background or other figure. Soft warm upper-left light and cool shadow side. Entire half-body silhouette isolated.",
+      "source_sha256": "2a7870fc8b840474e5ee4a2a8142882b00d4e795a3a331f3256603a04cf36e49",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/small-house/knight-right.webp",
+        "size": [512, 512],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "63543be5278e8197b9b7bbec917983ea99c9dcfc1d55b18b167d22d49f1a50a2"
+      }
+    },
+    {
+      "file": "small-house-smoke.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["small-house-storyboard.png"],
+      "reference_role": "Owner-approved knight-lodge materials/composition reference; independently generated standalone layer, not a crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Matte painterly believable materials, cool slate shadows, aged oak, ivory stone, restrained brass and earthy accents, no scene-wide orange wash, bloom or glossy fantasy styling. Use case: illustration-story. ONE independent production animation layer, NOT a mockup, contact sheet, atlas or crop. The attached approved Small House storyboard is ONLY a composition/material reference. Genuine transparent RGBA outside the requested object; no table/background rectangle, title, player names, points, card suits, UI or watermark. Include entire silhouette with transparent padding. One thin gently curling CHIMNEY SMOKE wisp isolated on actual transparency, portrait1:2 canvas. Soft pale warm grey and ivory, wispy layered S-shaped curls rising upward from a narrow base at x40%,y96% toward an airy diffuse curl at x58%,y15%. Fine translucent natural smoke, lightweight, no heavy white fog mass, dramatic storm, sparkles or glow. Fade smoothly to completely transparent around all edges. No chimney, fire, building, sky, ground or other object. Match quiet drifting cottage smoke in reference. No dark rectangle or shadow backing.",
+      "source_sha256": "4c3869945b2d1fe87be724e54c6490989ae5f852ccdef2052995e3919b5b83ec",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/small-house/smoke.webp",
+        "size": [256, 512],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "2f41f1d441fcaeb97f46fab45d1df7e59fef94032819b82eaa41a5aa41070164"
+      }
+    },
+    {
+      "file": "small-house-interior.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["small-house-storyboard.png"],
+      "reference_role": "Warm tavern interiors behind the knights in the approved storyboard only. Independently generated standalone image; not a crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Matte painterly medieval materials: aged oak, ivory plaster and stone, cool shadows, restrained warm lantern light near its source, no glossy fantasy styling or orange wash.\nUse case: illustration-story. ONE standalone production BACKGROUND LAYER for the SMALL HOUSE window interiors. The attached approved storyboard is a reference for the warm tavern rooms behind the knights ONLY, not a crop target.\nGenerate a square 1:1, intended 512×512, full-bleed interior view as seen through a small medieval tavern window: dark oak ceiling beams receding into a cozy shallow room, warm plaster/stone back wall, a small hanging iron-and-brass lantern with amber flame glow clearly visible near the LEFT quarter, simple wooden shelf and another tiny warm candle far to the RIGHT. Room detail restrained and a little soft so foreground knights remain readable. Strong but quiet sense of interior depth, illuminated brown/amber walls rather than black emptiness. Keep central half calm behind a separate chest-up knight figure. The entire square is filled by the room; NO alpha, black letterbox, exterior building, window frame, shutter, knight, person, table in foreground, card, text, digit, title, UI or watermark. No modern electric bulbs or fixtures, no magical light beams. Do not copy the full storyboard or embed another image. This is a new independent runtime illustration, NOT a mockup, contact sheet or crop.",
+      "source_sha256": "df6f0f882f1dc661dc8950b82b93b7604ff1ae679111bc3a28c3c348734c7065",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/small-house/interior.webp",
+        "size": [512, 512],
+        "format": "webp",
+        "quality": 88,
+        "fit": "contain",
+        "transparent_padding": false,
+        "trim_empty_margin": false,
+        "sha256": "76f7e48f264b6ae7cd5d492490afe99a385d7e8f8133789095b2713589bd2e67"
+      }
+    },
+    {
+      "file": "three-kind-counters-storyboard.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "prompt": "Use case: stylized-concept.\nCreate ONE polished landscape 3:2 storyboard mockup for ONLY the FIVE-POINT THREE OF A KIND declaration in Fall, a painterly medieval Spanish-deck card game. Preview for owner approval, not a runtime asset.\nThe owner already approved a grand heraldic-shields/standards/laurel design for the MATCH-WINNING variation. This normal five-point variation MUST have a completely different subject, silhouette and motion, not a reduced copy of that design. Do not depict shields, banners, wreaths, laurels, crowns or heraldry.\nNEW CONCEPT: \"Three matching tavern counters\". Three identical chunky hand-carved dark oak gaming counters, round wooden disks with shallow bevelled edges, slightly irregular handcrafted texture, fine worn brass rings around their rims, and the SAME simple carved interlocking-knot mark in each face. No oak-leaf emblem. No digits, pips, card suits, actual cards or score symbols. These are illustrated game counters, not UI buttons or seals. Their identical appearance expresses matching rank without revealing actual player cards. Tactile playful low-key tavern-table moment rather than a victory emblem.\nTop two thirds: large beautiful hero composition, three equally sized counters settled in a clean horizontal row on a dark oak table, viewed in shallow three-quarter perspective so their thick rims and softly lit carved faces are readable. Small restrained contact shadows and a faint trail of table dust. Keep the disk faces upright toward the viewer enough to read matching knot marks. Same design and visible size for all three; no central elevated hero counter, no fan-shaped heraldic grouping. Calm cool shadows, warm wood, quiet muted brass highlights. Plenty of space around the three small objects. Live-looking Cinzel REGULAR serif title \"THREE OF A KIND\" below, two lines if needed. No points badge. Review-only top heading \"FIVE-POINT VALUE · THE TAVERN COUNTERS\".\nBottom third: FOUR consistent chronological storyboard thumbnails of the SAME objects with thin arrows and captions: \"Roll in\", \"Settle\", \"Hold\", \"Gather\".\nRoll in: three wooden counters enter across the table from different nearby directions, each briefly tilted on its thick edge; tiny curved arrows explain a gentle short spin, not flying coins.\nSettle: counters rock once and settle face-up into their neat row, with subtle dust at contact.\nHold: matching knot faces clear, title THREE OF A KIND below, no glow beams or grand celebration.\nGather: counters slide inward into a small tidy overlapping stack, then fade downward together; small inward arrows.\nStyle: refined matte hand-painted medieval game illustration, believable oak grain and aged brass, broad value groups with selective detail. Avoid gold wash, cartoon, glossy casino chips, plastic, modern printed tokens, wax seals, parchment, buildings, characters, fireworks, magic, UI frames or other Sing treatments. Not a contact sheet of alternative concepts: one five-point design and its sequence only. No player name, readable numbers, value badge, scoreboard or actual award. Consistent camera, scale and materials in every frame.",
+      "references": [],
+      "source_sha256": "fc3b8be89a9e74b3bf0697fc03795a13e9c815f441d3e5f2445612cb1d1863ea",
+      "role": "Owner-approved five-point counter composition/choreography reference only; never cropped or imported at runtime."
+    },
+    {
+      "file": "three-kind-counter.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["three-kind-counters-storyboard.png"],
+      "reference_role": "Approved counter composition/materials only. Independent standalone layer.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Matte painterly believable materials: cool shadows, aged oak, ivory, restrained aged brass and muted oxblood accents, no orange wash or glossy fantasy styling. Use case: illustration-story. ONE standalone production animation layer, NOT a mockup, contact sheet, atlas or crop. The attached approved storyboard is a style/composition reference ONLY. Genuine transparent RGBA outside the requested object; include entire silhouette with narrow transparent padding. No table/backdrop, title, caption, points, player name, card ranks, suits, UI or watermark. Only ONE thick round hand-carved dark oak gaming counter with worn thin brass ring around its rim and a simple carved interlocking-knot mark on its face. Square1:1 canvas. Match one counter from the hero: shallow three-quarter view with face nearly round but slightly foreshortened, thick wooden lower edge visible, soft upper-left light. Counter occupies central85% of canvas, isolated fully on alpha, no cast shadow plane or dust. No second counter, heraldic shield, leaf emblem, wax seal, lettering or digits. Single complete object will be reused three times and animated rolling/settling in code.",
+      "source_sha256": "546aae3c83772a84409bca78c463c530f71fbbbe261fc6c3b713d027445f1974",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/three-of-a-kind/counter.webp",
+        "size": [512, 512],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "99e7dccec9c73c6bdfeee8a00d71ad137cfd348affa9bc21951f61fd79de6668"
+      }
+    },
+    {
+      "file": "three-kind-shield.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["../../artwork-provenance/three-kind-match-source-storyboard.png"],
+      "reference_role": "Approved RIGHT match-winning column only, not the rejected left treatment. Independent standalone layer, not a crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Matte painterly believable materials: cool shadows, aged oak, ivory, restrained aged brass and muted oxblood accents, no orange wash or glossy fantasy styling. Use case: illustration-story. ONE standalone production animation layer, NOT a mockup, contact sheet, atlas or crop. The attached approved storyboard is a style/composition reference ONLY. Genuine transparent RGBA outside the requested object; include entire silhouette with narrow transparent padding. No table/backdrop, title, caption, points, player name, card ranks, suits, UI or watermark. Use ONLY the RIGHT column's approved match-winning treatment as reference. Only ONE upright medieval kite shield, viewed straight-on, portrait3:4 canvas. Oxblood worn leather/enamel face over dark oak, restrained aged brass rim with small rivets, same neutral embossed oak-leaf sprig crest as hero. Nearly symmetric curved top and pointed lower tip. Entire shield x8%..92%, y5%..95%. No angle/tilt baked in, second shield, glint, glow, banner, laurel, pole, caption, digits or card suits. One complete isolated shield will be reused three times in a shallow fan.",
+      "source_sha256": "5adc5ccc6c62feef3480f399ee56c768703b276691e55670a2357d4f840da202",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/three-of-a-kind/shield.webp",
+        "size": [384, 512],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "6df025f1af5597b45b28949015d806369256862b528e951bcdcd620eefb27ae8"
+      }
+    },
+    {
+      "file": "three-kind-standard.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["../../artwork-provenance/three-kind-match-source-storyboard.png"],
+      "reference_role": "Approved RIGHT match-winning column only, not the rejected left treatment. Independent standalone layer, not a crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Matte painterly believable materials: cool shadows, aged oak, ivory, restrained aged brass and muted oxblood accents, no orange wash or glossy fantasy styling. Use case: illustration-story. ONE standalone production animation layer, NOT a mockup, contact sheet, atlas or crop. The attached approved storyboard is a style/composition reference ONLY. Genuine transparent RGBA outside the requested object; include entire silhouette with narrow transparent padding. No table/backdrop, title, caption, points, player name, card ranks, suits, UI or watermark. Use ONLY the RIGHT column's approved match-winning treatment as reference. Only ONE long hanging deep oxblood cloth standard/banner, portrait3:5 canvas, near straight-on. Full width top seam x10%..90% at y5%, long soft vertical folds down to a shallow pointed trailing hem around y94%; tiny plain hanging loops along top are allowed. Plain unmarked cloth, aged brass stitching at edges, restrained matte highlights. No pole or rod, shields, leaf crest, laurel, stone, words or scenery. Fully isolated alpha. It will hang below a separately generated horizontal pole and gently stir in code.",
+      "source_sha256": "1dab22f3c0cd619023be14fdfa2e82359d3fc5c197454b1701a91797886d29fd",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/three-of-a-kind/standard.webp",
+        "size": [384, 640],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "fill",
+        "transparent_padding": false,
+        "trim_empty_margin": true,
+        "sha256": "9ccff297ac5b61aad4c14a2fa000d42b2931c97c9515d3abf74db710e3b0125f",
+        "trim_threshold": 10
+      },
+      "refinements": [
+        {
+          "method": "recorded",
+          "provider": "OpenAI image_gen (built-in)",
+          "model": "Not exposed by the tool",
+          "generated_on": "2026-11-30",
+          "references": ["../../artwork-provenance/three-kind-standard-pre-clean.png"],
+          "prompt": "Edit this SINGLE standalone cloth standard layer for Fall. Preserve the exact existing oxblood banner, its full shape, hanging loops, folds, brass edge stitching, color, size, camera and placement. Remove ONLY the entire brown/black blurry background haze and cast-shadow surround outside the cloth silhouette. Every pixel outside the actual cloth and loops must be genuine fully transparent alpha; no soft brown halo or rectangle whatsoever. Do not remove any cloth, crop the object or introduce new objects, lighting, text or markings. The banner edges should remain clean and naturally antialiased against transparency. This is a production transparent cutout, not a mockup.",
+          "source_sha256": "bc4e439ef0d235304ce96dbdbe65a74cd32869b923e8e5ab1e4599f2cb55cdfa",
+          "output_sha256": "1dab22f3c0cd619023be14fdfa2e82359d3fc5c197454b1701a91797886d29fd"
+        }
+      ]
+    },
+    {
+      "file": "three-kind-pole.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["../../artwork-provenance/three-kind-match-source-storyboard.png"],
+      "reference_role": "Approved RIGHT match-winning column only, not the rejected left treatment. Independent standalone layer, not a crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Matte painterly believable materials: cool shadows, aged oak, ivory, restrained aged brass and muted oxblood accents, no orange wash or glossy fantasy styling. Use case: illustration-story. ONE standalone production animation layer, NOT a mockup, contact sheet, atlas or crop. The attached approved storyboard is a style/composition reference ONLY. Genuine transparent RGBA outside the requested object; include entire silhouette with narrow transparent padding. No table/backdrop, title, caption, points, player name, card ranks, suits, UI or watermark. Use ONLY the RIGHT column's approved match-winning treatment as reference. Only ONE horizontal dark oak standard pole with small aged-brass spearhead finials at BOTH ends. Very wide shallow 6.4:1 canvas. Perfectly horizontal front-on rod, central90% of canvas with transparent margins. No cloth, banner, ribbons, shield, wreath, glow, text or other object. Standalone complete horizontal pole, matching the banner rods in right hero.",
+      "source_sha256": "e342b6a8e6f92515ad5ccc9a13d051bb0acc061c40ab0090486fdaf5ff7717c7",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/three-of-a-kind/pole.webp",
+        "size": [512, 80],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": true,
+        "trim_threshold": 10,
+        "sha256": "384b5168cebc97dd2832029fe2580b3fe1703692d27a881ee4e9aafc99b477d7"
+      }
+    },
+    {
+      "file": "three-kind-laurel.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["../../artwork-provenance/three-kind-match-source-storyboard.png"],
+      "reference_role": "Approved RIGHT match-winning column only, not the rejected left treatment. Independent standalone layer, not a crop.",
+      "prompt": "Create an image for Fall, a medieval Spanish-deck card game. Matte painterly believable materials: cool shadows, aged oak, ivory, restrained aged brass and muted oxblood accents, no orange wash or glossy fantasy styling. Use case: illustration-story. ONE standalone production animation layer, NOT a mockup, contact sheet, atlas or crop. The attached approved storyboard is a style/composition reference ONLY. Genuine transparent RGBA outside the requested object; include entire silhouette with narrow transparent padding. No table/backdrop, title, caption, points, player name, card ranks, suits, UI or watermark. Use ONLY the RIGHT column's approved match-winning treatment as reference. Only ONE LEFT HALF of a substantial aged-brass LAUREL wreath, portrait1:2 canvas. Curved botanical branch starts at x88%,y94% bottom-right and bows left toward x15%,y62%, ending at x28%,y6% near top-left. Many layered pointed laurel leaves, broad natural tapered silhouette, restrained matte brass highlights and cool crevice shadows, not glossy saturated gold. This is the LEFT branch only, open space on its right for the three shields; one complete isolated branch, no right branch, full wreath, ribbon, crown, shield, cloth, text or background. Will be mirrored in code for right half.",
+      "source_sha256": "9eafdd374cfcee3ba6ccbf804c7f26621e510829186b07d0defb6c67f140992e",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/three-of-a-kind/laurel.webp",
+        "size": [384, 768],
+        "format": "webp",
+        "quality": 88,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "9010bac398435254230e82974eb52461d9c084dfe4942dd8eeaf612aadf0f729"
+      }
+    },
+    {
+      "file": "three-kind-counter-top.png",
+      "method": "recorded",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "references": ["three-kind-counter.png"],
+      "reference_role": "Original approved counter material/knot reference only; independently generated orthographic top texture for physical 3D cylinder, not a crop.",
+      "prompt": "Create ONE standalone production top-face texture for a 3D wooden gaming counter in Fall. The attached counter is a material and carved-knot identity reference ONLY. Reconstruct the SAME dark aged oak face, fine restrained brass perimeter ring and carved interlocking-knot mark viewed EXACTLY straight down / orthographic top view, perfectly circular, centered in a square 1:1 canvas intended 512×512. The disk face occupies x3%..97%, y3%..97%; actual fully transparent RGBA outside the circle. No perspective foreshortening, thickness, side wall, tabletop, cast shadow, halo or other object. Preserve believable matte painterly wood grain and shallow carved knot; gentle neutral illumination suitable for additional real-time lighting. No text, numbers, pips, card suits, UI or watermark. This is a new independent runtime texture, not a crop from a mockup. The texture will be mapped onto a physical 3D cylinder so it can visibly tumble, roll, land and stack.",
+      "source_sha256": "3c5d577587f9cf614833626dec81228f86e506883c025a633f1428899718b2af",
+      "runtime_export": {
+        "file": "../../../src/assets/sings-celebration/three-of-a-kind/counter-top.webp",
+        "size": [512, 512],
+        "format": "webp",
+        "quality": 90,
+        "alpha_quality": 100,
+        "fit": "contain",
+        "transparent_padding": true,
+        "trim_empty_margin": false,
+        "sha256": "6d35223cef6881311887ef0901e9ef2df0f2fc1ad0c793dc048ac8489d848688"
+      }
+    }
+  ],
+  "presentation_refinements": [
+    {
+      "date": "2026-11-30",
+      "reason": "Owner review: paper appeared below the descending roller; right figure was not seated naturally inside the painting.",
+      "changes": "No regenerated assets. A single GSAP-controlled roller offset drives both roller positions and a paper-height-corrected aperture. The right figure uses the same bounded layer as the left, with an inner-image eye-line adjustment; both figures receive a shared lower gradient mask to blend into the parchment."
+    },
+    {
+      "date": "2026-11-30",
+      "reason": "Owner review: the right companion appeared closer to the viewer than the left.",
+      "changes": "Runtime composition only: scale the right inner image to 88% around its lower origin and translate it upward 1% of its layer, matching head/shoulder size and eye line. Keep both entrance layers and their shared lower blend. Generated masters and exported artwork are unchanged."
+    },
+    {
+      "date": "2026-11-30",
+      "reason": "Owner review: reflect the left character placement onto the right and keep the characters present during roll-up.",
+      "changes": "Both entrance containers now mirror one another. Normalize the right source image to the reflected left eye line and shoulder-clasp height using upper-left-origin 90% scale, +1.5% horizontal and +6.5% vertical translation, superseding the prior 88% bottom-origin adjustment. Remove the pre-close character/title opacity fade: the paper aperture and rollers conceal them while closing. Existing generated assets and exports are unchanged."
+    },
+    {
+      "date": "2026-11-30",
+      "reason": "Owner likes the Patrol artwork but requested a fluid steady passing pace, slower legs and the name rising from below instead of fast entry/slow centre/fast exit.",
+      "changes": "Existing artwork is unchanged. Replace the three traversal segments with one six-second linear crossing, slow half-steps to 0.5 seconds with an 18-degree swing, retime body/cloth/dust, and raise the Patrol title 80% of its height over 0.8 seconds within a clipped area. The path finishes after the guards pass; total duration is 6.4 seconds. Reduced motion remains a static 2.5-second presentation."
+    },
+    {
+      "date": "2026-11-30",
+      "reason": "Owner likes the steady pass and requested the title/floor fade to follow the departing guard artwork.",
+      "changes": "No new or edited images. A single GSAP-controlled --patrol-pass coordinate drives guard translation and a shared soft left-to-right title/path mask, feathered behind the rear guard. Remove the uniform opacity fades and title exit translation; retain constant passing speed, 6.4-second duration, slower steps, rising title entrance and static reduced-motion presentation. Continue offscreen until the soft mask has cleared the vignette."
+    },
+    {
+      "date": "2026-11-30",
+      "reason": "Owner review: fog stopped moving before its final opacity fade completed.",
+      "changes": "No image changes. Continue both mist layers’ linear drift and expansion through the 6.5-second endpoint instead of stopping at 5.5 seconds, preserving their original movement/scale rates. Initialize their transforms independently from staggered opacity entry. Total duration, exit fade, other motion and static reduced-motion presentation are unchanged."
+    },
+    {
+      "date": "2026-11-30",
+      "reason": "Owner review: align all three rank plaques to the illustrated board slots and make the background descend while fading out instead of lifting.",
+      "changes": "No generated image changes. RegisterBoard measures individual slot interiors in the 960×576 board and normalizes each plaque using its own visible-alpha bounds in the 200×360 export, eliminating unequal transparent padding. Each slot clips its own sliding plaque. After sealed withdrawal, the board translates downward 15% while fading over 0.6 seconds, keeping the 5.8-second endpoint and static reduced-motion alternative."
+    },
+    {
+      "date": "2026-11-30",
+      "reason": "Owner requested a neater fit after the first Register placement correction.",
+      "changes": "Runtime composition only. Inspect the illustrated recess shadows and a 3× browser capture. Fit visible plaque silhouettes to board-pixel rectangles (198,160,157,311), (402,160,156,311), and (606,160,157,311) on the 960×576 board. This slightly narrows and recenters each plaque, with a shared baseline and a consistent inset around recess edges. Preserve individual alpha normalization, independent slot clipping and the downward fade exit. No image changes."
+    },
+    {
+      "date": "2026-11-30",
+      "reason": "Owner approved Big House manor but requested an approach without walking the kings.",
+      "changes": "Generate separate stationary royal figures and cloth layers; opening doors reveal their planted poses. Animate only hinged doors, cloth, warm light and Ace crest highlight, with the live title below. Close doors over the still-visible kings before a downward manor fade. Keep a static reduced-motion option."
+    },
+    {
+      "date": "2026-11-30",
+      "reason": "Small House initial runtime composition and smoke continuity verification.",
+      "changes": "Measure the painted window openings on the independent lodge export; use separate masked knight/light interiors with four normalized shutter leaves swinging outward. Keep the central illustrated door closed. Position the lodge above its live title. Anchor both smoke layers at the chimney mouth and animate upward scaling and sideways skew around the bottom origin through the full 6.9-second exit, avoiding a detached base or a frozen late fade. No image edits."
+    },
+    {
+      "date": "2026-11-30",
+      "reason": "Owner review: smoke floated above the retreating house; restore the warm tavern-room detail behind the knights from the approved mockup.",
+      "changes": "Generate one standalone square tavern interior with timber beams, lit hanging lantern, shelf and distant candle; reuse behind both stationary knights inside the existing window masks. Replace the flat dark window background. Place lodge and smoke under one GSAP-translated parent, expressing smoke anchoring in lodge coordinates. Synchronize lodge and smoke fade completion at 6.9 seconds. Independent smoke growth/lean continues through full transparency, with static reduced motion retained."
+    },
+    {
+      "date": "2026-11-30",
+      "reason": "Owner requested convincing Drop chip-like counter physics, clear laurels, brighter shield borders and one stationary fade for the complete match-value crest.",
+      "changes": "Reuse Drop chip Rapier settings in a match-owned adapter; sample real cylinder drops with contact-triggered procedural clacks and play through one GSAP clock in a lazy R3F canvas. Independently generate an orthographic counter top; keep original raster for reduced motion and renderer fallback. Align the row, lift and drop separate counters into a nonintersecting three-high stack, then slide the stack away. Move laurels behind shield faces and add repeated masked border/laurel shines. Replace folding/downward heraldic exit with one parent opacity fade; keep cloth moving through transparency. No gameplay award or winner-screen integration change."
+    },
+    {
+      "date": "2026-12-01",
+      "reason": "Owner clarified that the approved five-point storyboard uses rolling entries rather than Drop chip falling choreography, reported canvas clipping and requested a downward gathered-pile exit.",
+      "changes": "No image changes. Start three grounded cylinders on their rims from upper-left/right positions with diagonal linear travel and angular velocity matched to speed/radius. Retain Rapier gravity, friction, restitution and damping for tipping/settling. Trigger procedural clacks from contact-force peaks because rolling remains in continuous table contact. Preserve row/hold and exact nonintersecting three-high stack. Move the entire pile down the table during a shared opacity fade. Expand WebGL canvas to the full 4:3 stage and frame camera with clearance around complete rolling, stacking and exit paths. Regression projection checks cover full counter bounding spheres throughout playback at compact and maximum sizes."
+    },
+    {
+      "date": "2026-12-01",
+      "reason": "Owner clarified one counter from each of left, right and top, visibly flipping while rolling on coordinated paths; gather must be a triangular two-below/one-above pile, not a vertical stack.",
+      "changes": "No image changes. Framework-independent sampleCounterEntry coordinates three routes, horizontal travel, turnover and local face rotation, reaching the row together at 1.9 seconds. Kinematic Rapier bodies follow those paths, then become dynamic for physical settling and contact clacks. After the row hold, move outer counters to two lower neighbors; lift the middle counter, offset it backward on the table and land it above/between them. Maintain nonintersecting geometry and exit the full triangle downward together. Preserve full-stage padded camera, static fallback, sound settings and lifecycle cleanup. Supersedes free-simulation entry paths and the vertical three-high gather."
+    },
+    {
+      "date": "2026-12-01",
+      "reason": "Owner rejected end-over-end turnover during entry: discs must remain upright while rolling and spinning their upright plane, then fall. Upper gathered counter appeared too far back instead of directly centered over the lower pair.",
+      "changes": "No image changes. Compose world-up yaw, upright lean and local axle rotation while following the left/top/right routes. Hold the disc normal nearly horizontal for the first 65% of travel, combining rim rotation with a full turn of its upright plane; add slight lean oscillation before a late tip onto a face and physical Rapier settling. Never turn the face downward during the upright phase. Set the gathered upper counter to the exact table depth of the lower pair, x at their midpoint and y one thickness higher, removing the backward offset. Preserve shared downward exit. Review the complete real-browser sequence frame by frame and check changing face/edge orientation, late fall and centered-pile depth."
+    },
+    {
+      "date": "2026-12-01",
+      "reason": "Owner approved all seven Sing families and authorized live-match declarations and end-of-deal award integration.",
+      "changes": "No image changes or new generation. Share runtime scene registry/audio between previews and routed local match. Show only the Sing name beside active portrait/nameplate on explicit yes declaration; retain original hands privately. After all hands empty, resolve through shared domain rules and reveal actual winner/team, original Spanish cards and points using shared cards/badges/frame. Group matching revealed ranks without changing the original award data. Gate next deal/count/result behind the existing points queue. The winning Three of a Kind live result gives its parent exit ownership so art and revealed details fade together in place. Add bounded art/renderer fallback, duplicate-event suppression, snapshot baseline behavior, cleanup and resize measurement. Record server DTO/sequence/redaction/reconnect contract for #129; connected transport remains future work."
+    },
+    {
+      "date": "2026-12-01",
+      "reason": "Owner removed the detailed end-of-deal explanatory panel and asked that a player see other players' Sing animations but never their own.",
+      "changes": "No image changes. Remove the result card/winner/points/mandatory breakdown and its extra fade/helper. Center the standalone approved winning Sing art before the existing points handoff. Skip rendering/preload/audio for both own declarations and own resolved-Sing events, consume the event locally and complete immediately; preserve the shared authority event and scoring so other players still see it. Use the client viewer identity rather than suppressing the broadcast. Keep approved artist exits, including the complete stationary Three of a Kind fade, and the separate Victory/Defeat result screen. Add own/opponent winning-seat fixtures for preview/review."
+    },
+    {
+      "date": "2026-12-02",
+      "reason": "Owner requested no winning-Sing illustration replay at deal end: just award the strongest declared hand its points.",
+      "changes": "No image changes. Play approved Sing illustrations only for opponents' declarations on their turns. Publish end-of-deal resolution metadata on the plain score-handoff frame rather than as an animation motion; hand the resolved award straight to the existing points queue. Consume legacy result-motion deliveries immediately without rendering/preload/audio. Preserve scoring, winner selection, deferred configured wins, points-before-next-deal/count/result gates and the separate Victory/Defeat screen."
+    },
+    {
+      "date": "2026-12-02",
+      "status": "Implemented for owner review; no new generation",
+      "request": "Explicit Sing-family selection with related icons; incorrect claims cost one point; bots declare correctly.",
+      "implementation": "Reuse full existing standalone companion, guard-leader, tower, board, manor, lodge and counter WebP layers as decorative choice thumbnails without crops. No preselection or private-hand suggestion. Pair is one family. Confirming a wrong family consumes one attempt and deducts one point immediately, including below zero/shared team scores; no false illustration or later Sing award. Valid claims settle at empty hands with no replay.",
+      "references": [
+        "../../../src/modules/match/ui/components/flow/sings/SingChoiceArtwork.tsx",
+        "../../../src/domain/services/singDeclarations.ts"
+      ],
+      "verification": "669 tests; 27 browser scenarios across three formats/ten landscape sizes; formatting/lint and production build/license checks pass."
+    },
+    {
+      "date": "2026-12-02",
+      "status": "Mobile layout refinement approved by the owner on 2026-12-02; no new generation",
+      "request": "Compact iOS Sing choices into one row and reduce mobile declaration illustration size.",
+      "implementation": "Seven compact columns, narrower phone panel, contained thumbnails and wrapped labels with minimum 44px touch targets. Shared seat-relative placement scales every family and both Three of a Kind values to 78% on boards narrower than 1024 CSS pixels. Desktop scene sizes and artwork exports are unchanged.",
+      "references": [
+        "../../../src/modules/match/application/singPlacement.ts",
+        "../../../src/modules/match/ui/components/flow/sings/SingDeclarationChoice.tsx"
+      ],
+      "verification": "Browser picker geometry passed at eleven landscape sizes, including 874x402. The owner approved the result and requested commit/push on 2026-12-02; broader native-device certification remains pending."
+    }
+  ],
+  "three_kind_source_references": [
+    {
+      "file": "../../artwork-provenance/three-kind-match-source-storyboard.png",
+      "sha256": "5a0320ccfce51a524f69d55e5f96da4eec8a2420d3a7ca6133445f319b46b844",
+      "provider": "OpenAI image_gen (built-in)",
+      "model": "Not exposed by the tool",
+      "generated_on": "2026-11-30",
+      "method": "recorded",
+      "prompt": "Use case: stylized-concept.\nCreate ONE polished landscape 3:2 two-column storyboard mockup for THREE OF A KIND in Fall, a painterly medieval Spanish-deck card game. This is a draft for owner review, not runtime artwork.\nThe user requires TWO public animation variations depending on the match setting: a normal five-point combination, and a combination with match-winning value. Both are declarations and do NOT actually award points or end the match at declaration. Those results resolve at end of deal.\nDesign ONE shared visual idea with two levels of ceremony: THREE MATCHING HERALDIC SHIELDS joining together. Grounded medieval illustration, clear painterly silhouettes, detailed but restrained matte brass, worn dark oak and muted oxblood enamel. Each shield has the SAME neutral embossed oak-leaf crest. These are decorative shields, not actual card faces: no card suits, rank numerals, strength or score labels on them. No people.\nLayout: two balanced columns with large hero artwork in the top two thirds, and a short four-frame chronological storyboard underneath each hero. Dark quiet tavern oak backdrop. Review-only headings above the columns: left \"FIVE-POINT VALUE\", right \"MATCH-WINNING VALUE\". These headings are design annotations, not labels in the actual game animation.\nLEFT: three matching compact worn medieval kite shields in a shallow symmetrical fan, central shield forward, side shields slightly behind, all same size and same oak-leaf crest, simple muted brass edging and believable leather/wood materials. A small restrained glint marks them locking into their joined formation, no large banner, crown or laurel. Below artwork only the live-looking Cinzel REGULAR serif title \"THREE OF A KIND\", split across two lines if needed. No points badge.\nLeft storyboard captions: \"Gather\" → \"Lock\" → \"Hold\" → \"Withdraw\". Three shields converge gently, lock into the matching formation, hold briefly, then separate/fade downward. Tiny arrows to explain movement.\nRIGHT: the SAME three shield designs, slightly larger and more ceremonially presented. Two tall deep oxblood cloth standards unfurl behind them, a substantial aged-brass laurel wreath grows around their sides, and a modest warm highlight travels around the completed heraldic crest. A few faint warm dust motes, no fireworks. The shields and neutral leaf emblems are still unmistakably the same three-of-a-kind motif. Beneath the artwork the SAME live-looking title \"THREE OF A KIND\", no 'Victory' wording, player names, points, numeric ranks or actual result announcement. No crowns resembling extra rank symbols.\nRight storyboard captions: \"Gather\" → \"Unfurl\" → \"Hold\" → \"Close\". Shields join, the standards unfurl and laurel is revealed, the completed crest holds with softly moving cloth, then standards fold away and shields descend/fade together. No game-over screen or scoreboard.\nThe right should feel like a grander declaration with more space and richer motion, the left like a concise scoring declaration. Avoid a generic parchment frame, ledger, building, window, scroll, wax seal, UI card, mockup crop, glossy gold, orange wash, magic beams or another Sing. Keep the two shield motifs consistent. Wide enough spacing to inspect both modes, readable restrained annotation typography. One mockup comparing the two requested variations, not multiple unrelated design proposals.",
+      "role": "Source evidence only. Owner approved RIGHT match-winning column only; LEFT five-point shield concept rejected and unused. No storyboard crop is used at runtime."
+    }
+  ]
+}

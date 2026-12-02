@@ -4,3 +4,11 @@ export { ScoreAwardsPreview } from "./ui/components/previews/ScoreAwardsPreview"
 export { CaptureCountingPreview } from "./ui/components/previews/CaptureCountingPreview";
 export { TableBonusPreview } from "./ui/components/previews/TableBonusPreview";
 export { CleanTablePreview } from "./ui/components/previews/CleanTablePreview";
+export { PairSingPreview } from "./ui/components/previews/PairSingPreview";
+export { PatrolSingPreview } from "./ui/components/previews/PatrolSingPreview";
+export { WatchtowerSingPreview } from "./ui/components/previews/WatchtowerSingPreview";
+export { RegisterSingPreview } from "./ui/components/previews/RegisterSingPreview";
+export { BigHouseSingPreview } from "./ui/components/previews/BigHouseSingPreview";
+export { SmallHouseSingPreview } from "./ui/components/previews/SmallHouseSingPreview";
+export { ThreeOfAKindSingPreview } from "./ui/components/previews/ThreeOfAKindSingPreview";
+export { SingFlowPreview } from "./ui/components/previews/SingFlowPreview";

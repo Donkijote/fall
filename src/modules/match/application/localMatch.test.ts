@@ -1,9 +1,14 @@
 import type { Card } from "@/domain/entities/Card";
 import type { GameState } from "@/domain/entities/GameState";
 import { toCardKey } from "@/domain/helpers/card";
+import { createDeck } from "@/domain/rules/deck";
+import { singFamily } from "@/domain/rules/singFamilies";
+import { bestHand } from "@/domain/services/resolveHands";
+import { needsSingDeclaration, beginSingDeal } from "@/domain/services/singDeclarations";
 
 import {
   countRound,
+  declareMatchSing,
   localPlayerId,
   openDeal,
   simulateTurn,
@@ -72,9 +77,22 @@ test.each([
         active.hand[0];
       const other = state.players.find(({ id }) => id !== active.id)!;
       expect(playMatchCard(state, other.id, card)).toEqual([]);
-      frames =
-        active.id === localPlayerId ? playMatchCard(state, active.id, card) : simulateTurn(state);
-      expect(frames.length).toBeGreaterThan(1);
+      if (needsSingDeclaration(state, active.id)) {
+        expect(playMatchCard(state, active.id, card)).toEqual([]);
+        frames =
+          active.id === localPlayerId
+            ? declareMatchSing(
+                state,
+                active.id,
+                singFamily(bestHand(active.hand, state.config.allowOptional)?.name ?? "") ?? null,
+              )
+            : simulateTurn(state);
+        expect(frames.length).toBeGreaterThan(0);
+      } else {
+        frames =
+          active.id === localPlayerId ? playMatchCard(state, active.id, card) : simulateTurn(state);
+        expect(frames.length).toBeGreaterThan(1);
+      }
     }
 
     for (const frame of frames) {
@@ -99,7 +117,7 @@ test.each([
   }
 
   expect(completedRounds).toBeGreaterThan(0);
-  expect(events).toEqual(new Set(["deal", "play", "collect", "count"]));
+  expect(events).toEqual(new Set(["deal", "play", "collect", "count", "sing-declaration"]));
   expect(state.phase).toBe("gameOver");
   expect(state.scores.values[state.winner!]).toBeGreaterThanOrEqual(state.config.targetPoints);
 });
@@ -232,5 +250,144 @@ test.each(["1vs1", "1vs2", "2vs2"] as const)(
         if (unawarded.motion?.kind !== "deal") throw new Error("Expected deal");
         expect(unawarded.motion.openingTable?.award).toBeUndefined();
       }
+  },
+);
+
+function declaredDeal(instant = false) {
+  const base = startMatch("1vs1")[0].state;
+  const hands: Card[][] = instant
+    ? [
+        [
+          { suit: "coins", rank: 7 },
+          { suit: "cups", rank: 7 },
+          { suit: "swords", rank: 7 },
+        ],
+        [
+          { suit: "cups", rank: 12 },
+          { suit: "swords", rank: 12 },
+          { suit: "clubs", rank: 1 },
+        ],
+      ]
+    : [
+        [
+          { suit: "coins", rank: 12 },
+          { suit: "cups", rank: 12 },
+          { suit: "swords", rank: 5 },
+        ],
+        [
+          { suit: "cups", rank: 1 },
+          { suit: "swords", rank: 2 },
+          { suit: "clubs", rank: 3 },
+        ],
+      ];
+  const keys = new Set(hands.flat().map(toCardKey));
+  return beginSingDeal({
+    ...base,
+    phase: "play",
+    currentPlayer: localPlayerId,
+    config: { ...base.config, targetPoints: 1000, threeOfAKindWinsGame: instant },
+    table: [],
+    deck: createDeck().filter((card) => !keys.has(toCardKey(card))),
+    players: base.players.map((player, i) => ({ ...player, hand: hands[i] })),
+  });
+}
+
+test("requires a yes/no declaration on each turn, hides Pair strength and rejects repeat/out-of-turn declarations", () => {
+  const state = declaredDeal();
+  expect(playMatchCard(state, localPlayerId, state.players[0].hand[0])).toEqual([]);
+  expect(declareMatchSing(state, "bot-1", "pair")).toEqual([]);
+  const frames = declareMatchSing(state, localPlayerId, "pair");
+  expect(frames[0].motion).toEqual({
+    kind: "sing-declaration",
+    event: { id: "deal:1:declare:local", dealId: "deal:1", player: "local", family: "pair" },
+    matchValue: false,
+  });
+  const next = frames.at(-1)!.state;
+  expect(next.scoreAwards).toBeUndefined();
+  expect(declareMatchSing(next, localPlayerId, "pair")).toEqual([]);
+  expect(playMatchCard(next, localPlayerId, next.players[0].hand[0])).not.toEqual([]);
+  const denied = declareMatchSing(state, localPlayerId, null);
+  expect(denied).toHaveLength(1);
+  expect(denied[0].state.singDeal!.declarations[0].declared).toBe(false);
+});
+
+test.each([false, true])(
+  "settles retained hands only when empty, before the next deal or configured instant result (%s)",
+  (instant) => {
+    let state = declaredDeal(instant);
+    let last: MatchFrame[] = [];
+    const localCards = state.players[0].hand.map(toCardKey);
+    const botCards = state.players[1].hand.map(toCardKey);
+    for (let turn = 0; turn < 6; turn++) {
+      const active = state.players.find((player) => player.id === state.currentPlayer)!;
+      if (needsSingDeclaration(state, active.id))
+        state = declareMatchSing(
+          state,
+          active.id,
+          singFamily(bestHand(active.hand, state.config.allowOptional)?.name ?? "") ?? null,
+        ).at(-1)!.state;
+      expect(state.scoreAwards?.some((award) => award.reason === "sing") ?? false).toBe(false);
+      last = playMatchCard(state, active.id, active.hand[0]);
+      if (turn < 5) expect(last.some((frame) => frame.motion?.kind === "sing-result")).toBe(false);
+      state = last.at(-1)!.state;
+    }
+    const resolution = last.find((frame) => frame.singResolution)!;
+    expect(resolution.state.players.every((player) => !player.hand.length)).toBe(true);
+    expect(last.some((frame) => frame.motion?.kind === "sing-result")).toBe(false);
+    expect(resolution.motion).toBeUndefined();
+    expect(resolution.singResolution).toMatchObject({
+      id: "deal:1:resolve",
+      player: instant ? "local" : "bot-1",
+      name: instant ? "Three of a Kind" : "Patrol",
+      cards: instant ? localCards : botCards,
+      points: instant ? 5 : 6,
+      matchWinning: instant,
+    });
+    expect(state.scoreAwards!.filter((award) => award.reason === "sing")).toHaveLength(1);
+    const index = last.indexOf(resolution);
+    expect(resolution.state.scoreAwards?.filter((award) => award.reason === "sing")).toHaveLength(
+      1,
+    );
+    if (instant) {
+      expect(state.phase).toBe("gameOver");
+      expect(state.winner).toBe("1");
+      expect(last.some((frame) => frame.motion?.kind === "deal")).toBe(false);
+    } else {
+      expect(last.slice(index + 1).some((frame) => frame.motion?.kind === "deal")).toBe(true);
+      expect(state.singDeal!.id).toBe("deal:2");
+      expect(state.singDeal!.declarations).toEqual([]);
+      expect(needsSingDeclaration(state, state.currentPlayer)).toBe(true);
+    }
+  },
+);
+
+test("a wrong claimed family costs one point, emits no false illustration and leaves the player able to play", () => {
+  const state = declaredDeal();
+  const frames = declareMatchSing(state, localPlayerId, "register");
+  expect(frames).toHaveLength(1);
+  expect(frames[0].motion).toBeUndefined();
+  expect(frames[0].state.scoreAwards!.at(-1)).toMatchObject({
+    amount: -1,
+    reason: "sing-penalty",
+    source: "hand",
+  });
+  expect(declareMatchSing(frames[0].state, localPlayerId, "pair")).toEqual([]);
+  expect(
+    playMatchCard(frames[0].state, localPlayerId, state.players[0].hand[0]).length,
+  ).toBeGreaterThan(1);
+});
+
+test.each(["normal", "optional", "five", "instant", "none"] as const)(
+  "bots always select a correct configured hand or no Sing (%s)",
+  async (example) => {
+    const { singFlowPreview } = await import("./singFlowPreview");
+    const state = singFlowPreview("1vs1", example, "opponent")[0].state;
+    state.currentPlayer = "bot-1";
+    const next = simulateTurn(state).at(-1)!.state;
+    const entry = next.singDeal!.declarations[0];
+    const actual = bestHand(state.players[1].hand, state.config.allowOptional);
+    expect(entry.claimedFamily).toBe(actual ? singFamily(actual.name) : undefined);
+    expect(entry.declared).toBe(!!actual);
+    expect(next.scoreAwards?.some((award) => award.reason === "sing-penalty") ?? false).toBe(false);
   },
 );

@@ -362,3 +362,31 @@ it("reveals each opening source at its landing and restores visibility on interr
   expect(card.style.visibility).toBe("");
   expect(complete).not.toHaveBeenCalled();
 });
+
+it.each(["sing-declaration", "sing-result"] as const)(
+  "leaves %s to the Sing owner without card audio or premature completion",
+  (kind) => {
+    const event = {
+      id: "deal:1:resolve",
+      dealId: "deal:1",
+      player: "local",
+      family: "pair" as const,
+      side: "1",
+      name: "Pair",
+      cards: [] as [],
+      points: 1,
+      mandatory: true,
+      matchWinning: false,
+    };
+    const motion =
+      kind === "sing-declaration" ? { kind, event, matchValue: false } : { kind, event };
+    const view = mount({ state, motion });
+    expect(mocks.measure).not.toHaveBeenCalled();
+    expect(mocks.audio.playCard).not.toHaveBeenCalled();
+    expect(mocks.audio.playDealCard).not.toHaveBeenCalled();
+    expect(mocks.audio.playCapture).not.toHaveBeenCalled();
+    expect(view.complete).not.toHaveBeenCalled();
+    expect(view.container.querySelector("[data-card-flights]")).toBeNull();
+    view.unmount();
+  },
+);

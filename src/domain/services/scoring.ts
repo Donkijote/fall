@@ -13,6 +13,26 @@ export function awardPoints(
 ): GameState {
   if (pts <= 0) return state;
 
+  return applyScoreDelta(state, playerId, pts, provenance);
+}
+
+/** Penalties always deduct the stated amount, including below zero. */
+export function deductPoints(
+  state: GameState,
+  playerId: string,
+  pts: number,
+  provenance: Pick<ScoreAward, "reason" | "source" | "detail" | "sourceCards">,
+): GameState {
+  if (!Number.isFinite(pts) || pts <= 0) return state;
+  return applyScoreDelta(state, playerId, -pts, provenance);
+}
+
+function applyScoreDelta(
+  state: GameState,
+  playerId: string,
+  pts: number,
+  provenance: Pick<ScoreAward, "reason" | "source" | "detail" | "sourceCards">,
+): GameState {
   const player = state.players.find((p) => p.id === playerId);
   if (player?.team === undefined || player?.team === null) return state;
 

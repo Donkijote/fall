@@ -30,7 +30,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-function mount(reducedMotion = false, destination = true) {
+function mount(reducedMotion = false, destination = true, currentAward: ScoreAward = award) {
   const root = document.createElement("div");
   const slot = document.createElement("div");
   slot.dataset.scoreSide = "2";
@@ -40,7 +40,7 @@ function mount(reducedMotion = false, destination = true) {
   const arrive = vi.fn();
   const props = {
     board: { current: root },
-    award,
+    award: currentAward,
     reducedMotion,
     returning: false,
     sideName: () => "Mara",
@@ -139,5 +139,24 @@ it("resizes the token during its source-reading pause without restarting the awa
   expect(Number(gsap.getProperty(token, "scale"))).toBeLessThan(before);
   expect(timelines.at(-1)).toBe(timeline);
   expect(view.arrive).not.toHaveBeenCalled();
+  view.unmount();
+});
+
+it("displays and announces a deduction as -1 point without a plus sign", () => {
+  const penalty: ScoreAward = {
+    ...award,
+    amount: -1,
+    reason: "sing-penalty",
+    detail: "Incorrect Sing declaration",
+  };
+  const view = mount(false, true, penalty);
+  expect(view.container).toHaveTextContent("-1");
+  expect(view.container).not.toHaveTextContent("+-1");
+  expect(view.container).toHaveTextContent("pt");
+  act(() => timelines.at(-1)!.progress(1));
+  expect(view.arrive).toHaveBeenCalledExactlyOnceWith(
+    "event-1",
+    "Mara -1 point — Incorrect Sing declaration",
+  );
   view.unmount();
 });

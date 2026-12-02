@@ -149,3 +149,163 @@ diamonds now use a brighter, larger GSAP burst and second twinkle around the coi
 recipient attribution remains available through the existing score announcement.
 
 Card skins (#132): the shared artwork provider and active-pack preloader use the selected complete card faces and back. The playground adds no paper, frame or type to those images.
+
+## Pair declaration study (#128)
+
+The Sings tab embeds the match module's public `PairSingPreview`. It implements
+only the owner-selected Pair scroll direction: vertical unfurl, two independent
+companions fading/sliding inward, live Pair title, reading hold and roll-up
+that conceals the still-visible illustration.
+The popup is positioned beside the active declaring seat, using actual measured
+seat bounds in duel, free-for-all and team layouts. It contains no player name,
+rank, cards or points. All four Pair variants share this presentation.
+
+The study preloads all five runtime layers before playback. Its format, seat,
+speed and reduced-motion controls reset the scene. Replay, reset and leaving
+Sings dispose the GSAP context; resize only remeasures placement. Reduced motion
+retains the open artwork and title without movement, then clears after a reading
+interval. Failed loads show a recoverable message with replay/reset available.
+This study owns no audio, game turns, awards or rule resolution.
+
+Artwork direction, prompt provenance and implementation boundaries live in
+[`docs/design/sings-celebration`](../../../docs/design/sings-celebration/README.md)
+and the [match module](../match/README.md#pair-declaration-study-128).
+
+## Patrol declaration study (#128)
+
+Sings now offers Pair and Patrol as individually designed studies. The selection
+and description live in `ui/components/sings/SingStudies.tsx`; it imports the
+match module's public previews. Switching between them disposes the departing
+scene, and returning to Card/Deck/Table restores the existing lab controls.
+
+Patrol is a separate open vignette: three guards pass from left to right at a
+constant pace while the Patrol name rises from below. A soft fade follows the
+rear guard, clearing the name and cobbled path progressively from left to right. The steps, body lift,
+cloak sway and dust use the slower half-second cadence. GSAP controls opposing leg swings,
+staggered steps/body lift, cloak sway and discrete dust puffs. A short standalone
+cobblestone strip grounds the formation. The scene contains only the Sing name,
+with identity supplied by the existing active-seat marker. No cards, ranks,
+points or audio are added. Six generated layers preload before playback.
+
+Pair and Patrol share the existing format/seat/speed/reduced-motion controls,
+preload/error handling and measured placement through the match preview host.
+Their illustration components, aspect ratios and animation timelines remain
+separate. Patrol's reduced-motion mode is static, with a reading interval and
+no gait or dust. Reset/replay/settings and scene/tab leave cancel every channel.
+The owner approved its final artwork and movement on 2026-11-30; live integration
+is pending.
+
+## Watchtower declaration study (#128)
+
+Sings now also offers Watchtower, using the match module's public
+`WatchtowerSingPreview` in the shared study host. The separate owner-authorized
+vignette reveals a stone tower through low mist, lights its lookout lantern,
+sweeps a soft beam, stirs a pennant and settles back into mist with its name.
+Only Watchtower appears in the illustration; the active seat supplies identity.
+
+The tower, mist and pennant preload as three independent runtime images. All
+6.5 seconds of reveal, glow, sweep, cloth, mist and title motion share one GSAP
+context. The static reduced-motion composition keeps its lit lantern for a
+reading interval. Existing format/seat/speed/reset controls and preload/error
+handling are reused. Leaving the study, switching Sing, replaying or changing
+settings cancels the prior scene; resize remeasures placement. The owner approved
+the final Watchtower artwork/motion on 2026-11-30; live integration is pending.
+
+## Register declaration study (#128)
+
+Sings → Register uses the match module's public `RegisterSingPreview`. The owner
+approved a rank-registration storyboard: three 12/11/1 plaques enter a parchment
+board, wax seals stamp each entry, Register rises below, then plaques withdraw
+and the board descends and fades away. It reuses study controls and seat placement, with its
+own standalone artwork and GSAP timeline. The reduced-motion view is static.
+Design reference, exact prompts and credits are recorded with the other approved
+studies in `docs/design/sings-celebration`. The owner approved the final Register
+artwork and motion on 2026-11-30. Live-match adoption remains pending.
+
+## Big House declaration study (#128)
+
+Sings → Big House uses the match module's public `BigHouseSingPreview`. The owner
+approved the royal-manor direction with stationary kings: the doors reveal two
+crowned figures, their cloaks stir, doorway light grows and the Ace crest catches
+a soft highlight. Doors close before the house fades downward. The scene has its
+own artwork/timeline and shares preview controls, asset loading and measured seat
+placement. Reduced motion holds a static open manor. Design and generation
+records are in `docs/design/sings-celebration`. The owner approved final Big House
+artwork and motion on 2026-11-30; live-match integration remains pending.
+
+## Small House declaration study (#128)
+
+Sings → Small House uses the match module's public `SmallHouseSingPreview`.
+The owner approved a modest knight-lodge storyboard: window shutters reveal two
+stationary knights in lantern-lit tavern rooms, warm light grows, chimney smoke
+drifts and the title rises.
+Shutters close before the lodge fades downward; smoke follows the chimney through
+the same shared translation while continuing to move until both fades end. The central door stays closed. Shared controls and measured seat
+placement support all formats. Reduced motion holds a static open lodge.
+Design references, standalone artwork, exact prompts and credits are recorded in
+`docs/design/sings-celebration`. The owner approved final Small House artwork and
+motion on 2026-11-30; live-match integration remains pending.
+
+## Three of a Kind value studies (#128)
+
+Sings → Three of a Kind uses public `ThreeOfAKindSingPreview`. **Combination value**
+chooses two owner-approved, distinct treatments: matching wooden counters for
+Five points, or shields, standards and laurels for Match-winning value. Value
+changes dispose the previous playback and reset its controls. Both display only
+the Sing name and use the shared stage, asset loader, format/seat/speed controls,
+responsive placement and lifecycle. Reduced motion is a static hold for each.
+Five-point counters use lazy R3F rendering of programmed left/top/right rolling
+and upright spinning paths, late tipping and Rapier settling, using Card → Drop chip contact
+settings. They align, hold, gather into a two-below/one-above triangular pile
+and exit downward together, with procedural wooden clacks. Mute, volume and
+visibility preferences apply. The match-value crest keeps its laurels behind the
+shields, adds border shines and fades as one stationary composition. Reduced
+motion and renderer failure keep static alternatives.
+The preview declares the Sing; it does not award points or end a match. End-of-deal
+settlement and live integration remain pending. Exact prompts, independent
+masters, runtime exports and credits are in `docs/design/sings-celebration`.
+
+## Live Sing flow integration (#128)
+
+Sings → **Open live flow** mounts public `SingFlowPreview` from the match module.
+It uses the routed match's actual `PlayableBoard`, `useLocalMatch`, declarations,
+Sing playback, award queue and result screen, rather than a second simulation.
+Framework-independent `singFlowPreview` supplies full, unique 40-card fixtures for
+normal award, no eligible Sing, tied Pairs, optional Sings disabled, five-point Three of a Kind and configured
+match-winning Three of a Kind. Each supports Duel, Free-for-all and Teams.
+
+The local player selects a Sing or No Sing before their first card, plays three cards, and
+sees settlement only after all hands empty. Replay delivery and reconnect snapshot
+controls exercise the production event/score lifecycle without recalculating
+winners in the playground. Reset/example/format changes and closing the flow
+unmount the previous board, timers, audio and effects. Artwork is shared through
+the runtime registry; no new generation is introduced by this integration.
+
+### Viewer-specific Sing presentation (2026-12-01)
+
+The live-flow preview's **Winning seat** selector arranges the fixture for You or
+the first opponent; the normal rule resolver still determines the result. Your own
+declaration and winning-Sing animations are suppressed, without a loading or audio
+pause. Opponents' illustrations remain visible beside their seats when declared
+and alone in the center if they win the deal. No explanatory card/award dialog is
+shown before points. The existing final Victory/Defeat screen remains separate.
+
+### Settlement without an illustration replay (2026-12-02)
+
+Sing artwork now plays only for opponents' declarations during their turns.
+At empty hands, both local and opponent winners receive their points directly;
+there is no second Sing illustration. Normal next-deal and final Victory/Defeat
+handoffs still wait for the points queue. The preview's settlement metadata is
+separate from motion, and duplicate legacy result deliveries are consumed silently.
+
+### Declaration selection and penalty review (2026-12-02)
+
+Open live flow now uses the actual icon-based Sing picker. Select a family and
+confirm Declare Sing, or choose No Sing. Try Patrol on the Normal award fixture
+(Big House cards) or Register on No eligible Sing to verify the immediate -1
+points event, visible incorrect-claim feedback, no false illustration and resumed
+card input. Pair on Normal award is a valid lower claim worth four points at deal
+end. Optional Sings disabled removes Big House/Small House choices. Bots always
+select correctly. The picker never highlights an answer from the private hand.
+Twenty-seven browser scenarios across Duel, Free-for-all and Teams passed,
+including phone card readability, ties, no claims and configured match wins.

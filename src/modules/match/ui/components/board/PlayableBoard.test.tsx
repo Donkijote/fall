@@ -90,7 +90,7 @@ it.each(["1vs1", "1vs2", "2vs2"] as const)(
       timelines.at(-1)!.progress(1);
     });
     expect(busy).toHaveBeenLastCalledWith(false);
-    // A Sing resolved by the same opening keeps its own ordered points flight.
+    // Additional resolved awards retain their own ordered points flights.
     while (document.querySelector("[data-score-award]")) {
       act(() => {
         timelines.at(-1)!.progress(1);

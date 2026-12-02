@@ -73,7 +73,7 @@ export function MatchSeatMarker({
         positions[position],
       )}
     >
-      <div className="relative z-10 shrink-0">
+      <div data-sing-seat-anchor className="relative z-10 shrink-0">
         {active && <span className="sr-only">Active seat</span>}
         <TurnPointer active={active} />
         <div ref={portrait} aria-hidden="true">
@@ -113,7 +113,10 @@ export function MatchSeatMarker({
           )}
         </div>
       </div>
-      <MatchPlaque className="-ml-(--seat-plaque-overlap) min-h-[clamp(1.35rem,calc(var(--seat-size)*0.55),2.5rem)] min-w-(--seat-plaque-width) justify-start gap-1 px-2.5 py-0.5 pl-[calc(0.5rem+var(--seat-plaque-overlap))] text-[clamp(0.625rem,calc(var(--seat-size)*0.23),0.9375rem)] [--seat-plaque-overlap:max(0.875rem,calc(var(--seat-size)*0.26))] [--seat-plaque-width:clamp(3.75rem,calc(var(--seat-size)*1.25),5.75rem)] group-data-[side=right]:-mr-(--seat-plaque-overlap) group-data-[side=right]:ml-0 group-data-[side=right]:justify-end group-data-[side=right]:pr-[calc(0.5rem+var(--seat-plaque-overlap))] group-data-[side=right]:pl-2.5 lg:[--seat-plaque-overlap:calc(var(--seat-size)*0.18)]">
+      <MatchPlaque
+        data-sing-seat-label
+        className="-ml-(--seat-plaque-overlap) min-h-[clamp(1.35rem,calc(var(--seat-size)*0.55),2.5rem)] min-w-(--seat-plaque-width) justify-start gap-1 px-2.5 py-0.5 pl-[calc(0.5rem+var(--seat-plaque-overlap))] text-[clamp(0.625rem,calc(var(--seat-size)*0.23),0.9375rem)] [--seat-plaque-overlap:max(0.875rem,calc(var(--seat-size)*0.26))] [--seat-plaque-width:clamp(3.75rem,calc(var(--seat-size)*1.25),5.75rem)] group-data-[side=right]:-mr-(--seat-plaque-overlap) group-data-[side=right]:ml-0 group-data-[side=right]:justify-end group-data-[side=right]:pr-[calc(0.5rem+var(--seat-plaque-overlap))] group-data-[side=right]:pl-2.5 lg:[--seat-plaque-overlap:calc(var(--seat-size)*0.18)]"
+      >
         {side && (
           <span
             aria-hidden="true"

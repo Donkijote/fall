@@ -61,11 +61,18 @@ The PR targets `develop`, uses `[GHI#<issue>] <issue title>`, is assigned to
 its creator, and inherits the issue's labels, including its `kind/*` type.
 Apply the same conventions when creating or updating PRs manually.
 
-Include `Closes #<issue>` in the PR body for each issue the change fully resolves.
-`Refs #<issue>` links a reference without closing it and is appropriate for
-partial work. GitHub closes linked issues when the PR merges into the default
+Every issue-based PR, including a draft, must retain a standalone
+`Closes #<primary-issue>` line. Pending review, incremental draft work and
+dependencies owned by other issues do not justify substituting `Refs`.
+Use `Refs #<issue>` for additional related issues, or for a primary issue only
+when the user explicitly requests a partial PR that must leave it open.
+Reconcile checklists against the approved scope, record owner platform checks
+as reported, and identify superseded criteria and separately tracked follow-ups
+without marking unperformed verification complete.
+GitHub closes linked issues when the PR merges into the default
 branch, currently `develop`; closing keywords are ignored for other targets.
-Verify the target, assignee, labels and closing lines before handing off a PR.
+Verify the target, assignee, labels, closing lines and linked closing issue
+before handing off a PR.
 See [GitHub's issue linking rules](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue).
 
 Review acceptance-criteria and task checklists in the issue and PR before
