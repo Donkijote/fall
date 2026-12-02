@@ -194,3 +194,15 @@ export const studies: { value: Study; label: string }[] = [
   { value: "deck", label: "Deck stack" },
   { value: "table", label: "Table" },
 ];
+
+/** Catalog order includes the live-flow example shown alongside the Sing studies. */
+export const singStudyOrder = [
+  "pair",
+  "patrol",
+  "watchtower",
+  "register",
+  "big-house",
+  "small-house",
+  "three-of-a-kind",
+  "live-flow",
+] as const;

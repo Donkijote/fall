@@ -12,6 +12,7 @@ import {
   SingFlowPreview,
 } from "@/modules/match";
 
+import { singStudyOrder } from "../../../application/catalog";
 import { StudyWorkspace } from "../layout/StudyWorkspace";
 import { CatalogLink } from "../navigation/CatalogLink";
 
@@ -59,15 +60,7 @@ const studies = {
       "A stone tower emerges through low mist. Its lookout lantern sweeps the scene, a pennant stirs, and the tower recedes into the mist.",
   },
 };
-const choices = [
-  "pair",
-  "patrol",
-  "watchtower",
-  "register",
-  "big-house",
-  "small-house",
-  "three-of-a-kind",
-] as const;
+const choices = singStudyOrder.filter((choice) => choice !== "live-flow");
 
 export function SingStudies() {
   const [params] = useSearchParams();

@@ -3,7 +3,6 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Link, useSearchParams } from "react-router";
 
 import { ActionButton, type PreviewSlots } from "@/components";
-import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { ScoreAwardsPreview, TableBonusPreview, CleanTablePreview } from "@/modules/match";
 import { HOME_PATH } from "@/routes/Routes";
@@ -99,7 +98,7 @@ export function AnimationPlayground() {
   }
 
   return (
-    <main className="h-dvh overflow-y-auto bg-background text-foreground [&_*]:transition-none [&_*]:after:transition-none">
+    <main className="h-dvh overflow-y-auto bg-background text-foreground [&_*]:transition-none">
       <div className="mx-auto max-w-[100rem] space-y-4 pt-[max(var(--workspace-padding),env(safe-area-inset-top))] pr-[max(var(--workspace-padding),env(safe-area-inset-right))] pb-[max(var(--workspace-padding),env(safe-area-inset-bottom))] pl-[max(var(--workspace-padding),env(safe-area-inset-left))] [--workspace-padding:0.5rem] md:[--workspace-padding:1rem]">
         <header className="flex flex-wrap items-center justify-between gap-3">
           <Link
@@ -109,7 +108,6 @@ export function AnimationPlayground() {
             <ArrowLeft className="size-4" aria-hidden="true" /> Back to The Fall
           </Link>
           <h1 className="text-xl md:text-2xl">Animation playground</h1>
-          <Badge variant="secondary">Development only</Badge>
         </header>
         <Tabs
           value={study}

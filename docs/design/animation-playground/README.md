@@ -45,3 +45,18 @@ tabs use controlled ChoiceButton options inside the shared ChoicePanel input
 frame extracted from OpeningDeal. Points is Table → Earned points; its six award
 reasons, all-recipient and winning-amount triggers are on the right. This records
 the requested direction; approval of the revised composition is still pending.
+
+### Tab alignment refinement
+
+The owner's subsequent review requests centered tab labels/count pills, a Sings
+counter and removal of the redundant Development only badge. The four options
+now use equal-width columns with centered label/count groups. Sings derives its
+count from the same ordered catalog as its seven illustrations and live-flow entry.
+The header omits the development badge. A blanket descendant pseudo-element
+transition override was also removed: it generated empty trailing flex items that
+shifted the tab groups and pill numbers away from their centers. Review of these
+refinements remains pending.
+
+Verification: all ten supported landscape sizes in both themes have equal-width
+tabs, centered label/count groups and centered pill text without overflow. The
+23 playground regressions, TypeScript, lint and formatting checks pass.

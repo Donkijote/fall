@@ -138,7 +138,7 @@ describe("Animation playground", () => {
         { name: "2vs2" },
       ),
     ).toBeVisible();
-    fireEvent.click(screen.getByRole("tab", { name: "Sings" }));
+    fireEvent.click(screen.getByRole("tab", { name: /^Sings/ }));
     for (const name of [
       "Pair",
       "Patrol",
@@ -172,7 +172,7 @@ describe("Animation playground", () => {
 
   it("opens Watchtower and disposes its lookout when switching to another Sing", () => {
     open();
-    fireEvent.click(screen.getByRole("tab", { name: "Sings" }));
+    fireEvent.click(screen.getByRole("tab", { name: /^Sings/ }));
     fireEvent.click(screen.getByRole("link", { name: /^Watchtower$/ }));
     expect(screen.getByRole("heading", { name: "Watchtower declaration" })).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Play / replay" }));
@@ -192,7 +192,7 @@ describe("Animation playground", () => {
 
   it("switches between the distinct Pair and Patrol studies and cancels the departing scene", () => {
     open();
-    fireEvent.click(screen.getByRole("tab", { name: "Sings" }));
+    fireEvent.click(screen.getByRole("tab", { name: /^Sings/ }));
     fireEvent.click(screen.getByRole("link", { name: /^Patrol$/ }));
     expect(screen.getByRole("heading", { name: "Patrol declaration" })).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Play / replay" }));
@@ -214,7 +214,7 @@ describe("Animation playground", () => {
 
   it("isolates the Pair declaration study and disposes it when leaving Sings", () => {
     open();
-    fireEvent.click(screen.getByRole("tab", { name: "Sings" }));
+    fireEvent.click(screen.getByRole("tab", { name: /^Sings/ }));
     expect(screen.getByRole("heading", { name: "Pair declaration" })).toBeVisible();
     expect(screen.queryByLabelText("Scene state")).not.toBeInTheDocument();
     expect(screen.queryByRole("spinbutton", { name: "Timeline speed" })).not.toBeInTheDocument();
