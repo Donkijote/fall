@@ -30,3 +30,5 @@ export { WindowDragRegion } from "./navigation/WindowDragRegion";
 
 export { PreviewLayout } from "./surfaces/PreviewLayout";
 export type { PreviewSlots, PreviewLayoutProps } from "./surfaces/PreviewLayout";
+
+export { ChoicePanel } from "./controls/ChoicePanel";

@@ -2,6 +2,7 @@ import { useId, useState } from "react";
 
 import sprig from "@/assets/ui/dividers/oak-sprig.webp";
 import { ChoiceButton } from "@/components/controls/ChoiceButton";
+import { ChoicePanel } from "@/components/controls/ChoicePanel";
 import { BronzeArrow } from "@/components/dividers/BronzeArrow";
 import { ToggleGroup } from "@/components/ui/toggle-group";
 import type { DealOrder, TablePattern } from "@/domain/entities/GameState";
@@ -47,13 +48,14 @@ export function OpeningDeal({ deal }: { deal: (order: DealOrder, pattern: TableP
               Choose what gets dealt first.
             </p>
             <ToggleGroup
+              render={<ChoicePanel />}
               aria-labelledby={`${id}-order-label`}
               aria-describedby={`${id}-order-help`}
               value={[order]}
               onValueChange={([next]) => {
                 if (next === "playersThenTable" || next === "tableThenPlayers") setOrder(next);
               }}
-              className="opening-deal-options relative isolate mt-2 grid w-full grid-cols-2 gap-1 p-1 lg:p-1.5 [@media(max-height:350px)]:mt-1"
+              className="relative isolate mt-2 grid w-full grid-cols-2 gap-1 p-1 lg:p-1.5 [@media(max-height:350px)]:mt-1"
             >
               <ChoiceButton
                 value="playersThenTable"
@@ -77,13 +79,14 @@ export function OpeningDeal({ deal }: { deal: (order: DealOrder, pattern: TableP
               Matching ranks in the right slots earn bonus points.
             </p>
             <ToggleGroup
+              render={<ChoicePanel />}
               aria-labelledby={`${id}-pattern-label`}
               aria-describedby={`${id}-pattern-help`}
               value={[pattern]}
               onValueChange={([next]) => {
                 if (next === "inc" || next === "dec") setPattern(next);
               }}
-              className="opening-deal-options relative isolate mt-2 grid w-full grid-cols-2 gap-1 p-1 lg:p-1.5 [@media(max-height:350px)]:mt-1"
+              className="relative isolate mt-2 grid w-full grid-cols-2 gap-1 p-1 lg:p-1.5 [@media(max-height:350px)]:mt-1"
             >
               <ChoiceButton
                 value="inc"

@@ -9,10 +9,11 @@ right panel, using the same existing Fall components and styling in every group.
 ## Implemented for review
 
 One shared brass-framed workspace now covers Card, Deck stack, Table (including
-both bonus studies), Points, all Sing illustrations and live flow. Live flow is
-an entry in the Sing catalog and replaces the current illustration. Playback and
-reset belong below the center stage; settings belong on the right. Points keeps
-its award triggers in the left catalog, so queuing multiple awards remains possible.
+both bonus studies and earned points), all Sing illustrations and live flow.
+Live flow is an entry in the Sing catalog and replaces the current illustration. Playback and
+reset belong below the center stage; settings belong on the right. Earned points
+is one Table catalog entry. Its award triggers and format settings live in the
+right panel, so queuing multiple awards remains possible.
 
 The three-column arrangement stays intact on phones using a local horizontal
 scroll region, with a readable stage and native keyboard/focus scrolling. The
@@ -33,3 +34,14 @@ is pending. The 52rem/60rem minimum workspace widths and horizontal phone naviga
 are implementation choices proposed for this review. No owner approval is inferred
 from passing checks. Implementation boundaries and verification results live in the
 [playground module README](../../../src/modules/animationPlayground/README.md#shared-workspace-156).
+
+## Owner feedback revision (2026-12-02)
+
+The owner requested GuideLink-style catalog navigation, choice controls for the
+tabs (with the opening-deal selector as a reference), and Points grouped under
+Table with its variations in Live tuning. Catalog entries now use the shared
+GuideLink bookmarks and addressable query-string navigation. The four top-level
+tabs use controlled ChoiceButton options inside the shared ChoicePanel input
+frame extracted from OpeningDeal. Points is Table → Earned points; its six award
+reasons, all-recipient and winning-amount triggers are on the right. This records
+the requested direction; approval of the revised composition is still pending.

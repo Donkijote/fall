@@ -1,6 +1,6 @@
 import type { Experiment, Study } from "./lab";
 
-export type PlaygroundExperiment = Experiment | "table-bonus" | "clean-table";
+export type PlaygroundExperiment = Experiment | "table-bonus" | "clean-table" | "points";
 
 type Lesson = {
   experiment: PlaygroundExperiment;
@@ -171,6 +171,13 @@ const tableLessons: Lesson[] = [
     libraries: "Three.js · React",
     description:
       "Count each collected pile into its team's pocket on the counter artwork. Quota cards and extra cards enter the same pocket; each extra card adds a bonus point.",
+  },
+  {
+    experiment: "points",
+    label: "Earned points",
+    libraries: "GSAP · React",
+    description:
+      "Choose an award variation in Live tuning, then watch it travel into the scoreboard. Queue awards or reset to replay from zero.",
   },
   {
     experiment: "reset-table",

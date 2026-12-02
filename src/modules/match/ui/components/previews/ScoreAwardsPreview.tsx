@@ -43,7 +43,6 @@ function PreviewTable({
   return (
     <PreviewLayout
       renderLayout={renderLayout}
-      controls={controls}
       playback={
         <>
           {playback}
@@ -55,19 +54,26 @@ function PreviewTable({
           </ActionButton>
         </>
       }
-      catalog={
-        <div className="grid gap-2">
-          {reasons.map((reason) => (
-            <ActionButton key={reason} tone="outline" onClick={() => add(reason)}>
-              {scoreAwardLabel({ reason } as ScoreAward)}
+      controls={
+        <div className="grid gap-4">
+          {controls}
+          <div
+            role="group"
+            aria-label="Award variations"
+            className="grid gap-2 [&_button]:w-full [&_button]:justify-start [&_button]:px-3 [&_button]:text-left [&_button]:whitespace-normal"
+          >
+            {reasons.map((reason) => (
+              <ActionButton key={reason} tone="outline" onClick={() => add(reason)}>
+                {scoreAwardLabel({ reason } as ScoreAward)}
+              </ActionButton>
+            ))}
+            <ActionButton tone="outline" onClick={() => add("count", true)}>
+              All recipients
             </ActionButton>
-          ))}
-          <ActionButton tone="outline" onClick={() => add("count", true)}>
-            All recipients
-          </ActionButton>
-          <ActionButton tone="outline" onClick={() => add("sing", false, true)}>
-            Winning amount
-          </ActionButton>
+            <ActionButton tone="outline" onClick={() => add("sing", false, true)}>
+              Winning amount
+            </ActionButton>
+          </div>
         </div>
       }
       stage={

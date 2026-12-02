@@ -8,13 +8,3 @@
   pointer-events: none;
   content: "";
 }
-
-.opening-deal-options::before {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border: 7px solid transparent;
-  border-image: url("/src/assets/ui/controls/text-input.webp") 22 fill stretch;
-  pointer-events: none;
-  content: "";
-}

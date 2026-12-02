@@ -23,11 +23,7 @@ export function StudyWorkspace({
       >
         <FramedCard className="min-w-0 gap-3 p-4">
           <h2 className="text-sm md:text-base">Animation catalog</h2>
-          <div
-            role="group"
-            aria-label="Animation catalog"
-            className="grid min-w-0 gap-2 [&_button]:w-full [&_button]:justify-start [&_button]:px-3 [&_button]:text-left [&_button]:whitespace-normal"
-          >
+          <div role="group" aria-label="Animation catalog" className="grid min-w-0 gap-2">
             {catalog}
           </div>
         </FramedCard>

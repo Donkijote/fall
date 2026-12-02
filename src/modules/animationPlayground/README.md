@@ -15,21 +15,26 @@ It creates no audio resources during render, including Strict Mode's extra rende
 Every tab uses `ui/components/layout/StudyWorkspace.tsx`: catalog on the left,
 preview stage and playback/reset in the center, animation modifiers on the right.
 Supporting descriptions and scene status remain with the preview. Switching to a
-bonus, Points, any Sing, or live flow replaces the current workspace content;
+bonus, earned-points study, any Sing, or live flow replaces the current workspace content;
 there are no nested preview pages or additional stacked control cards.
 
 | Group                  | Catalog and renderer                                                              | Right panel                                                                                                                                                     |
 | ---------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Card                   | All 11 catalog experiments through the persistent `LabViewport`                   | Speed, easing, embers, pixel ratio, performance HUD, defaults                                                                                                   |
 | Deck stack             | Fan and riffle through the same viewport                                          | Speed, easing, pixel ratio, performance HUD, defaults                                                                                                           |
-| Table                  | All 10 entries: eight lab studies plus Table bonus and Clean table                | Lab tuning with count format/quota or impact options; bonus-specific format, pattern/order/example/dealer/speed; clean-table format/example/seat/reduced motion |
-| Points                 | Six award reasons, all recipients and winning amount through `ScoreAwardsPreview` | Format; reset and reconnect are center playback controls                                                                                                        |
+| Table                  | All 11 entries: eight lab studies plus Table bonus, Clean table and Earned points | Lab tuning with count format/quota or impact options; bonus-specific format, pattern/order/example/dealer/speed; clean-table format/example/seat/reduced motion |
+| Table → Earned points  | The Table → Earned points stage through `ScoreAwardsPreview`                      | Format plus six award reasons, all recipients and winning amount; reset and reconnect are center playback controls                                              |
 | Sings                  | Pair, Patrol, Watchtower, Register, Big House, Small House and Three of a Kind    | Format, declaring seat, speed and reduced motion; Three of a Kind also exposes both combination values                                                          |
 | Sings → Open live flow | The actual `SingFlowPreview` replaces the illustration study                      | Match format, deal example and winning seat; center reset, duplicate delivery and reconnect                                                                     |
 
-`StudyTabs` composes native Base UI tabs with `ActionButton`, retaining arrow-key
-navigation and selected-tab semantics without inheriting the generated tab skins.
-`ActionButton` owns actions, `ChoiceButton` owns the Points format selection,
+`StudyTabs` composes native Base UI tabs with controlled `ChoiceButton` options
+inside `ChoicePanel`, retaining arrow-key navigation and selected-tab semantics.
+`ChoicePanel` promotes the opening-deal selector’s input frame to a shared owner;
+the opening-deal groups reuse it as well. `CatalogLink` composes `GuideLink` leather
+bookmarks with query-string navigation (`study`, `animation`, `sing`), selected-link
+semantics, deep links, modified clicks and Back/Forward support. Changing studies
+through browser history resets the departing preview just like catalog navigation.
+`ActionButton` owns actions, `ChoiceButton` also owns the earned-points format selection,
 `SelectField`/`TextInput` own fields, `BrassCheckbox` owns checkboxes and
 `FramedCard` owns all three brass surfaces. Titles inherit Cinzel Regular.
 Generated primitives, global theme tokens, animation artwork and choreography
@@ -60,13 +65,14 @@ and modifiers; the desktop layout displays all three together.
 ### Verification (2026-12-02)
 
 - `AnimationPlayground.test.tsx` now exercises the actual composed controls and
-  slots for all five tabs, both table bonuses, all seven Sings and live flow,
-  including cleanup when returning from live flow to an illustration. The counting
-  preview also checks host-controlled format changes without duplicate in-stage
+  slots for all four tabs, both table bonuses, all seven Sings and live flow,
+  including cleanup when returning from live flow to an illustration. Deep-link and
+  Back/Forward regression coverage checks that points cleanup survives link navigation.
+  The counting preview also checks host-controlled format changes without duplicate in-stage
   controls, preserving reset and completion behavior.
 - Existing replay, tuning, viewport persistence, Sing asset/error/reduced-motion,
   award queue and cancellation tests remain in their owning modules.
-- Full suite: 124 files / 671 tests pass. Lint, formatting, TypeScript, production
+- Full suite: 124 files / 672 tests pass. Lint, formatting, TypeScript, production
   build and built third-party notice validation pass.
 - Headless Chromium against the existing port 3000 app: 640 composed-layout checks
   (32 catalog entries × ten supported landscape sizes × two themes), plus two
@@ -128,7 +134,7 @@ Verification: `lab.test.ts` checks state and capture intensity;
 
 ## Earned points (#127)
 
-The Points tab embeds the match module's public `ScoreAwardsPreview`, also used
+Table → Earned points embeds the match module's public `ScoreAwardsPreview`, also used
 by the component gallery. Its controls trigger each resolved award source, all
 recipients, a winning amount, or a reconnect snapshot in all three game formats.
 Reset scene cancels any flight and restores zero scores. The study uses the live

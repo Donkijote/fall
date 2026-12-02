@@ -1,6 +1,6 @@
 import { ArrowLeft, Play, RotateCcw } from "lucide-react";
-import { useEffect, useState, useSyncExternalStore } from "react";
-import { Link } from "react-router";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Link, useSearchParams } from "react-router";
 
 import { ActionButton, type PreviewSlots } from "@/components";
 import { Badge } from "@/components/ui/badge";
@@ -16,18 +16,35 @@ import type { Study } from "../application/lab";
 import { LabControls, defaults, type Settings } from "./components/controls/LabControls";
 import { createPreview } from "./components/layout/labPreview";
 import { StudyWorkspace } from "./components/layout/StudyWorkspace";
+import { CatalogLink } from "./components/navigation/CatalogLink";
 import { StudyTabs } from "./components/navigation/StudyTabs";
 import { SingStudies } from "./components/sings/SingStudies";
 
 export function AnimationPlayground() {
   const [audio] = useState(createHowlerAudio);
-  const [study, setStudy] = useState<Study | "points" | "sings">("card");
-  const [selected, setSelected] = useState<PlaygroundExperiment>("flip");
+  const [params, setParams] = useSearchParams();
+  const requestedStudy = params.get("study");
+  const study: Study | "sings" =
+    requestedStudy === "deck" || requestedStudy === "table" || requestedStudy === "sings"
+      ? requestedStudy
+      : "card";
+  const lessons = study === "sings" ? [] : lessonsByStudy[study];
+  const selected: PlaygroundExperiment =
+    lessons.find((item) => item.experiment === params.get("animation"))?.experiment ??
+    lessons[0]?.experiment ??
+    "flip";
   const [settings, setSettings] = useState(defaults);
   const [preview, setPreview] = useState(() => createPreview(audio, 0, settings.effect));
   const { lab } = preview;
   const state = useSyncExternalStore(lab.subscribe, lab.getState);
-  const lessons = study === "points" || study === "sings" ? [] : lessonsByStudy[study];
+  const navigation = `${study}:${selected}`;
+  const previousNavigation = useRef(navigation);
+  useEffect(() => {
+    if (previousNavigation.current === navigation) return;
+    previousNavigation.current = navigation;
+    audio.stop();
+    setPreview((current) => createPreview(audio, current.revision + 1, settings.effect));
+  }, [navigation, audio, settings.effect]);
 
   useEffect(() => () => audio.dispose(), [audio]);
 
@@ -46,19 +63,13 @@ export function AnimationPlayground() {
   }
 
   const catalog = lessons.map((item) => (
-    <ActionButton
+    <CatalogLink
       key={item.experiment}
-      tone={selected === item.experiment ? "primary" : "quiet"}
-      aria-pressed={selected === item.experiment}
-      className="w-full justify-start px-3 text-left whitespace-normal"
-      onClick={() => {
-        audio.stop();
-        setSelected(item.experiment);
-        setPreview((current) => createPreview(audio, current.revision + 1, settings.effect));
-      }}
+      value={item.experiment}
+      selected={selected === item.experiment}
     >
       {item.label}
-    </ActionButton>
+    </CatalogLink>
   ));
   const lesson = lessons.find((item) => item.experiment === selected);
   const renderStudy = (slots: PreviewSlots) => (
@@ -66,14 +77,14 @@ export function AnimationPlayground() {
       {...slots}
       catalog={slots.catalog ?? catalog}
       title={
-        study === "points"
+        selected === "points"
           ? "Earned points"
           : selected === "table-bonus"
             ? "Table build bonus"
             : "Clean table bonus"
       }
       description={
-        study === "points"
+        selected === "points"
           ? "Trigger an award to watch it travel into the scoreboard. Queue awards or reset to replay from zero."
           : lesson?.description
       }
@@ -81,7 +92,7 @@ export function AnimationPlayground() {
   );
 
   function play() {
-    if (selected === "table-bonus" || selected === "clean-table") return;
+    if (selected === "table-bonus" || selected === "clean-table" || selected === "points") return;
     audio.stop();
     audio.prepare();
     setPreview((current) => createPreview(audio, current.revision + 1, settings.effect, selected));
@@ -103,12 +114,13 @@ export function AnimationPlayground() {
         <Tabs
           value={study}
           onValueChange={(value) => {
-            audio.stop();
-            const nextStudy = value as Study | "points" | "sings";
-            setStudy(nextStudy);
-            if (nextStudy !== "points" && nextStudy !== "sings")
-              setSelected(lessonsByStudy[nextStudy][0].experiment);
-            setPreview((current) => createPreview(audio, current.revision + 1, settings.effect));
+            const next = new URLSearchParams(params);
+            next.set("study", value as string);
+            next.delete("sing");
+            if (value !== "sings")
+              next.set("animation", lessonsByStudy[value as Study][0].experiment);
+            else next.delete("animation");
+            setParams(next);
           }}
           className="gap-4"
         >
@@ -116,7 +128,7 @@ export function AnimationPlayground() {
           <TabsContent value={study} keepMounted>
             {study === "sings" ? (
               <SingStudies />
-            ) : study === "points" ? (
+            ) : selected === "points" ? (
               <ScoreAwardsPreview renderLayout={renderStudy} />
             ) : selected === "table-bonus" ? (
               <TableBonusPreview renderLayout={renderStudy} />

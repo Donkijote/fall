@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useSearchParams } from "react-router";
 
-import { ActionButton, type PreviewSlots } from "@/components";
+import { type PreviewSlots } from "@/components";
 import {
   PairSingPreview,
   PatrolSingPreview,
@@ -13,6 +13,7 @@ import {
 } from "@/modules/match";
 
 import { StudyWorkspace } from "../layout/StudyWorkspace";
+import { CatalogLink } from "../navigation/CatalogLink";
 
 const studies = {
   "three-of-a-kind": {
@@ -69,30 +70,24 @@ const choices = [
 ] as const;
 
 export function SingStudies() {
-  const [selected, setSelected] = useState<keyof typeof studies | "live-flow">("pair");
+  const [params] = useSearchParams();
+  const requested = params.get("sing");
+  const selected =
+    requested === "live-flow" || (requested && Object.hasOwn(studies, requested))
+      ? (requested as keyof typeof studies | "live-flow")
+      : "pair";
   const live = selected === "live-flow";
   const study = live ? undefined : studies[selected];
   const catalog = (
     <>
       {choices.map((choice) => (
-        <ActionButton
-          key={choice}
-          tone={selected === choice ? "primary" : "quiet"}
-          className="w-full justify-start px-3 text-left whitespace-normal"
-          aria-pressed={selected === choice}
-          onClick={() => setSelected(choice)}
-        >
+        <CatalogLink parameter="sing" key={choice} value={choice} selected={selected === choice}>
           {studies[choice].name}
-        </ActionButton>
+        </CatalogLink>
       ))}
-      <ActionButton
-        tone={live ? "primary" : "quiet"}
-        className="w-full justify-start px-3 text-left whitespace-normal"
-        aria-pressed={live}
-        onClick={() => setSelected("live-flow")}
-      >
+      <CatalogLink parameter="sing" value="live-flow" selected={live}>
         Open live flow
-      </ActionButton>
+      </CatalogLink>
     </>
   );
   const renderLayout = (slots: PreviewSlots) => (

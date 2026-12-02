@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import type { ReactNode } from "react";
-import { MemoryRouter } from "react-router";
+import { MemoryRouter, useNavigate } from "react-router";
 
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 
@@ -49,15 +49,52 @@ beforeEach(() => vi.clearAllMocks());
 function scene() {
   return JSON.parse(screen.getByLabelText("Scene state").textContent!);
 }
-function open() {
+function HistoryControls() {
+  const navigate = useNavigate();
+  return (
+    <>
+      <button onClick={() => navigate(-1)}>History back</button>
+      <button onClick={() => navigate(1)}>History forward</button>
+    </>
+  );
+}
+function open(initialEntries = ["/dev/animations"]) {
   render(
-    <MemoryRouter>
+    <MemoryRouter initialEntries={initialEntries}>
       <AnimationPlayground />
+      <HistoryControls />
     </MemoryRouter>,
   );
 }
 
+function openPoints() {
+  fireEvent.click(screen.getByRole("tab", { name: /^Table\s*\d/ }));
+  fireEvent.click(screen.getByRole("link", { name: "Earned points" }));
+}
+
 describe("Animation playground", () => {
+  it("opens points through the Table catalog and supports catalog link history without replaying old state", () => {
+    open(["/dev/animations?study=table&animation=points"]);
+    expect(screen.getByRole("tab", { name: /^Table/ })).toHaveAttribute("aria-selected", "true");
+    const points = screen.getByRole("link", { name: "Earned points" });
+    expect(points).toHaveAttribute("aria-current", "page");
+    expect(points.getAttribute("href")).toContain("animation=points");
+    fireEvent.click(screen.getByRole("button", { name: "Clear table" }));
+    expect(document.querySelector("[data-score-award]")).not.toBeNull();
+    fireEvent.click(screen.getByRole("link", { name: "Deal cards" }));
+    expect(document.querySelector("[data-score-award]")).toBeNull();
+    expect(screen.getByLabelText("Scene state")).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "History back" }));
+    expect(screen.getByRole("heading", { name: "Earned points" })).toBeVisible();
+    expect(document.querySelector("[data-score-award]")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "History forward" }));
+    expect(screen.getByRole("link", { name: "Deal cards" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    expect(scene().tableDeals).toBe(0);
+  });
+
   it("places every composed preview in one catalog, stage, playback and modifier workspace", () => {
     open();
     function workspace(control: string, playback = "Reset scene") {
@@ -77,13 +114,24 @@ describe("Animation playground", () => {
     workspace("Motion easing");
     fireEvent.click(screen.getByRole("tab", { name: /^Table\s*\d/ }));
     workspace("Motion easing");
-    fireEvent.click(screen.getByRole("button", { name: "Table bonus" }));
+    fireEvent.click(screen.getByRole("link", { name: "Table bonus" }));
     workspace("Playback speed");
-    fireEvent.click(screen.getByRole("button", { name: "Clean table" }));
+    fireEvent.click(screen.getByRole("link", { name: "Clean table" }));
     workspace("Capturing seat");
-    fireEvent.click(screen.getByRole("tab", { name: "Points" }));
+    openPoints();
+    expect(screen.queryByRole("tab", { name: "Points" })).not.toBeInTheDocument();
     const catalog = screen.getByRole("group", { name: "Animation catalog" });
-    expect(within(catalog).getByRole("button", { name: "Clear table" })).toBeVisible();
+    expect(within(catalog).getByRole("link", { name: "Earned points" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    expect(within(catalog).queryByRole("button")).not.toBeInTheDocument();
+    expect(
+      within(screen.getByRole("complementary", { name: "Animation modifiers" })).getByRole(
+        "button",
+        { name: "Clear table" },
+      ),
+    ).toBeVisible();
     expect(
       within(screen.getByRole("complementary", { name: "Animation modifiers" })).getByRole(
         "button",
@@ -100,7 +148,7 @@ describe("Animation playground", () => {
       "Small House",
       "Three of a Kind",
     ]) {
-      fireEvent.click(screen.getByRole("button", { name }));
+      fireEvent.click(screen.getByRole("link", { name }));
       workspace("Declaring seat");
     }
     expect(
@@ -109,12 +157,12 @@ describe("Animation playground", () => {
         { name: "Combination value" },
       ),
     ).toBeVisible();
-    fireEvent.click(screen.getByRole("button", { name: "Open live flow" }));
+    fireEvent.click(screen.getByRole("link", { name: "Open live flow" }));
     workspace("Deal example", "Reset deal");
     expect(document.querySelector("[data-sing-stage]")).toBeNull();
     expect(document.querySelectorAll("[data-sing-flow-preview]")).toHaveLength(1);
     fireEvent.click(
-      within(screen.getByRole("group", { name: "Animation catalog" })).getByRole("button", {
+      within(screen.getByRole("group", { name: "Animation catalog" })).getByRole("link", {
         name: "Pair",
       }),
     );
@@ -125,14 +173,14 @@ describe("Animation playground", () => {
   it("opens Watchtower and disposes its lookout when switching to another Sing", () => {
     open();
     fireEvent.click(screen.getByRole("tab", { name: "Sings" }));
-    fireEvent.click(screen.getByRole("button", { name: /^Watchtower$/ }));
+    fireEvent.click(screen.getByRole("link", { name: /^Watchtower$/ }));
     expect(screen.getByRole("heading", { name: "Watchtower declaration" })).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Play / replay" }));
     document
       .querySelectorAll("[data-watchtower-stage] .hidden img")
       .forEach((img) => fireEvent.load(img));
     expect(document.querySelector("[data-watchtower-reveal]")).toHaveTextContent(/^Watchtower$/);
-    fireEvent.click(screen.getByRole("button", { name: /^Patrol$/ }));
+    fireEvent.click(screen.getByRole("link", { name: /^Patrol$/ }));
     expect(document.querySelector("[data-watchtower-stage]")).toBeNull();
     expect(screen.getByRole("heading", { name: "Patrol declaration" })).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Play / replay" }));
@@ -145,14 +193,14 @@ describe("Animation playground", () => {
   it("switches between the distinct Pair and Patrol studies and cancels the departing scene", () => {
     open();
     fireEvent.click(screen.getByRole("tab", { name: "Sings" }));
-    fireEvent.click(screen.getByRole("button", { name: /^Patrol$/ }));
+    fireEvent.click(screen.getByRole("link", { name: /^Patrol$/ }));
     expect(screen.getByRole("heading", { name: "Patrol declaration" })).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Play / replay" }));
     document
       .querySelectorAll("[data-patrol-stage] .hidden img")
       .forEach((img) => fireEvent.load(img));
     expect(document.querySelectorAll("[data-patrol-guard]")).toHaveLength(3);
-    fireEvent.click(screen.getByRole("button", { name: /^Pair$/ }));
+    fireEvent.click(screen.getByRole("link", { name: /^Pair$/ }));
     expect(document.querySelector("[data-patrol-stage]")).toBeNull();
     expect(screen.getByRole("heading", { name: "Pair declaration" })).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Play / replay" }));
@@ -160,7 +208,7 @@ describe("Animation playground", () => {
       .querySelectorAll("[data-pair-stage] .hidden img")
       .forEach((img) => fireEvent.load(img));
     expect(document.querySelector("[data-pair-scroll]")).toHaveTextContent(/^Pair$/);
-    fireEvent.click(screen.getByRole("tab", { name: "Points" }));
+    openPoints();
     expect(document.querySelector("[data-pair-stage]")).toBeNull();
   });
 
@@ -182,7 +230,7 @@ describe("Animation playground", () => {
 
   it("isolates the shared points animation and resets or leaves an active flight", () => {
     open();
-    fireEvent.click(screen.getByRole("tab", { name: "Points" }));
+    openPoints();
     expect(screen.getByRole("heading", { name: "Earned points" })).toBeVisible();
     expect(screen.queryByLabelText("Scene state")).not.toBeInTheDocument();
     expect(screen.queryByRole("spinbutton", { name: "Timeline speed" })).not.toBeInTheDocument();
@@ -207,12 +255,12 @@ describe("Animation playground", () => {
     expect(screen.queryByRole("tab", { name: "Table bonus" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Table bonus" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("tab", { name: /^Table\s*\d/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Table bonus" }));
+    fireEvent.click(screen.getByRole("link", { name: "Table bonus" }));
     expect(screen.getByRole("heading", { name: "Table build bonus" })).toBeVisible();
     expect(screen.queryByRole("spinbutton", { name: "Timeline speed" })).not.toBeInTheDocument();
     expect(screen.getByRole("combobox", { name: "Playback speed" })).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Play / replay" }));
-    fireEvent.click(screen.getByRole("button", { name: "Deal cards" }));
+    fireEvent.click(screen.getByRole("link", { name: "Deal cards" }));
     expect(screen.queryByRole("heading", { name: "Table build bonus" })).not.toBeInTheDocument();
     expect(document.querySelector("[data-bonus-card]")).toBeNull();
     expect(screen.getByLabelText("Scene state")).toBeVisible();
@@ -222,12 +270,12 @@ describe("Animation playground", () => {
   it("opens the clean-table study with its own controls and clears it on leave", () => {
     open();
     fireEvent.click(screen.getByRole("tab", { name: /^Table\s*\d/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Clean table" }));
+    fireEvent.click(screen.getByRole("link", { name: "Clean table" }));
     expect(screen.getByRole("heading", { name: "Clean table bonus" })).toBeVisible();
     expect(screen.getByRole("combobox", { name: "Capturing seat" })).toBeVisible();
     expect(screen.getByRole("checkbox", { name: "Reduce motion" })).toBeVisible();
     expect(screen.queryByRole("spinbutton", { name: "Timeline speed" })).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Deal cards" }));
+    fireEvent.click(screen.getByRole("link", { name: "Deal cards" }));
     expect(document.querySelector("[data-clean-table-stage]")).toBeNull();
     expect(screen.getByLabelText("Scene state")).toBeVisible();
   });
@@ -264,7 +312,7 @@ describe("Animation playground", () => {
 
   it("restarts drops directly without an intermediate empty scene", () => {
     open();
-    fireEvent.click(screen.getByRole("button", { name: "Shatter frozen card" }));
+    fireEvent.click(screen.getByRole("link", { name: "Shatter frozen card" }));
     fireEvent.click(screen.getByRole("button", { name: "Play / replay" }));
     expect(scene()).toMatchObject({ cardFalls: 1, cardDropEffect: "ice" });
     fireEvent.click(screen.getByRole("button", { name: "Play / replay" }));
@@ -275,7 +323,7 @@ describe("Animation playground", () => {
   it("prepares the same dealt hand for standalone capture replays", () => {
     open();
     fireEvent.click(screen.getByRole("tab", { name: /^Table\s*\d/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Fall capture" }));
+    fireEvent.click(screen.getByRole("link", { name: "Fall capture" }));
     fireEvent.click(screen.getByRole("button", { name: "Play / replay" }));
     expect(scene()).toMatchObject({ tableDeals: 1, tableCaptures: 1, tablePlays: 0 });
     fireEvent.click(screen.getByRole("button", { name: "Play / replay" }));
@@ -285,8 +333,8 @@ describe("Animation playground", () => {
   it("prepares an existing table card for ordinary capture and keeps replay mounted", () => {
     open();
     fireEvent.click(screen.getByRole("tab", { name: /^Table\s*\d/ }));
-    expect(screen.getByRole("button", { name: "Fall capture" })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Capture card" }));
+    expect(screen.getByRole("link", { name: "Fall capture" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("link", { name: "Capture card" }));
     expect(screen.queryByRole("combobox", { name: "Capture impact" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Play / replay" }));
     expect(scene()).toMatchObject({
@@ -304,7 +352,7 @@ describe("Animation playground", () => {
   it("prepares the cascade board and replays without remounting the viewport", () => {
     open();
     fireEvent.click(screen.getByRole("tab", { name: /^Table\s*\d/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Cascade capture" }));
+    fireEvent.click(screen.getByRole("link", { name: "Cascade capture" }));
     fireEvent.click(screen.getByRole("button", { name: "Play / replay" }));
     expect(scene()).toMatchObject({
       tableDeals: 1,
@@ -321,7 +369,7 @@ describe("Animation playground", () => {
   it("starts counting with an exhausted deck and replays or tunes without remounting", () => {
     open();
     fireEvent.click(screen.getByRole("tab", { name: /^Table\s*\d/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Count cards" }));
+    fireEvent.click(screen.getByRole("link", { name: "Count cards" }));
     expect(screen.getByRole("spinbutton", { name: "Captured cards" })).toHaveValue(26);
     expect(
       within(screen.getByRole("complementary", { name: "Animation modifiers" })).getByRole(
@@ -345,7 +393,7 @@ describe("Animation playground", () => {
 
   it("restarts the active preview when tuning changes and rejects out-of-range values", () => {
     open();
-    fireEvent.click(screen.getByRole("button", { name: "Shake card" }));
+    fireEvent.click(screen.getByRole("link", { name: "Shake card" }));
     fireEvent.click(screen.getByRole("button", { name: "Play / replay" }));
     fireEvent.change(screen.getByRole("spinbutton", { name: "Timeline speed" }), {
       target: { value: "0.5" },
