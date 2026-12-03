@@ -1,7 +1,7 @@
 name: Cleanup Cloudflare Preview
 
 on:
-  pull_request_target:
+  pull_request:
     branches: [develop, main]
     types: [closed]
   workflow_dispatch:
@@ -22,7 +22,11 @@ concurrency:
 
 jobs:
   cleanup:
-    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true
+    # Only same-repository PRs can deploy previews or access cleanup credentials.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.merged == true &&
+      github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: preview
@@ -32,7 +36,8 @@ jobs:
     env:
       PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr-number }}
     steps:
-      # Never check out PR head code in this privileged workflow.
+      # On a merged close, the workflow revision is already on the base branch.
+      # Never check out the PR head or execute its build/install scripts.
       - name: Checkout trusted lifecycle code
         uses: actions/checkout@v4
         with:
