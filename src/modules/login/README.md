@@ -51,7 +51,7 @@ revert when the screen unmounts or reduced motion is enabled.
 
 The screen, atmosphere, shader uniform, and router tests cover form behavior,
 navigation, preference changes, fallback behavior, and renderer cleanup.
-After changing the scene or layout, use the existing app to check both themes,
+After changing the scene or layout, use the existing app to check the dark appearance,
 short portrait and landscape viewports, reduced motion, and mask alignment.
 The unit tests exercise scene behavior without rendering WebGL pixels.
 

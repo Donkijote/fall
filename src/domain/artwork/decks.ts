@@ -17,6 +17,8 @@ export const cardDecks = [
 ] as const;
 
 export type CardDeckId = (typeof cardDecks)[number]["id"];
+export type CardDeckPreference = CardDeckId | "random";
+
 export const defaultCardDeck: CardDeckId = "mountain-keep";
 
 export function isCardDeckId(value: unknown): value is CardDeckId {

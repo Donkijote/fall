@@ -1,5 +1,6 @@
 import gsap from "gsap";
 import { StrictMode, useLayoutEffect } from "react";
+import { MemoryRouter } from "react-router";
 
 import { act, cleanup, fireEvent, render } from "@testing-library/react";
 
@@ -56,14 +57,16 @@ test.each(["1vs1", "1vs2", "2vs2"] as const)(
     playback.dispose.mockClear();
     const view = render(
       <StrictMode>
-        <TavernMatch
-          mode={mode}
-          title="Table"
-          player={{ name: "Traveller" }}
-          returning={false}
-          reducedMotion={false}
-          cancel={vi.fn()}
-        />
+        <MemoryRouter>
+          <TavernMatch
+            mode={mode}
+            title="Table"
+            player={{ name: "Traveller" }}
+            returning={false}
+            reducedMotion={false}
+            cancel={vi.fn()}
+          />
+        </MemoryRouter>
       </StrictMode>,
     );
     expect(playback.frame?.motion?.kind).toBe("deal");
@@ -140,14 +143,16 @@ test.each(
     playback.initial = [{ state: before }];
     const view = render(
       <StrictMode>
-        <TavernMatch
-          mode={mode}
-          title="Table"
-          player={{ name: "Traveller" }}
-          returning={false}
-          reducedMotion={reducedMotion}
-          cancel={vi.fn()}
-        />
+        <MemoryRouter>
+          <TavernMatch
+            mode={mode}
+            title="Table"
+            player={{ name: "Traveller" }}
+            returning={false}
+            reducedMotion={reducedMotion}
+            cancel={vi.fn()}
+          />
+        </MemoryRouter>
       </StrictMode>,
     );
     fireEvent.click(view.container.querySelector('[data-match-hand="local"] button')!);
@@ -198,3 +203,88 @@ test.each(
     view.unmount();
   },
 );
+
+test("live Settings preserves match/artwork through preference changes, resume and Escape", async () => {
+  const { screen, waitFor } = await import("@testing-library/react");
+  const { default: userEvent } = await import("@testing-library/user-event");
+  const { readGamePreferences, updateGamePreferences } =
+    await import("@/infrastructure/preferences/gamePreferences");
+  const { useReducedMotion } = await import("@/infrastructure/ui/hooks/useGamePreferences");
+  localStorage.clear();
+  updateGamePreferences({ cardDeck: "random", motion: "reduced" });
+  const { before } = cleanTablePreview({ mode: "1vs1", example: "capture", player: 0 });
+  playback.initial = [{ state: before, snapshot: true }];
+  const cancel = vi.fn();
+  function LiveMatch() {
+    const reducedMotion = useReducedMotion();
+    return (
+      <TavernMatch
+        mode="1vs1"
+        title="Table"
+        player={{ name: "Traveller" }}
+        returning={false}
+        reducedMotion={reducedMotion}
+        cancel={cancel}
+      />
+    );
+  }
+  const user = userEvent.setup();
+  const view = render(
+    <MemoryRouter>
+      <LiveMatch />
+    </MemoryRouter>,
+  );
+  const state = playback.frame!.state;
+  const face = view.container.querySelector('[data-match-hand="local"] img')!;
+  const src = face.getAttribute("src");
+  const settings = screen.getByRole("button", { name: "Settings" });
+  await user.click(settings);
+  expect(screen.getByRole("dialog", { name: "Settings" })).toBeVisible();
+  expect(view.container.querySelector("[data-tavern-table-scene]")).toHaveAttribute("inert");
+  const blockedHand = view.container.querySelector('[data-match-hand="local"] button')!;
+  expect(blockedHand).toHaveAttribute("aria-disabled", "true");
+  fireEvent.click(blockedHand);
+  expect(playback.frame!.state).toBe(state);
+  act(() => screen.getByRole("combobox", { name: "Card deck" }).focus());
+  await user.keyboard("{ArrowDown}");
+  await user.click(await screen.findByRole("option", { name: "Mountain Keep" }));
+  await user.click(screen.getByRole("switch", { name: "Mute card effects" }));
+  expect(readGamePreferences()).toMatchObject({ muted: true, cardDeck: "mountain-keep" });
+  act(() => updateGamePreferences({ motion: "system", volume: 0.2 }));
+  expect(readGamePreferences().motion).toBe("system");
+  act(() => updateGamePreferences({ motion: "reduced" }));
+  expect(playback.frame!.state).toBe(state);
+  expect(face).toHaveAttribute("src", src);
+  await user.keyboard("{Escape}");
+  await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  await waitFor(() => expect(settings).toHaveFocus());
+  expect(cancel).not.toHaveBeenCalled();
+  expect(view.container.querySelector("[data-tavern-table-scene]")).not.toHaveAttribute("inert");
+  expect(playback.frame!.state).toBe(state);
+  let hidden = false;
+  vi.spyOn(document, "hidden", "get").mockImplementation(() => hidden);
+  act(() => {
+    hidden = true;
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  act(() => {
+    hidden = false;
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  expect(playback.frame!.state).toBe(state);
+  expect(view.container.querySelector('[data-match-hand="local"] img')).toHaveAttribute("src", src);
+  const hand = view.container.querySelector('[data-match-hand="local"] button')!;
+  await waitFor(() => expect(hand).toHaveAttribute("aria-disabled", "false"));
+  fireEvent.click(hand);
+  expect(playback.frame!.motion?.kind).toBe("collect");
+  view.unmount();
+  const next = render(
+    <MemoryRouter>
+      <LiveMatch />
+    </MemoryRouter>,
+  );
+  expect(next.container.querySelector('[data-match-hand="local"] img')).toHaveAttribute(
+    "src",
+    expect.stringContaining("mountain-keep"),
+  );
+});

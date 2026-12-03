@@ -72,7 +72,7 @@ export function TextInput({
       <Input
         {...props}
         className={cn(
-          "min-h-11 rounded-md border-transparent bg-transparent text-base text-artwork-foreground transition-none placeholder:text-artwork-foreground/70 focus-visible:border-transparent focus-visible:ring-0 aria-invalid:border-transparent aria-invalid:ring-0 dark:aria-invalid:border-transparent md:text-sm",
+          "min-h-11 rounded-md border-transparent bg-transparent! text-base text-artwork-foreground transition-none placeholder:text-artwork-foreground/70 focus-visible:border-transparent focus-visible:ring-0 aria-invalid:border-transparent! aria-invalid:ring-0 md:text-sm",
           leadingIcon && "ps-10",
           className,
         )}

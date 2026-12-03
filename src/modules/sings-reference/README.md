@@ -34,7 +34,7 @@ eligibility stay in the domain; related discrepancies are tracked in #109.
 keyboard filter composition, and the reset flow. The rulebook's integration test
 covers chapter and position restoration. Run `pnpm check`,
 `pnpm exec vitest run`, and `pnpm build`. For manual verification, reuse port
-3000 and check Hall and guide entry/return, both themes, touch and keyboard,
+3000 and check Hall and guide entry/return, the dark appearance, touch and keyboard,
 reduced motion, small landscape, and notched landscape.
 
 The module entry point also exports `singsGallery` for the development-only

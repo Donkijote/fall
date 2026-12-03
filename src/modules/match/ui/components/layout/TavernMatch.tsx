@@ -1,11 +1,17 @@
 import gsap from "gsap";
+import { Settings } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import woodenDoor from "@/assets/icons/wooden-door.svg";
 import landscape from "@/assets/lobby/tavern-match/table-landscape.webp";
 import { ActionButton } from "@/components/actions/ActionButton";
+import { DeckArtworkContext } from "@/components/cards/useDeckArtwork";
 import { Icon } from "@/components/icons/Icon";
+import type { CardDeckId } from "@/domain/artwork/decks";
 import type { GameMode } from "@/domain/entities/GameState";
+import { chooseMatchCardDeck } from "@/infrastructure/adapters/cards/cardArtwork";
+import { readGamePreferences } from "@/infrastructure/preferences/gamePreferences";
+import { SettingsDialog } from "@/modules/settings";
 
 import { useGSAP } from "@gsap/react";
 
@@ -36,20 +42,31 @@ type TavernMatchProps = {
   cancel: () => void;
 };
 
-export function TavernMatch({
+export function TavernMatch(props: TavernMatchProps) {
+  const [deck] = useState(() => chooseMatchCardDeck(readGamePreferences().cardDeck));
+  return (
+    <DeckArtworkContext value={deck}>
+      <TavernMatchContent {...props} deck={deck} />
+    </DeckArtworkContext>
+  );
+}
+
+function TavernMatchContent({
   mode,
   title,
   player,
   returning,
   reducedMotion,
   cancel,
-}: TavernMatchProps) {
+  deck,
+}: TavernMatchProps & { deck: CardDeckId }) {
   const seats = getMatchSeats(mode);
   const guestCount = useSimulatedLobby(seats.length, returning);
   const connectedCount = guestCount + 1;
   const ready = connectedCount === seats.length;
   const [waitingFaded, setWaitingFaded] = useState(false);
   const [bonusFeedbackBusy, setBonusFeedbackBusy] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [leaveOpen, setLeaveOpen] = useState(false);
   const background = useMatchBackground();
   const leaveButton = useRef<HTMLButtonElement>(null);
@@ -68,9 +85,9 @@ export function TavernMatch({
   useLayoutEffect(() => {
     if (background) {
       setBonusFeedbackBusy(false);
-      if (ready) setWaitingFaded(true);
     }
-  }, [background, ready]);
+    if (ready && (background || reducedMotion)) setWaitingFaded(true);
+  }, [background, ready, reducedMotion]);
 
   const hasBoard = Boolean(match.frame);
   const finished = match.frame?.state.phase === "gameOver" && !match.frame.motion;
@@ -78,9 +95,9 @@ export function TavernMatch({
   useEffect(() => {
     if (reducedMotion || typeof WebGL2RenderingContext === "undefined") return;
     void import("../../../adapters/three/MatchCardCanvas")
-      .then(({ preloadMatchCardArt }) => preloadMatchCardArt())
+      .then(({ preloadMatchCardArt }) => preloadMatchCardArt(deck))
       .catch(() => {}); // The match canvas handles unavailable graphics.
-  }, [reducedMotion]);
+  }, [reducedMotion, deck]);
 
   useLayoutEffect(() => {
     if (hasBoard && !returning && !background && document.activeElement === document.body) {
@@ -95,6 +112,7 @@ export function TavernMatch({
         event.defaultPrevented ||
         event.repeat ||
         leaveOpen ||
+        settingsOpen ||
         returning
       )
         return;
@@ -104,7 +122,7 @@ export function TavernMatch({
 
     window.addEventListener("keydown", handleEscape);
     return () => window.removeEventListener("keydown", handleEscape);
-  }, [cancel, finished, leaveOpen, returning, showWaiting]);
+  }, [cancel, finished, leaveOpen, returning, showWaiting, settingsOpen]);
 
   useGSAP(
     () => {
@@ -125,7 +143,7 @@ export function TavernMatch({
       data-tavern-match=""
       className="[container-type:size] absolute inset-0 isolate overflow-hidden bg-background"
     >
-      <div data-tavern-table-scene="" className="absolute inset-0 isolate">
+      <div data-tavern-table-scene="" inert={settingsOpen} className="absolute inset-0 isolate">
         <picture
           data-match-artwork=""
           aria-hidden="true"
@@ -144,7 +162,7 @@ export function TavernMatch({
             completeMotion={match.completeMotion}
             reducedMotion={reducedMotion}
             returning={returning}
-            paused={leaveOpen || bonusFeedbackBusy}
+            paused={settingsOpen || leaveOpen || bonusFeedbackBusy}
             bonusFeedbackBusy={setBonusFeedbackBusy}
             close={cancel}
             leaveControl={
@@ -153,7 +171,7 @@ export function TavernMatch({
                 iconOnly
                 tone="quiet"
                 aria-label="Leave match"
-                className="pointer-events-auto col-start-3 row-start-1 text-artwork-foreground drop-shadow-[0_2px_3px_var(--artwork-shadow)] hover:bg-transparent hover:text-gold dark:hover:bg-transparent"
+                className="pointer-events-auto col-start-3 row-start-1 text-artwork-foreground drop-shadow-[0_2px_3px_var(--artwork-shadow)] hover:bg-transparent! hover:text-gold"
                 onClick={() => setLeaveOpen(true)}
               >
                 <Icon icon={woodenDoor} className="size-6" />
@@ -199,6 +217,19 @@ export function TavernMatch({
           />
         </div>
       )}
+      {hasBoard && !returning && (
+        <ActionButton
+          iconOnly
+          tone="quiet"
+          aria-label="Settings"
+          aria-haspopup="dialog"
+          className="absolute top-[max(0.5rem,var(--safe-area-top))] right-[calc(max(var(--safe-area-left),var(--safe-area-right),0.25rem)+2.75rem)] z-20 text-artwork-foreground"
+          onClick={() => setSettingsOpen(true)}
+        >
+          <Settings aria-hidden="true" className="size-6" />
+        </ActionButton>
+      )}
+      <SettingsDialog open={settingsOpen && !returning} onOpenChange={setSettingsOpen} inMatch />
       <LeaveMatchDialog
         open={leaveOpen && !returning}
         setOpen={setLeaveOpen}

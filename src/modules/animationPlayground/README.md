@@ -108,7 +108,7 @@ New animations must extend the existing workspace and catalog conventions.
    keyboard navigation, replay/reset and departure cleanup. Run the relevant
    component/lifecycle regressions, formatting/lint and production build checks.
    Check the [supported landscape sizes](../../../docs/design/README.md#supported-viewport-policy)
-   in both themes, including scrolling and readable controls. Record the new study,
+   in the dark appearance, including scrolling and readable controls. Record the new study,
    ownership and verification here; keep design decisions and any adopted artwork
    provenance in the owning design documentation and credits inventory.
 

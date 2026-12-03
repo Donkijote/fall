@@ -6,7 +6,6 @@ import { useNavigate, useSearchParams } from "react-router";
 import { StorageKeys, StorageService } from "@/application/services/StorageService";
 import { Button } from "@/components/ui/button";
 import type { User } from "@/domain/entities/User";
-import { ThemeToggle } from "@/infrastructure/ui/components/theme/ThemeToggle";
 import { TavernPicker } from "@/modules/tavern";
 import { RULES_PATH, SINGS_SHEETS } from "@/routes/Routes";
 
@@ -45,7 +44,6 @@ export const BottomNavbar = () => {
               active={active === "Daily"}
               onClick={() => setActive("Daily")}
             />
-            <ThemeToggle />
           </div>
           <Button
             size="icon"

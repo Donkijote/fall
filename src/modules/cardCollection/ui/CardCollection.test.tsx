@@ -9,7 +9,7 @@ import { CardCollection } from "./CardCollection";
 
 beforeEach(() => localStorage.clear());
 
-test("previews all 40 cards and persists a pack change with its matching back", async () => {
+test("previews all 40 cards without changing the saved deck preference", async () => {
   const user = userEvent.setup();
   render(
     <MemoryRouter>
@@ -20,7 +20,7 @@ test("previews all 40 cards and persists a pack change with its matching back", 
   const oldFace = screen.getByRole("img", { name: "1 of coins" }).getAttribute("src");
   await user.click(screen.getByRole("combobox", { name: "Card deck" }));
   await user.click(await screen.findByRole("option", { name: "Maritime Guild" }));
-  await waitFor(() => expect(readGamePreferences().cardDeck).toBe("maritime-guild"));
+  await waitFor(() => expect(readGamePreferences().cardDeck).toBe("random"));
   expect(screen.getByRole("img", { name: "1 of coins" })).not.toHaveAttribute("src", oldFace);
   expect(screen.getByRole("img", { name: "Maritime Guild shared card back" })).toHaveAttribute(
     "src",

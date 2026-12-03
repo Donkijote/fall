@@ -1,17 +1,12 @@
-import { FlaskConical, Layers, LayoutGrid, Monitor, Moon, Sun } from "lucide-react";
-import { useTheme } from "next-themes";
+import { FlaskConical, Layers, LayoutGrid } from "lucide-react";
 import { useEffect, useId, useRef } from "react";
 import { Link, useLocation } from "react-router";
 
-import { ActionButton, BronzeArrow, ChoiceButton, ModalContent, SelectField } from "@/components";
-import { DeckPicker } from "@/components/cards/DeckPicker";
-import { useDeckArtwork } from "@/components/cards/useDeckArtwork";
+import { ActionButton, BronzeArrow, ModalContent, SelectField } from "@/components";
 import { BronzeSlider } from "@/components/controls/BronzeSlider";
 import { WaxSwitch } from "@/components/controls/WaxSwitch";
-import { MotionDialog as Dialog } from "@/components/surfaces/PopupMotion";
 import { DialogClose, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
-import { ToggleGroup } from "@/components/ui/toggle-group";
 import {
   resetGamePreferences,
   updateGamePreferences,
@@ -24,20 +19,19 @@ import {
   CREDITS_PATH,
 } from "@/routes/Routes";
 
-type HomeSettingsProps = { open: boolean; onOpenChange: (open: boolean) => void };
+import { DeckPreferences } from "./DeckPreferences";
 
-const appearances = [
-  { value: "light", label: "Light", icon: Sun },
-  { value: "dark", label: "Dark", icon: Moon },
-  { value: "system", label: "System", icon: Monitor },
-];
+export type SettingsDialogProps = {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  inMatch?: boolean;
+};
+
 const rowClassName = "flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3";
 const sectionClassName = "text-base";
 
-function SettingsContent({ open, onOpenChange }: HomeSettingsProps) {
-  const { theme, setTheme } = useTheme();
+export function SettingsContent({ open, onOpenChange, inMatch }: SettingsDialogProps) {
   const { volume, muted, motion } = useGamePreferences();
-  const { deck: cardDeck } = useDeckArtwork();
   const id = useId();
   const location = useLocation();
   const creditsLink = useRef<HTMLAnchorElement>(null);
@@ -49,55 +43,16 @@ function SettingsContent({ open, onOpenChange }: HomeSettingsProps) {
   }, [open, location.key, location.state]);
 
   return (
-    <ModalContent className="home-settings max-h-[calc(100dvh-var(--safe-area-top)-var(--safe-area-bottom)-2rem)] grid-rows-[auto_minmax(0,1fr)_auto] gap-4 overflow-hidden sm:max-w-xl">
+    <ModalContent className="top-[calc((100dvh+var(--safe-area-top)-var(--safe-area-bottom))/2)] max-h-[calc(100dvh-var(--safe-area-top)-var(--safe-area-bottom)-2rem)] max-w-[min(36rem,calc(100%-2rem-2*max(var(--safe-area-left),var(--safe-area-right))))]! grid-rows-[auto_minmax(0,1fr)_auto] gap-4 overflow-hidden">
       <DialogHeader className="min-h-11 justify-center pr-12">
         <DialogTitle className="text-2xl font-normal">Settings</DialogTitle>
         <DialogDescription className="sr-only">
-          Appearance, card deck, audio, and accessibility preferences.
+          Card deck, audio, and accessibility preferences.
         </DialogDescription>
       </DialogHeader>
       <div className="min-h-0 [scrollbar-width:none] overflow-y-auto overscroll-contain [&::-webkit-scrollbar]:hidden">
         <>
-          <section aria-labelledby={`${id}-general`}>
-            <h2 id={`${id}-general`} className={sectionClassName}>
-              General
-            </h2>
-            <div className={rowClassName}>
-              <span id={`${id}-appearance`} className="font-medium">
-                Appearance
-              </span>
-              <ToggleGroup
-                aria-labelledby={`${id}-appearance`}
-                value={[theme ?? "system"]}
-                onValueChange={(values) => {
-                  if (values[0]) setTheme(values[0]);
-                }}
-                variant="outline"
-              >
-                {appearances.map(({ value, label, icon: Icon }) => (
-                  <ChoiceButton iconOnly key={value} value={value} aria-label={label} title={label}>
-                    <Icon aria-hidden="true" className="size-5" />
-                  </ChoiceButton>
-                ))}
-              </ToggleGroup>
-            </div>
-          </section>
-          <BronzeArrow tone="faded" className="my-3 h-0.5 w-full" />
-          <section aria-labelledby={`${id}-cards`}>
-            <h2 id={`${id}-cards`} className={sectionClassName}>
-              Cards
-            </h2>
-            <div className={rowClassName}>
-              <span id={`${id}-deck`} className="font-medium">
-                Card deck
-              </span>
-              <DeckPicker
-                value={cardDeck}
-                labelledBy={`${id}-deck`}
-                onValueChange={(cardDeck) => updateGamePreferences({ cardDeck })}
-              />
-            </div>
-          </section>
+          <DeckPreferences inMatch={inMatch} />
           <BronzeArrow tone="faded" className="my-3 h-0.5 w-full" />
           <section aria-labelledby={`${id}-audio`}>
             <h2 id={`${id}-audio`} className={sectionClassName}>
@@ -179,12 +134,11 @@ function SettingsContent({ open, onOpenChange }: HomeSettingsProps) {
               tone="quiet"
               onClick={() => {
                 resetGamePreferences();
-                setTheme("system");
               }}
             >
               Reset preferences
             </ActionButton>
-            {import.meta.env.DEV && (
+            {import.meta.env.DEV && !inMatch && (
               <div role="group" aria-label="Development tools" className="flex flex-wrap gap-2">
                 <ActionButton
                   tone="quiet"
@@ -221,24 +175,20 @@ function SettingsContent({ open, onOpenChange }: HomeSettingsProps) {
         </>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <ActionButton
-          tone="quiet"
-          nativeButton={false}
-          render={<Link ref={creditsLink} to={CREDITS_PATH} onClick={() => onOpenChange(false)} />}
-          role="link"
-        >
-          Credits & licenses
-        </ActionButton>
+        {!inMatch && (
+          <ActionButton
+            tone="quiet"
+            nativeButton={false}
+            render={
+              <Link ref={creditsLink} to={CREDITS_PATH} onClick={() => onOpenChange(false)} />
+            }
+            role="link"
+          >
+            Credits & licenses
+          </ActionButton>
+        )}
         <DialogClose render={<ActionButton tone="primary" />}>Done</DialogClose>
       </div>
     </ModalContent>
-  );
-}
-
-export function HomeSettings({ open, onOpenChange }: HomeSettingsProps) {
-  return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <SettingsContent open={open} onOpenChange={onOpenChange} />
-    </Dialog>
   );
 }

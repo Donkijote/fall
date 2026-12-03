@@ -17,3 +17,6 @@ the screen test verifies selection and all 40 accessible faces.
 The screen uses the shared `HallReturnAction` for its header's **Back to Hall**
 control, matching the other developer screens. Its explicit home `Link` preserves
 ordinary navigation without the Help-focus restoration reserved for guide returns.
+
+As of #161, collection browsing is local preview state and leaves the saved
+Random/named match preference untouched. Settings owns preference selection.

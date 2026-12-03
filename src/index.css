@@ -18,7 +18,8 @@
   src: url("./assets/fonts/SplineSans-Variable.ttf") format("truetype");
 }
 
-@custom-variant dark (&:is(.dark *));
+/* Generated primitives retain their dark utilities in this single-appearance app. */
+@custom-variant dark (&:is(:root, :root *));
 @custom-variant standalone (@media (display-mode: standalone));
 
 @theme {
@@ -96,45 +97,11 @@ body {
   --safe-area-right: var(--native-safe-area-right, env(safe-area-inset-right, 0px));
   --safe-area-bottom: var(--native-safe-area-bottom, env(safe-area-inset-bottom, 0px));
   --safe-area-left: var(--native-safe-area-left, env(safe-area-inset-left, 0px));
-  --gold: oklch(0.7185 0.1076 79.31);
+  color-scheme: dark;
   --artwork-foreground: oklch(0.9223 0.0332 83.71);
   --artwork-shadow: oklch(0.1898 0.0094 255.63);
   --brand-red: oklch(0.45 0.14 25.3317);
-  --background: oklch(0.9396 0.0246 83.42);
-  --foreground: oklch(0.2892 0.0152 71.46);
-  --card: oklch(0.9715 0.0171 84.59);
-  --card-foreground: var(--foreground);
-  --popover: var(--card);
-  --popover-foreground: var(--foreground);
-  --primary: var(--brand-red);
-  --primary-foreground: oklch(from var(--brand-red) 0.985 0.004 h);
-  --secondary: oklch(0.8893 0.0311 81.75);
-  --secondary-foreground: var(--foreground);
-  --muted: oklch(0.9073 0.0241 79.74);
-  --muted-foreground: oklch(0.4984 0.0336 72.01);
-  --accent: var(--secondary);
-  --accent-foreground: var(--foreground);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.923 0.003 48.717);
-  --input: var(--border);
-  --ring: var(--primary);
-  --chart-1: oklch(0.869 0.005 56.366);
-  --chart-2: oklch(0.553 0.013 58.071);
-  --chart-3: oklch(0.444 0.011 73.639);
-  --chart-4: oklch(0.374 0.01 67.558);
-  --chart-5: oklch(0.268 0.007 34.298);
   --radius: 0.625rem;
-  --sidebar: var(--card);
-  --sidebar-foreground: var(--foreground);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: var(--accent);
-  --sidebar-accent-foreground: var(--accent-foreground);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
-}
-
-.dark {
   --gold: oklch(0.8161 0.0762 76.96);
   --background: oklch(0.2398 0.0062 214.42);
   --foreground: var(--artwork-foreground);

@@ -7,10 +7,12 @@ export function DeckPicker({
   value,
   onValueChange,
   labelledBy,
+  label = "Card deck",
 }: {
   value: CardDeckId;
   onValueChange: (value: CardDeckId) => void;
   labelledBy?: string;
+  label?: string;
 }) {
   return (
     <SelectField
@@ -24,7 +26,7 @@ export function DeckPicker({
         if (isCardDeckId(next)) onValueChange(next);
       }}
       triggerProps={{
-        "aria-label": labelledBy ? undefined : "Card deck",
+        "aria-label": labelledBy ? undefined : label,
         "aria-labelledby": labelledBy,
         className: "min-h-11 min-w-44",
       }}

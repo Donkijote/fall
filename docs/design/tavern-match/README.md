@@ -474,3 +474,16 @@ cards 350ms apart, plays hold for 750ms, cascade pickups wait 700ms between targ
 and the final packet holds 850ms before disappearing. Automatic turns and queued
 deals wait 800ms. These are still reading pauses between instant placements;
 normal-motion timing and the existing artwork/points reading holds are unchanged.
+
+## Match Settings (#161)
+
+A gear beside Leave opens the [shared Settings dialog](../settings/README.md).
+The board becomes inert while the modal owns input/focus. Play, opponents and
+timers continue; this is not a local pause. Current-match card artwork is frozen
+at entry; changed deck preferences apply to the next match. Audio and motion
+changes use existing preference owners immediately. Escape dismisses Settings
+without opening Leave, then focus returns to the gear.
+
+Chromium checks covered short landscape layout, normal/reduced motion changes
+with dealt cards, mute and deck changes, and unchanged current-match artwork.
+Native iOS/Android, Safari and Firefox remain untested.

@@ -1,6 +1,7 @@
 import { useState } from "react";
 
-import { HomeSettings } from "../../HomeSettings";
+import { SettingsDialog } from "@/modules/settings";
+
 import { HomeUtilities } from "../../HomeUtilities";
 import { PlayerSystemsDock } from "../navigation/PlayerSystemsDock";
 
@@ -16,7 +17,7 @@ function NavigationPreview() {
         <h4 className="text-sm">Player systems dock</h4>
         <PlayerSystemsDock />
       </div>
-      <HomeSettings open={open} onOpenChange={setOpen} />
+      <SettingsDialog open={open} onOpenChange={setOpen} />
     </div>
   );
 }

@@ -4,10 +4,10 @@ import { useSearchParams } from "react-router";
 import { StorageKeys, StorageService } from "@/application/services/StorageService";
 import type { User } from "@/domain/entities/User";
 import { WelcomeModal } from "@/infrastructure/ui/components/modal/WelcomeModal";
+import { SettingsDialog } from "@/modules/settings";
 import { TavernPicker } from "@/modules/tavern";
 
 import { CardHall } from "./CardHall";
-import { HomeSettings } from "./HomeSettings";
 
 const hudPreview = import.meta.env.MODE === "development";
 const previewProgress = { level: 12, experience: { value: 680, maximum: 1000 } };
@@ -47,7 +47,7 @@ export function HomeLobby() {
         origin={tavernOrigin}
         onClose={() => setPanel(null)}
       />
-      <HomeSettings
+      <SettingsDialog
         open={Boolean(player) && panel === "settings"}
         onOpenChange={(open) => setPanel(open ? "settings" : null)}
       />
