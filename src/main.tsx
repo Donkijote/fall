@@ -6,8 +6,6 @@ import { initializeNativeSafeArea } from "@/infrastructure/adapters/platform/nat
 import { hasMacOsWindowChrome } from "@/infrastructure/adapters/platform/nativeWindowChrome";
 import { AppRouter } from "@/routes/Router";
 
-import "./index.css";
-
 void initializeNativeSafeArea().catch((error: unknown) => {
   console.error("Could not initialize native safe areas", error);
 });

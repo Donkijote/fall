@@ -18,7 +18,8 @@
   src: url("./assets/fonts/SplineSans-Variable.ttf") format("truetype");
 }
 
-@custom-variant dark (&:is(.dark *));
+/* Generated primitives retain their dark utilities in this single-appearance app. */
+@custom-variant dark (&:is(:root, :root *));
 @custom-variant standalone (@media (display-mode: standalone));
 
 @theme {

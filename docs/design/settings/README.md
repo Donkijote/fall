@@ -49,3 +49,8 @@ The header/footer stay fixed while the body scrolls. Chromium verification cover
 all ten landscape sizes in the design standard (568×320 through 1920×1080),
 keyboard Escape/focus return, live motion/mute changes and artwork stability.
 Physical iOS/Android, native safe areas, Safari and Firefox remain untested.
+
+The sole palette and browser color scheme are defined in `src/index.css` on
+`:root`. HTML loads the stylesheet before app JavaScript; no dark class or inline
+color-scheme style is required. Generated primitive dark utilities remain active
+through the global CSS variant.

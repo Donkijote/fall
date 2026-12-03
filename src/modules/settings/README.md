@@ -15,10 +15,12 @@ there is no separate preview selector or confirmation action. Reset restores Ran
 next match; the concrete match deck comes from its own artwork context. Outside
 matches, Random uses the existing default artwork for neutral examples.
 
-The dark semantic tokens live directly on `:root`; the HTML document declares
-its dark class and color scheme before JS. Legacy `fall-theme` values are ignored,
+The dark semantic tokens and `color-scheme: dark` live directly on `:root` in
+`src/index.css`. HTML loads that stylesheet before app JavaScript, with no theme
+class or inline color-scheme style. Legacy `fall-theme` values are ignored,
 OS appearance has no owner/listener, and resetting preferences cannot switch theme.
-The dark class remains solely for unchanged generated primitive styles. App-owned
+The CSS `dark` variant always matches the root and its descendants to retain
+unchanged generated primitive styles independently of OS appearance. App-owned
 styles use unconditional utilities, including overrides of generated styles.
 
 The modal retains native focus trapping, Escape/dismissal, GSAP presence cleanup,
