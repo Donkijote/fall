@@ -290,8 +290,8 @@ performed by the local regression suite.
   Apply one of the release labels before merging when a release is intended.
 - Reusing a release tag for a different source commit fails rather than
   deploying new assets under an old version. Use a new version label instead.
-- A failed release job blocks its production deployment. Release signing,
-  tagging, changelog, and release-sync behavior are otherwise unchanged.
+- A failed release job blocks its production deployment. Release signing and
+  tagging retain their existing protections.
 - Release checkout and tag pushes use the workflow's built-in `GITHUB_TOKEN`
   with `contents: write`; they do not depend on the personal `TOKEN` secret.
   If a workflow fix is needed before a release tag is created, merge the fix
@@ -301,6 +301,62 @@ performed by the local regression suite.
   the original **Release** run. It reuses the same release artifact, retained
   for seven days, instead of rebuilding a potentially different branch.
 - Production deployments are serialized independently of Preview deployments.
+
+#### Release sync and recovery
+
+After **Release** (including its production deployment) succeeds, **Sync Release**
+reads that run's `release.json` and verifies its published GitHub release and tag
+source commit. The published version is authoritative for all release labels:
+`release/major`, `release/minor`, `release/patch`, and `release/current`. Sync never
+computes another bump. Release retains this small metadata artifact for 90 days;
+the production build remains available for seven days. Older runs can use the
+metadata inside their original build artifact while it is retained.
+
+1. `sync/release-<version>` carries the exact released package version and one
+   correctly spaced changelog heading into `main`. GitHub's
+   `createCommitOnBranch` API signs the commit, and sync verifies the signature
+   before opening its PR and enabling a normal merge through the existing rules.
+2. After that PR merges, sync reads `main` again and creates
+   `sync/develop-<version>` at its merged tip. Automatic deletion of the first
+   branch cannot affect this second branch. Its PR targets `develop`, keeps
+   release ancestry, and leaves newer develop work for GitHub's normal merge.
+   Resolve any conflicts in this existing PR and use a merge commit to retain
+   ancestry; do not overwrite develop.
+3. Both PRs receive only `kind/internal` and are assigned to their creator. They
+   have no release label, so merging them cannot publish or deploy another
+   release. Develop retains the released version until the next release.
+
+Sync uses the existing `TOKEN` secret, a user token with repository contents and
+pull-request write access, so its PR events trigger **Report Build Status**.
+That independent workflow runs formatting/lint, coverage, and build against the
+PR head on opening, reopening, update, and readiness. No status is fabricated and
+signature or required-check branch rules are not bypassed. The built-in
+`GITHUB_TOKEN` downloads artifacts with read permissions. Sync runs are serialized
+without cancellation; GitHub API clients and orchestration are in
+`scripts/sync-release.mjs`, with regressions in `scripts/sync-release.test.mjs`.
+
+To recover safely:
+
+- Inspect the successful **Release** run, published tag, both sync PRs, and the
+  **Sync Release** summary (`pr_main` / `pr_develop` outputs name the actual PRs).
+  If main is still waiting for review or merge, finish its existing PR first.
+- Rerun a failed **Sync Release** job to resume with the same metadata. To use
+  the current workflow after a workflow fix, run **Sync Release** manually on
+  `develop` with the original successful **Release** run ID as `release-run-id`.
+  This resumes sync without publishing or deploying. Do not rerun **Release**
+  to repair a sync failure, or bump the package manually.
+- A retry reuses open PRs and signed branches, skips an already merged main
+  sync, and reports success without changes when develop has already received
+  the release. It never force-pushes a sync branch. An unexpected branch tip,
+  unverified commit, or newer main version stops for inspection.
+- If metadata has expired, stop automated recovery and inspect the published
+  release/tag and deployed metadata before a manual PR using the same two-branch
+  flow. Do not guess a version from labels or the latest package file. If a
+  sync was reverted, inspect that revert before restoring anything.
+- v0.3.0 was already recovered by PR #169; it needs no further release or sync.
+  Live verification of a future sync should confirm GitHub marks its API commit
+  verified and the develop PR receives the required `report-build-status` check.
+  Local regression tests simulate those contracts without publishing a release.
 
 GitHub Pages was disabled on 2026-11-18 and the remote `deployment` branch
 was deleted. The legacy publishing workflow is already absent from `develop`;
