@@ -214,7 +214,9 @@ Both paths check formatting, lint, tests, and the build before uploading assets.
   in progress may finish. Existing previews are retained on opt-out or an
   unmerged close (and the last status is historical). Reopen/re-add the label to
   deploy the current head. There is no automatic deletion on an unmerged close.
-- **Cleanup Cloudflare Preview** runs on merge, regardless of current labels.
+- **Cleanup Cloudflare Preview** runs on same-repository PR merges through
+  `pull_request: closed`, regardless of current labels. Fork PRs skip cleanup,
+  matching deployment eligibility; unmerged closes also skip it.
   It waits for the same lock, checks the PR is merged, and deletes only that
   PR's named Preview and all its deployments. Production, other PRs and manual
   previews are untouched. Deleting an absent Preview is successful. Its fresh
@@ -223,10 +225,13 @@ Both paths check formatting, lint, tests, and the build before uploading assets.
   GitHub queues at most 100 runs per group; if cleanup is canceled because that
   queue is full, retry it after the queue drains. Retry a failed run in Actions, or run
   `gh workflow run cleanup-cloudflare-preview.yml -f 'pr-number=130'`.
-  This uses trusted workflow code through `pull_request_target`; it never checks
-  out or executes PR head code. Automatic runs require the workflow on the base
-  branch. Preview deployments continue using `pull_request`, never privileged
-  execution of fork code.
+  This checks out the workflow revision, already merged into the base branch
+  for automatic runs, and never checks out PR head code or runs build/install
+  scripts. It avoids `pull_request_target`, which GitHub restricts by default on
+  public repositories. Automatic cleanup requires this workflow change on the
+  base branch. For merges missed while the old trigger was blocked, dispatch
+  cleanup with each merged PR number after the fix lands; rerunning the old
+  failed runs retains their blocked workflow revision.
 - Manual deployment accepts a trusted `branch` input and an optional
   `preview-name`, always using `wrangler preview` even for `main`. Names use
   `manual-<slug>-<source-hash>` so manual resources cannot collide with PR
