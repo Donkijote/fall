@@ -292,6 +292,11 @@ performed by the local regression suite.
   deploying new assets under an old version. Use a new version label instead.
 - A failed release job blocks its production deployment. Release signing,
   tagging, changelog, and release-sync behavior are otherwise unchanged.
+- Release checkout and tag pushes use the workflow's built-in `GITHUB_TOKEN`
+  with `contents: write`; they do not depend on the personal `TOKEN` secret.
+  If a workflow fix is needed before a release tag is created, merge the fix
+  into `main` with the original release label to retry the intended version.
+  Rerunning the failed run uses its original workflow revision.
 - To retry a failed production upload, rerun the failed **Deploy Main** job in
   the original **Release** run. It reuses the same release artifact, retained
   for seven days, instead of rebuilding a potentially different branch.
