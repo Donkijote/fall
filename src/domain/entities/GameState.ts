@@ -1,6 +1,7 @@
 import type { User } from "@/domain/entities/User";
 
-import type { Card, CardWithKey } from "./Card";
+import type { Card, CardKey, CardWithKey } from "./Card";
+import type { SingDeal } from "./SingDeal";
 
 export type Phase =
   | "init"
@@ -42,7 +43,25 @@ export interface GameConfig {
   targetPoints: number;
 }
 
+export type ScoreAward = {
+  /** Stable within a match stream; authoritative servers may supply their own IDs. */
+  id: string;
+  side: string;
+  player: string;
+  amount: number;
+  reason: "opening" | "sing" | "sing-penalty" | "clear" | "fall" | "count" | "other";
+  detail?: string;
+  source: "table" | "hand" | "collector";
+  /** Resolved source cards, in deal order. Presentation must not infer winners. */
+  sourceCards?: CardKey[];
+};
+
 export interface GameState {
+  /** Private declaration ledger for the active deal; never broadcast to opponents. */
+  singDeal?: SingDeal;
+  singDealNumber?: number;
+  /** Cumulative resolved awards. Snapshots establish a baseline rather than replaying history. */
+  scoreAwards?: ScoreAward[];
   players: Player[];
   table: Card[];
   deck: Card[];

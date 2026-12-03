@@ -1,4 +1,4 @@
-import type { GameState } from "../entities/GameState";
+import type { GameState, ScoreAward } from "../entities/GameState";
 
 export const TARGET_SCORE = 24;
 
@@ -6,15 +6,49 @@ export function awardPoints(
   state: GameState,
   playerId: string,
   pts: number,
+  provenance: Pick<ScoreAward, "reason" | "source" | "detail" | "sourceCards"> = {
+    reason: "other",
+    source: "table",
+  },
 ): GameState {
   if (pts <= 0) return state;
 
+  return applyScoreDelta(state, playerId, pts, provenance);
+}
+
+/** Penalties always deduct the stated amount, including below zero. */
+export function deductPoints(
+  state: GameState,
+  playerId: string,
+  pts: number,
+  provenance: Pick<ScoreAward, "reason" | "source" | "detail" | "sourceCards">,
+): GameState {
+  if (!Number.isFinite(pts) || pts <= 0) return state;
+  return applyScoreDelta(state, playerId, -pts, provenance);
+}
+
+function applyScoreDelta(
+  state: GameState,
+  playerId: string,
+  pts: number,
+  provenance: Pick<ScoreAward, "reason" | "source" | "detail" | "sourceCards">,
+): GameState {
   const player = state.players.find((p) => p.id === playerId);
   if (player?.team === undefined || player?.team === null) return state;
 
   const teamKey = String(player.team);
   return {
     ...state,
+    scoreAwards: [
+      ...(state.scoreAwards ?? []),
+      {
+        id: `score:${(state.scoreAwards?.length ?? 0) + 1}`,
+        side: teamKey,
+        player: playerId,
+        amount: pts,
+        ...provenance,
+      },
+    ],
     scores: {
       ...state.scores,
       values: {
@@ -28,13 +62,8 @@ export function awardPoints(
 /**
  * If any side reaches TARGET_SCORE, flip phase to 'gameOver' and set winner.
  */
-export function checkGameOver(
-  state: GameState,
-  target = TARGET_SCORE,
-): GameState {
-  const winnerEntry = Object.entries(state.scores.values).find(
-    ([, score]) => score >= target,
-  );
+export function checkGameOver(state: GameState, target = TARGET_SCORE): GameState {
+  const winnerEntry = Object.entries(state.scores.values).find(([, score]) => score >= target);
   if (!winnerEntry) return state;
 
   const [winnerKey] = winnerEntry;
@@ -45,60 +74,41 @@ export function checkGameOver(
   };
 }
 
-/**
- * End-of-round counting rule:
- * - 1v1: each player counts up to 20; extras are +1 point each
- * - 1v1v1: dealer counts up to 13; other players up to 12; extras +1 each
- * - 2v2: each team counts up to 20 (sum of captures of teammates); extras +1 each (to team score)
- */
+export function getCountingGroups(state: GameState) {
+  const groups = new Map<
+    number,
+    { side: number; playerId: string; cards: number; quota: number }
+  >();
+  for (const player of state.players) {
+    const quota =
+      state.scores.type === "individual" && state.players.length === 3
+        ? player.id === state.dealer
+          ? 13
+          : 12
+        : 20;
+    groups.set(player.team, {
+      side: player.team,
+      playerId: player.id,
+      cards: (groups.get(player.team)?.cards ?? 0) + player.collected.length,
+      quota,
+    });
+  }
+  return [...groups.values()];
+}
+
 export function applyCountingRule(state: GameState): GameState {
   if (state.phase !== "roundEnd") return state;
 
-  const playerCount = state.players.length;
-  const dealerIndex = state.players.findIndex((p) => p.id === state.dealer);
-
-  let nextState = { ...state };
-
-  if (state.scores.type === "team") {
-    // 2v2: aggregate by team
-    const teams = new Map<number, { id: string; total: number }>(); // teamId -> total cards
-    for (const p of nextState.players) {
-      if (p.team === undefined || p.team === null) continue;
-      const total = (teams.get(p.team)?.total ?? 0) + p.collected.length;
-      teams.set(p.team, { id: p.id, total });
-    }
-
-    for (const [, { id, total }] of teams.entries()) {
-      const extra = Math.max(0, total - 20);
-      if (extra > 0) {
-        nextState = awardPoints(nextState, id, extra);
-      }
-    }
-  } else {
-    // Individual: 1v1 or 1v1v1
-    if (playerCount === 2) {
-      // 1v1
-      for (const p of nextState.players) {
-        const extra = Math.max(0, p.collected.length - 20);
-        if (extra > 0) {
-          nextState = awardPoints(nextState, p.id, extra);
-        }
-      }
-    } else if (playerCount === 3) {
-      // 1v1v1
-      nextState.players.forEach((p, idx) => {
-        const limit = idx === dealerIndex ? 13 : 12;
-        const extra = Math.max(0, p.collected.length - limit);
-        if (extra > 0) {
-          nextState = awardPoints(nextState, p.id, extra);
-        }
-      });
-    }
+  let next = state;
+  for (const group of getCountingGroups(state)) {
+    next = awardPoints(next, group.playerId, group.cards - group.quota, {
+      reason: "count",
+      source: "collector",
+    });
   }
-
-  // Clean players' collected cards for next round
-  nextState.players.forEach((p) => (p.collected = []));
-
-  // After applying extras, check for winner
-  return checkGameOver(nextState);
+  next = checkGameOver(next, state.config.targetPoints);
+  return {
+    ...next,
+    players: next.players.map((player) => ({ ...player, collected: [] })),
+  };
 }

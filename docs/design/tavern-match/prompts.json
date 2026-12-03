@@ -1,0 +1,264 @@
+{
+  "art_direction": "../art-direction.md",
+  "outputs": [
+    {
+      "file": "mockup-simplified.png",
+      "method": "reconstructed",
+      "references": ["../tavern/mockup-detailed.png"],
+      "prompt": "Create three views of the same 2v2 oak table from a fixed near-overhead camera. The waiting state shows a mode title, three occupied seats, one open seat and a cancel action. Opening play clears those controls, shows four shared face-up cards, puts the deck by the dealer and highlights the active portrait. A later view tests the space with sixteen shared cards."
+    },
+    {
+      "file": "mockup-detailed.png",
+      "method": "reconstructed",
+      "references": ["mockup-simplified.png", "../tavern/mockup-detailed.png"],
+      "prompt": "Show the crowded 2v2 table with four compact edge portraits. Give each seat a small collector pile separate from its hand, and put the draw deck beside the dealer. Keep the local hand visible and highlight the active portrait with a brass ring and caret. Keep shared cards legible and the oak free of props.",
+      "refinements": [
+        "Label the top seat Ally · Dealer and the right seat Opponent. Preserve the draw deck and all four collector piles in place."
+      ]
+    },
+    {
+      "file": "background.png",
+      "method": "reconstructed",
+      "references": ["mockup-simplified.png"],
+      "prompt": "Wide landscape standalone painting based on the top waiting panel. Match the steep view from the local seat. Keep the far edge narrower than the near edge, with the near lip in the foreground and the oak surface occupying almost the entire frame. Leave a narrow strip of the inn above it, with a blue window and shelf candle on the left and a hearth on the right. Keep the tabletop clear and omit UI, text and furniture around the table.",
+      "notes": "Export the full 1672 × 941 image at WebP quality 85."
+    },
+    {
+      "file": "../../../src/assets/lobby/tavern-match/victory-crest.webp",
+      "method": "reconstructed",
+      "references": ["background.png"],
+      "prompt": "Create an isolated text-free crest for Fall on transparent alpha. Center an original playing-card cup on a hammered gold coin with a dotted rim. Add laurel, brass rod and a blank oxblood pennant with a pointed lower edge. Use no national symbols or heraldry.",
+      "notes": "Generated as an isolated prop on an alpha sprite sheet. Export the individual silhouette to WebP quality 87 with its transparency."
+    },
+    {
+      "file": "../../../src/assets/lobby/tavern-match/defeat-crest.webp",
+      "method": "reconstructed",
+      "references": ["background.png"],
+      "prompt": "Create an isolated text-free defeat crest for Fall on transparent alpha. Use a fractured steel version of the original dotted-rim cup coin, a horizontal sword, and blank torn slate fabric. Use no national symbols or heraldry.",
+      "notes": "Generated as an isolated prop on an alpha sprite sheet. Export the individual silhouette to WebP quality 87 with its transparency."
+    },
+    {
+      "file": "../../../src/assets/lobby/tavern-match/waiting-sign.webp",
+      "method": "reconstructed",
+      "references": ["background.png"],
+      "prompt": "Create an isolated front-facing dark oak Tavern sign with brass suspension loops, a brass rim and restrained engraving at the edges. Keep the entire center blank for live text and controls. Use transparent alpha.",
+      "notes": "Generated as an isolated prop on an alpha sprite sheet. Export the individual silhouette to WebP quality 87 with its transparency."
+    },
+    {
+      "file": "../../../src/assets/lobby/tavern-match/leave-parchment.webp",
+      "method": "reconstructed",
+      "references": ["background.png"],
+      "prompt": "Create an isolated front-facing blank parchment in a stitched brown leather mount with brass rivets. Center an oxblood wax seal stamped with a playing-card cup on the top edge. Keep the entire writing area blank. Use transparent alpha.",
+      "notes": "Generated as an isolated prop on an alpha sprite sheet. Export the individual silhouette to WebP quality 87 with its transparency."
+    },
+    {
+      "file": "../../../src/assets/lobby/tavern-match/dealer-board.webp",
+      "method": "recorded",
+      "references": [
+        "../../../src/assets/lobby/tavern-match/waiting-sign.webp",
+        "../../../src/assets/lobby/tavern-match/leave-parchment.webp"
+      ],
+      "prompt": "Paint a front-facing dark oak dealer board in stitched leather with brass studs, a pair of fanned card backs at the top, and a broad blank dark interior for live text and choices. Use transparent alpha and omit lettering and heraldry.",
+      "notes": "Standalone ImageGen prop. Trim the transparent margin and export at 960 px wide as WebP quality 87."
+    },
+    {
+      "file": "../../../src/assets/lobby/tavern-match/capture-tray.webp",
+      "method": "reconstructed",
+      "references": ["capture-count-mockup.png"],
+      "prompt": "Isolated front-on blank medieval capture tray with a stitched brown leather frame, one warm brass rail, a round card-and-coin crest, and abacus beads at the sides. Keep the interior empty for live controls and use a transparent exterior with neutral lighting.",
+      "notes": "Trim the transparent margin and export the continuous frame at 960 × 410 WebP."
+    },
+    {
+      "file": "../../../src/assets/lobby/tavern-match/result-standings.webp",
+      "method": "recorded",
+      "references": ["../../../src/assets/lobby/tavern-match/victory-crest.webp"],
+      "prompt": "Paint a wide, low-profile dark walnut standings plaque with an aged brass rim, clipped corners and restrained engraving at the edges. Keep the center blank and dark for live standings. Use transparent alpha and omit lettering and heraldry.",
+      "notes": "Generated as an isolated prop on an alpha sprite sheet and exported to WebP."
+    },
+    {
+      "file": "../../../src/assets/lobby/tavern-match/result-return.webp",
+      "method": "recorded",
+      "references": ["../../../src/assets/lobby/tavern-match/victory-crest.webp"],
+      "prompt": "Paint a blank oxblood enamel action plate with sculpted aged brass trim, chamfered corners and a tiny rivet on either side. Leave a broad empty center for the action label. Use transparent alpha and omit lettering and heraldry.",
+      "notes": "Generated as an isolated prop on an alpha sprite sheet and exported to WebP."
+    },
+    {
+      "file": "overlay-mockups.png",
+      "method": "recorded",
+      "references": [
+        "background.png",
+        "../../../src/assets/lobby/tavern-match/victory-crest.webp",
+        "../../../src/assets/lobby/tavern-match/defeat-crest.webp",
+        "../../../src/assets/lobby/tavern-match/waiting-sign.webp",
+        "../../../src/assets/lobby/tavern-match/leave-parchment.webp",
+        "../../../src/assets/lobby/tavern-match/dealer-board.webp",
+        "../../../src/assets/lobby/tavern-match/result-standings.webp",
+        "../../../src/assets/lobby/tavern-match/result-return.webp"
+      ],
+      "prompt": "Assemble live captures of the approved Tavern overlays: Team Match waiting, Free-for-All score plaques, phone landscape Victory, portrait Defeat and leave confirmation, and tablet Team Match Defeat. Preserve the live type and cup-stamped coin art. Include the illustrated opening-deal controls.",
+      "notes": "Composed from screenshots of the local match using the approved assets. The scoreboard shown in this historical capture was superseded by scoreboard-mockup.png."
+    },
+    {
+      "file": "../../../src/assets/lobby/tavern-match/seat-plaque.webp",
+      "method": "reconstructed",
+      "references": ["mockup-detailed.png", "../../../src/assets/ui/actions/outline.webp"],
+      "prompt": "Standalone dark blackened iron nameplate with a single slim bronze rim and softly rounded inward corner cutouts. Front-on with neutral lighting and a transparent exterior. Leave the face clear for live text.",
+      "notes": "Trim and export at 240 × 60 WebP. Keep the corner cuts within the end slices."
+    },
+    {
+      "file": "../../../src/assets/lobby/tavern-match/turn-pointer.webp",
+      "method": "reconstructed",
+      "references": ["mockup-detailed.png"],
+      "prompt": "Standalone small right-pointing amber and bronze arrowhead for an active seat. Use a solid face and softly beveled edges with neutral light and a transparent exterior.",
+      "notes": "Trim and export at 48 × 56 WebP."
+    },
+    {
+      "file": "scoreboard-mockup.png",
+      "method": "reconstructed",
+      "references": ["mockup-detailed.png"],
+      "prompt": "Preserve the Tavern match scene. Replace the scoreboard backplate with charcoal woven cloth on a bronze crossbar, scalloped ends and embroidered oak sprigs. Keep three ivory number tiles and the blue sword, red cup, and green wooden club wax seals."
+    },
+    {
+      "file": "../../../src/assets/lobby/tavern-match/score-pennant.webp",
+      "method": "reconstructed",
+      "references": ["scoreboard-mockup.png"],
+      "prompt": "Generate a standalone wide charcoal cloth pennant with a bronze crossbar and finials, inward-scalloped ends, and embroidered oak sprigs at both ends. Keep the center clear for live scores. Front-on with neutral lighting and a transparent exterior."
+    },
+    {
+      "file": "../../../src/assets/lobby/tavern-match/score-ivory-tile.webp",
+      "method": "reconstructed",
+      "references": ["scoreboard-mockup.png"],
+      "prompt": "Generate a standalone blank landscape ivory tile with softened corners and a thin worn gold bevel. Front-on with neutral lighting and a transparent exterior."
+    },
+    {
+      "file": "../../../src/assets/lobby/tavern-match/score-seal-sword.webp",
+      "method": "reconstructed",
+      "references": ["scoreboard-mockup.png"],
+      "prompt": "Blue wax seal with an embossed sword. Front-on with neutral lighting and a transparent exterior."
+    },
+    {
+      "file": "../../../src/assets/lobby/tavern-match/score-seal-cup.webp",
+      "method": "reconstructed",
+      "references": ["scoreboard-mockup.png"],
+      "prompt": "Oxblood wax seal with an embossed goblet. Front-on with neutral lighting and a transparent exterior."
+    },
+    {
+      "file": "../../../src/assets/lobby/tavern-match/score-seal-club.webp",
+      "method": "reconstructed",
+      "references": ["scoreboard-mockup.png"],
+      "prompt": "Forest-green wax seal with an embossed wooden club. Front-on with neutral lighting and a transparent exterior."
+    },
+    {
+      "file": "capture-count-mockup.png",
+      "method": "reconstructed",
+      "references": ["overlay-mockups.png", "scoreboard-mockup.png"],
+      "prompt": "Keep the illustrated capture tray and title. Align team nameplates at the top, tuck an ivory card counter into each stitched leather pocket, center a brass bonus coin, and place a team wax seal at the bottom right. Show a curled parchment Extra card! ribbon in the awarded slot."
+    },
+    {
+      "file": "../../../src/assets/lobby/tavern-match/capture-bonus-coin.webp",
+      "method": "reconstructed",
+      "references": ["capture-count-mockup.png"],
+      "prompt": "Single blank antique brass coin with a rounded rim, fine inner beading, and a recessed matte face with a restrained laurel accent. Front-on with neutral lighting and a transparent exterior."
+    },
+    {
+      "file": "../../../src/assets/lobby/tavern-match/capture-ribbon.webp",
+      "method": "reconstructed",
+      "references": ["capture-count-mockup.png"],
+      "prompt": "Single blank low parchment ribbon with curled ends, about 4:1. Front-on, neutral lighting and a transparent exterior."
+    },
+    {
+      "file": "../../../src/assets/lobby/tavern-match/capture-pocket-blue.webp",
+      "method": "reconstructed",
+      "references": ["capture-count-mockup.png"],
+      "prompt": "Walnut leather pocket with a scooped upper lip and blue piping and stitches. Front-on with neutral lighting and a transparent exterior."
+    },
+    {
+      "file": "../../../src/assets/lobby/tavern-match/capture-pocket-red.webp",
+      "method": "reconstructed",
+      "references": ["capture-count-mockup.png"],
+      "prompt": "Walnut leather pocket with a scooped upper lip and red piping and stitches. Front-on with neutral lighting and a transparent exterior."
+    },
+    {
+      "file": "../../../src/assets/lobby/tavern-match/capture-pocket-green.webp",
+      "method": "reconstructed",
+      "references": ["capture-count-mockup.png"],
+      "prompt": "Walnut leather pocket with a scooped upper lip and green piping and stitches. Front-on with neutral lighting and a transparent exterior."
+    },
+    {
+      "file": "../../../src/assets/lobby/tavern-match/capture-ivory-tile.webp",
+      "method": "reconstructed",
+      "references": ["capture-count-mockup.png"],
+      "prompt": "Blank ivory tally tile with small engraved gold oak leaf flourishes in its top corners. Front-on with neutral lighting and a transparent exterior."
+    },
+    {
+      "file": "opening-deal-mockup.jpg",
+      "method": "supplied",
+      "references": [],
+      "notes": "Approved Dealer’s Ledger layout supplied by the user. Live selectors explain deal order and bonus pattern beside a parchment preview."
+    },
+    {
+      "file": "../../../src/assets/lobby/tavern-match/opening-preview.webp",
+      "method": "reconstructed",
+      "references": ["opening-deal-mockup.jpg"],
+      "prompt": "Standalone blank warm ivory parchment preview panel, landscape 1.5:1, aged folded inward corners and subtle paper grain. Leave all writing space empty. Front-on, neutral lighting, transparent exterior.",
+      "notes": "Trim the transparent margin and export to WebP. Preview diagrams and numbered tiles render independently."
+    },
+    {
+      "file": "waiting-seats-mockup.jpg",
+      "method": "supplied",
+      "references": [],
+      "notes": "Approved bronze occupied-seat token concept. Preserve the empty wooden chair glyph for open seats."
+    },
+    {
+      "file": "../../../src/assets/lobby/tavern-match/occupied-seat-token.webp",
+      "method": "reconstructed",
+      "references": ["waiting-seats-mockup.jpg"],
+      "prompt": "Create a standalone perfectly round aged bronze seat token with a raised softly rounded rim. Stamp a bold dark silhouette of a medieval traveller seated on a stool at a tavern table with a tankard. Use neutral lighting and a transparent exterior, with no lettering. Ensure the silhouette reads at 32–36 pixels.",
+      "notes": "Trim transparent margins and export at 144 × 144 WebP."
+    },
+    {
+      "file": "clean-table-plaque.png",
+      "method": "recorded",
+      "references": [
+        "../../../src/assets/ui/surfaces/brass-frame.webp",
+        "../../../src/assets/lobby/tavern-match/seat-plaque.webp",
+        "../../../src/assets/ui/actions/primary.webp"
+      ],
+      "provider": "OpenAI built-in image_gen",
+      "model": null,
+      "generation_date": "2026-11-23",
+      "approved_date": "2026-11-23",
+      "prompt": "Use case: stylized-concept.\nAsset type: standalone transparent-background UI reward plaque for Fall, a proprietary medieval Spanish-deck card game.\nCreate ONE isolated front-facing achievement plaque, intended to display about 320 pixels wide by 210 pixels tall in a game. Wide 3:2 landscape canvas, 1536 by 1024 preferred, transparent exterior. The plaque occupies nearly the whole canvas with a small clean transparent margin and a self-contained soft cast shadow. A broad sturdy silhouette with subtly clipped corners, dark cool charcoal and blue-gray slate/leather interior, an aged matte brass rim with restrained etched corner flourishes and a few rivets. Tiny original fan of three blank ivory playing cards at the top centre suggests a captured, cleared table; make it a modest crest, not a large illustration. No suit artwork copied from an existing deck. The inner writing area must be spacious, very dark, quiet and blank, occupying most of the plaque: it will receive a live ivory heading, a live points coin at centre, and a live small recipient label below. Do not paint any lettering, words, symbols resembling letters, numerals or points values anywhere. Do not paint a central coin, because the app supplies its own live coin. The dark opaque inner panel is essential so this reward stays readable over a busy warm brown wooden tavern table.\nPaint matte believable materials with broad value groups and selective detail: cool slate and blue-gray shadows, warm ivory at the small card crest, muted aged brass around the silhouette. Grounded painterly medieval game UI prop, finely crafted but readable at small size. Neutral light, crisp silhouette, no global amber wash. No neon, no bloom, no floating particles, no dramatic flames, no background scenery, no table or room, no mockup, no screenshot, no multiple variants, no checkerboard painted into the image. Keep the centre flat and unadorned for text. This is a standalone production-ratio prop, not a full game screen.",
+      "refinements": [
+        "Edit image 1, the draft clean-table reward plaque, to match Fall's ACTUAL existing UI artwork instead of introducing a different metallic style.\nReference roles: image 2 is the shipped brass-frame.webp and is the authoritative border color, finish and ornament reference. Image 3 is the shipped seat-plaque.webp, authoritative for its restrained slim border profile and dark inset. Image 4 is the shipped primary.webp action plate, authoritative for shallow bevels and controlled edge highlights. These references are materials/style references only: do not add the red button face.\nPreserve a standalone 3:2 landscape reward plaque with an ample blank charcoal interior and a small three-blank-card crest at the top centre. Keep all writing areas blank: the app will supply live ivory title, points badge and recipient; no lettering, no numerals and no central coin.\nCorrect the frame substantially: use the same darker warm brown bronze and aged brass as the references, with narrow muted honey/ochre highlights only along fine raised edges, deep brown recesses and a subtle reddish-brown undertone in the bevel. Match the reference brass's visual color directly. Make the frame notably slimmer, using finely stepped concentric rails and delicate shallow corner leaf engraving consistent with image 2. Remove the first draft's broad pale yellow gold slabs, coarse hammered/pitted gold texture, chunky rivets, oversized corner masses and bright gold foil appearance. Keep highlights restrained and directional; the midtones should read like the reference brown antique brass, not yellow jewelry gold. Reduce the crest frame bulk and use that same bronze. Keep the tiny blank cards warm muted ivory.\nThe goal is one native-looking sibling of the existing Fall nameplates, buttons and framed surfaces. Retain the dark, quiet interior for strong readable contrast over the wooden game table, but use near-neutral charcoal rather than conspicuous blue slate. Original painterly medieval UI, matte materials, shallow detail. No glow, no bloom, no yellow haze, no golden background or scene.\nOutput only the isolated revised plaque on a genuinely transparent alpha exterior, with clean anti-aliased silhouette and at most a tight neutral shadow hugging the edge. Remove the broad warm mist around the original draft. Keep the intended 1536 x 1024 aspect and resolution, with small transparent margins. No extra variants or game screenshot."
+      ],
+      "notes": "Standalone 1536 × 1024 transparent-alpha prop. Generate the initial text-only draft with prompt, then edit that output with the refinement: image 1 is the generated draft; images 2–4 are the three references in order. The user rejected the initial broad yellow-gold frame and approved the revised slim bronze/brass frame for implementation on 2026-11-23. Only the selected revised master and export are adopted; no rejected concept is shipped. The model ID is not exposed by the built-in tool. Live Cinzel heading and PointsBadge are separate DOM content. The original prompts reserve space for a recipient, but the 2026-11-23 turn-based presentation review removes that visible caption; recipient attribution remains in the accessible score feedback. Provider-term review remains separate and pending."
+    },
+    {
+      "file": "../../../src/assets/lobby/tavern-match/clean-table-plaque.webp",
+      "method": "recorded",
+      "references": ["clean-table-plaque.png"],
+      "notes": "Export the approved standalone master at 768 × 512 using WebP quality 87, alpha quality 100. Preserve the full 3:2 composition and alpha without cropping, recoloring or embedding labels. Shared by live clean-table feedback and the animation playground; preload before capture completes."
+    },
+    {
+      "file": "matching-card-frame.png",
+      "method": "recorded",
+      "references": [
+        "../../../src/assets/ui/surfaces/brass-frame.webp",
+        "../../../src/assets/lobby/tavern-match/clean-table-plaque.webp"
+      ],
+      "provider": "OpenAI built-in image_gen",
+      "model": null,
+      "generation_date": "2026-11-23",
+      "prompt": "Edit image 1, Fall's shipped square brass frame, into ONE standalone portrait illustrated earned-card frame, using image 2 only as the authoritative bronze/brass palette and painting-style reference. This is an actual runtime game-art overlay for a Spanish playing card, not a screenshot or mockup.\nOutput a portrait 1008 × 1408 canvas, exact 63:88 aspect ratio if possible. The entire central rounded-rectangle opening must be genuinely transparent alpha, approximately the central 80 percent of the canvas width AND 80 percent of its height. The surrounding exterior must also be fully transparent. Only the metal frame itself is painted. No opaque or translucent inner panel, no paper, no card face, no gray checkerboard, no backdrop, no scene, no lettering or numbers.\nRetain Fall's specific dark brown antique bronze/brass, warm restrained honey edge highlights, reddish-brown recesses and fine painterly leaf detail seen in the references. Do not make pale yellow gold or glossy jewelry metal. Convert the frame to a substantial but elegant portrait silhouette: one unmistakable raised bronze rail with a thin luminous gold inner bevel, and four sculpted corner brackets with small curled leaf engravings. The corner flourishes should sit outward from the central opening, leaving the card's entire rank and suit artwork visible. The frame must remain clearly recognizable when rendered around a card only 40–90 pixels wide; prioritize bold silhouette and coherent light catching rails over microscopic filigree. Aim for a painted band about ten percent of the total width along each side, enclosing the 80-percent transparent opening. Keep all four sides continuous and symmetrical, with softly rounded corners following a playing card. Add no oversized gems, no rivets, no trophy crest, no diamond particles.\nNeutral front-on lighting, shallow readable bevels. No glow, no bloom, no cast shadow, no gold mist or spread outside the rail. The app will animate a band of light ALONG the metal using this asset's own alpha, so only the frame's metal should be opaque. Transparent inside and outside is essential. A complete standalone portrait frame at production resolution, not cropped from another image.",
+      "notes": "Standalone illustrated matching-card overlay generated by editing the shipped brass frame with the selected bonus plaque as a palette reference. Actual master is 1070 × 1470 RGBA; centre and exterior alpha were verified zero before export. The transparent opening preserves card ranks and suits. The model ID is not exposed by the tool. Generation provenance does not complete the separate pending provider-term review."
+    },
+    {
+      "file": "../../../src/assets/lobby/tavern-match/matching-card-frame.webp",
+      "method": "recorded",
+      "references": ["matching-card-frame.png"],
+      "notes": "Normalize the full master to the card aspect ratio at 504 × 704 WebP, quality 90 and alpha quality 100, without cropping or adding shadows. Render beyond the card edge so the whole face stays visible. Reuse the same alpha as the shine mask; no background glow or expanding ring. The asset is shared by the live game and playground."
+    }
+  ],
+  "retired_export_evidence": "../../artwork-provenance/retired-portrait-exports.json"
+}

@@ -1,4 +1,4 @@
-import { expect } from "vitest";
+import { expect } from "vite-plus/test";
 
 import { mockedStateWithPlayers } from "@/application/store/gameStore";
 import { createDeck } from "@/domain/rules/deck";
@@ -22,6 +22,17 @@ describe("Deal", () => {
     expect(state).toStrictEqual({
       ...stateWithDealer,
       dealer: stateWithDealer.players[0].id,
+      scoreAwards: [
+        {
+          id: "score:1",
+          side: "1",
+          player: "1",
+          amount: 10,
+          reason: "opening",
+          source: "table",
+          sourceCards: ["coins-1", "coins-2", "coins-3", "coins-4"],
+        },
+      ],
       scores: {
         type: "individual",
         values: {

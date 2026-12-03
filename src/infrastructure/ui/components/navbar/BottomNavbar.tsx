@@ -1,109 +1,73 @@
-import { clsx } from "clsx";
+import { CirclePlay, Gift, Scale, ScrollText, Settings, UserRound } from "lucide-react";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 
-import { BottomSidebar } from "@/infrastructure/ui/components/navbar/BottomSidebar";
+import { StorageKeys, StorageService } from "@/application/services/StorageService";
+import { Button } from "@/components/ui/button";
+import type { User } from "@/domain/entities/User";
+import { TavernPicker } from "@/modules/tavern";
 import { RULES_PATH, SINGS_SHEETS } from "@/routes/Routes";
-
-import {
-  faCirclePlay,
-  faGear,
-  faGift,
-  faScaleBalanced,
-  faScroll,
-  faUser,
-} from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 export const BottomNavbar = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-
+  const player = StorageService.get<User>(StorageKeys.FALL_USER);
   const [active, setActive] = useState("");
-  const [isOpen, setIsOpen] = useState(
-    Boolean(searchParams.get("bottomSidebar")),
-  );
+  const [isOpen, setIsOpen] = useState(Boolean(searchParams.get("bottomSidebar")));
 
   return (
     <>
-      <BottomSidebar
-        isOpen={isOpen}
+      <TavernPicker
+        open={isOpen}
+        canPlay={Boolean(player?.id)}
         onClose={() => {
           setIsOpen(false);
           setActive("");
         }}
       />
-
-      <div className="bottom-0 px-4 pb-3 pt-2 bg-white/5 backdrop-blur-md border-white/10 fixed z-50 w-full border-t shadow-[0_-4px_20px_rgba(0,0,0,0.4)]">
-        <div className="max-w-2xl relative mx-auto flex items-center justify-between">
-          {/* Left Items */}
-          <div className="gap-4 sm:gap-12 flex items-center">
+      <nav
+        aria-label="Main navigation"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-sidebar-border bg-sidebar pt-3 pr-[calc(0.5rem+var(--safe-area-right))] pb-[max(0.75rem,var(--safe-area-bottom))] pl-[calc(0.5rem+var(--safe-area-left))] text-sidebar-foreground"
+      >
+        <div className="mx-auto grid max-w-2xl grid-cols-[1fr_auto_1fr] items-center gap-2">
+          <div className="flex items-center justify-around gap-1">
             <NavItem
-              icon={<FontAwesomeIcon icon={faUser} />}
+              icon={<UserRound />}
               label="Profile"
               active={active === "Profile"}
               onClick={() => setActive("Profile")}
             />
             <NavItem
-              icon={<FontAwesomeIcon icon={faGift} />}
+              icon={<Gift />}
               label="Daily"
               active={active === "Daily"}
               onClick={() => setActive("Daily")}
             />
           </div>
-
-          {/* Center Play Button */}
-          <div className="-top-12 absolute left-1/2 -translate-x-1/2 transform">
-            <button
-              onClick={() => {
-                setActive("Play");
-                setIsOpen(true);
-              }}
-              className={clsx(
-                "px-4 py-5 bg-accent-gold hover:bg-yellow-500 shadow-xl border-white relative z-10 cursor-pointer rounded-full border-4 transition-all duration-300",
-                {
-                  "shadow-yellow-400/40 scale-110": active === "Play",
-                },
-              )}
-            >
-              <FontAwesomeIcon
-                icon={faCirclePlay}
-                className="text-white text-4xl drop-shadow-xl"
-              />
-            </button>
-            <div className="w-24 h-6 bg-yellow-300/20 blur-xl absolute top-1/2 left-1/2 z-0 -translate-x-1/2 -translate-y-1/2 rounded-full" />
-          </div>
-
-          {/* Right Items */}
-          <div className="gap-4 sm:gap-12 flex items-center">
+          <Button
+            size="icon"
+            className="-mt-8 size-20 rounded-full shadow-lg"
+            aria-label="Play"
+            onClick={() => {
+              setActive("Play");
+              setIsOpen(true);
+            }}
+          >
+            <CirclePlay className="size-10" />
+          </Button>
+          <div className="flex items-center justify-around gap-1">
+            <NavItem icon={<Scale />} label="Rules" onClick={() => navigate(RULES_PATH)} />
+            <NavItem icon={<ScrollText />} label="Sings" onClick={() => navigate(SINGS_SHEETS)} />
             <NavItem
-              icon={<FontAwesomeIcon icon={faScaleBalanced} />}
-              label="Rules"
-              active={active === "Rules"}
-              onClick={() => {
-                setActive("Rules");
-                navigate(RULES_PATH);
-              }}
-            />
-            <NavItem
-              icon={<FontAwesomeIcon icon={faScroll} />}
-              label="Sings"
-              active={active === "Sings"}
-              onClick={() => {
-                setActive("Sings");
-                navigate(SINGS_SHEETS);
-              }}
-            />
-            <NavItem
-              icon={<FontAwesomeIcon icon={faGear} />}
+              icon={<Settings />}
               label="Settings"
               active={active === "Settings"}
               onClick={() => setActive("Settings")}
             />
           </div>
         </div>
-      </div>
+      </nav>
     </>
   );
 };
@@ -118,24 +82,15 @@ const NavItem = ({
   label: string;
   active?: boolean;
   onClick: () => void;
-}) => {
-  return (
-    <button
-      onClick={onClick}
-      className={`text-xs relative flex cursor-pointer flex-col items-center transition duration-200 ${
-        active ? "text-white" : "text-white/70 hover:text-white"
-      }`}
-    >
-      <div
-        className={`px-2.5 lg:px-3 py-2 shadow-inner backdrop-blur-sm rounded-full border transition-transform duration-200 ${
-          active
-            ? "bg-white/20 border-white/40 shadow-md scale-110"
-            : "bg-white/10 border-white/10 hover:scale-105"
-        }`}
-      >
-        <span className="text-sm landscape:lg:text-lg">{icon}</span>
-      </div>
-      <span className="mt-1 landscape:lg:block hidden">{label}</span>
-    </button>
-  );
-};
+}) => (
+  <Button
+    variant={active ? "secondary" : "ghost"}
+    aria-label={label}
+    aria-pressed={active}
+    onClick={onClick}
+    className="h-auto flex-col gap-1 px-2 py-2 sm:px-4"
+  >
+    {icon}
+    <span className="hidden text-xs sm:block">{label}</span>
+  </Button>
+);

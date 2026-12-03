@@ -1,0 +1,10 @@
+.opening-deal::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: solid transparent;
+  border-width: 13.1cqw 8.34cqw 7.3cqw;
+  border-image: url("/src/assets/lobby/tavern-match/dealer-board.webp") 125 80 70 fill stretch;
+  pointer-events: none;
+  content: "";
+}

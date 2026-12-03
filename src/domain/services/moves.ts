@@ -2,22 +2,12 @@ import { nextRank, toCardKey } from "@/domain/helpers/card";
 import { cloneState } from "@/domain/helpers/state";
 
 import { type Card, type CardWithKey } from "../entities/Card";
-import type {
-  CapturePlan,
-  GameState,
-  PlayAnalysis,
-} from "../entities/GameState";
+import type { CapturePlan, GameState, PlayAnalysis } from "../entities/GameState";
 import { dealRound } from "./deal";
 import { awardPoints, checkGameOver } from "./scoring";
 
-export const analyzePlay = (
-  state: GameState,
-  playerId: string,
-  card: Card,
-): PlayAnalysis => {
-  const player = state.players.find(
-    (p) => p.id === playerId && p.id === state.currentPlayer,
-  );
+export const analyzePlay = (state: GameState, playerId: string, card: Card): PlayAnalysis => {
+  const player = state.players.find((p) => p.id === playerId && p.id === state.currentPlayer);
   if (!player)
     return {
       ok: false,
@@ -27,9 +17,7 @@ export const analyzePlay = (
       isLastRound: state.deck.length === 0,
     };
 
-  const inHand = player.hand.some(
-    (c) => c.suit === card.suit && c.rank === card.rank,
-  );
+  const inHand = player.hand.some((c) => c.suit === card.suit && c.rank === card.rank);
   if (!inHand)
     return {
       ok: false,
@@ -67,23 +55,21 @@ export const analyzePlay = (
     };
   }
 
+  const lastCard = state.lastPlayedCard;
   const isFall =
-    !!state.lastPlayedCard && state.lastPlayedCard.rank === card.rank;
+    capturePlan.kind !== "none" &&
+    !!lastCard &&
+    lastCard.rank === card.rank &&
+    capturePlan.targets[0].key === toCardKey(lastCard);
 
   return { ok: true, capturePlan, isFall, isLastRound };
 };
 
-export const removeCardsFromHand = (
-  state: GameState,
-  playerId: string,
-  card: Card,
-): GameState => {
+export const removeCardsFromHand = (state: GameState, playerId: string, card: Card): GameState => {
   const next = cloneState(state);
   const me = next.players.find((p) => p.id === playerId);
   if (!me) return state;
-  me.hand = me.hand.filter(
-    (c) => !(c.rank === card.rank && c.suit === card.suit),
-  );
+  me.hand = me.hand.filter((c) => !(c.rank === card.rank && c.suit === card.suit));
   return next;
 };
 
@@ -95,44 +81,24 @@ export const updateTableAndHandCards = (
 ): GameState => {
   const next = cloneState(state);
   const me = next.players.find((p) => p.id === playerId)!;
-  const isLastRound = next.deck.length === 0;
-
   if (plan.kind === "none") {
     next.table = [...next.table, card];
     return next;
   }
 
-  // Remove matched + cascade targets from table (by rank occurrences in order)
-  const tableAfter = [...next.table];
+  // The play service stages the played card on the table for animation.
+  const playedIdx = next.table.findIndex((c) => c.rank === card.rank && c.suit === card.suit);
+  if (playedIdx !== -1) next.table.splice(playedIdx, 1);
 
-  const playedIdx = tableAfter.findIndex(
-    (c) => c.rank === card.rank && c.suit === card.suit,
-  );
-  if (playedIdx !== -1) tableAfter.splice(playedIdx, 1);
-
-  for (const t of plan.targets) {
-    const idx = tableAfter.findIndex((c) => c.rank === t.rank);
-    if (idx !== -1) tableAfter.splice(idx, 1);
+  for (const target of plan.targets) {
+    const idx = next.table.findIndex((c) => c.rank === target.rank && c.suit === target.suit);
+    if (idx !== -1) {
+      const [captured] = next.table.splice(idx, 1);
+      me.collected.push(captured);
+    }
   }
-  next.table = tableAfter;
-
-  const captured: Card[] = [];
-  const baseTarget = plan.targets[0];
-
-  if (baseTarget) {
-    const baseCard = { suit: baseTarget.suit, rank: baseTarget.rank } as Card;
-    captured.push(baseCard, card);
-  }
-
-  for (const t of plan.targets) {
-    const idx = tableAfter.findIndex(
-      (c) => c.rank === t.rank && c.suit === t.suit,
-    );
-    if (idx !== -1) tableAfter.splice(idx, 1);
-  }
-
-  me.collected.push(...captured);
-  if (isLastRound) next.lastCaptureBy = playerId;
+  me.collected.push(card);
+  next.lastCaptureBy = playerId;
 
   return next;
 };
@@ -141,15 +107,15 @@ export const finalizeAfterPlay = (
   state: GameState,
   playerId: string,
   card: Card,
+  isFall: boolean,
+  deferDeal = false,
 ): GameState => {
   let nextState = cloneState(state);
   const isLastRound = nextState.deck.length === 0;
 
   // Rotate to next player
   const playerCount = nextState.players.length;
-  const currentIndex = nextState.players.findIndex(
-    (p) => p.id === nextState.currentPlayer,
-  );
+  const currentIndex = nextState.players.findIndex((p) => p.id === nextState.currentPlayer);
   const nextIndex = (currentIndex + 1) % playerCount;
   nextState.currentPlayer = nextState.players[nextIndex].id;
 
@@ -158,49 +124,36 @@ export const finalizeAfterPlay = (
 
   // Clean table award (only if not last round)
   if (nextState.table.length === 0 && !isLastRound) {
-    nextState = awardPoints(nextState, playerId, 4);
+    nextState = awardPoints(nextState, playerId, 4, { reason: "clear", source: "table" });
   }
 
   // Fall rule scoring
-  const lastCard = state.lastPlayedCard;
-  const isFall = !!lastCard && lastCard.rank === card.rank;
   if (isFall) {
     const pts = fallPoints(card.rank);
-    nextState = awardPoints(nextState, playerId, pts);
-    nextState = checkGameOver(nextState);
+    nextState = awardPoints(nextState, playerId, pts, { reason: "fall", source: "table" });
   }
 
-  // End-of-deal handling (your original logic)
+  // The explicit-declaration flow settles Sings before a new deal can replace
+  // empty hands. Captures during a deal retain their normal immediate win rules.
   const allHandsEmpty = nextState.players.every((p) => p.hand.length === 0);
-  if (allHandsEmpty) {
-    if (nextState.deck.length > 0) {
-      nextState = dealRound(nextState, { isDealerFirstDeal: false });
-      const dealerIndex = nextState.players.findIndex(
-        (p) => p.id === nextState.dealer,
-      );
-      const firstToPlay = (dealerIndex + 1 + playerCount) % playerCount;
-      nextState.currentPlayer = nextState.players[firstToPlay].id;
-    } else {
-      const lastCap: string | null = nextState.lastCaptureBy;
-      if (nextState.table.length > 0 && lastCap) {
-        const lastPlayer = nextState.players.find((p) => p.id === lastCap);
-        if (lastPlayer) {
-          lastPlayer.collected.push(...nextState.table);
-          nextState.table = [];
-        }
-      } else {
-        const dealer = nextState.players.find(
-          (p) => p.id === nextState.dealer,
-        )!;
-        dealer.collected.push(...nextState.table);
-        nextState.table = [];
-      }
-      nextState.lastCaptureBy = null;
-    }
-  }
-
-  return nextState;
+  if (allHandsEmpty && deferDeal) return nextState;
+  nextState = checkGameOver(nextState, nextState.config.targetPoints);
+  if (nextState.phase === "gameOver") return nextState;
+  return allHandsEmpty ? finishDeal(nextState) : nextState;
 };
+
+/** Shared card/deck transition after end-of-deal awards have been settled. */
+export function finishDeal(state: GameState): GameState {
+  if (state.phase === "gameOver" || state.players.some((p) => p.hand.length)) return state;
+  if (state.deck.length > 0) return dealRound(state);
+  const next = cloneState(state);
+  const lastPlayer = next.players.find((p) => p.id === (next.lastCaptureBy ?? next.dealer))!;
+  lastPlayer.collected.push(...next.table);
+  next.table = [];
+  next.lastCaptureBy = null;
+  next.phase = "roundEnd";
+  return next;
+}
 
 const fallPoints = (rank: number): number => {
   if (rank === 10) return 2;
