@@ -11,6 +11,19 @@ import userEvent from "@testing-library/user-event";
 
 import { HomeLobby } from "./HomeLobby";
 
+// HUD requests and optional artwork are separate boundaries. Keep the HUD's
+// strict no-network assertion independent of shared button decoration timing.
+vi.mock("@/infrastructure/adapters/assets/artworkLoader", async (original) => {
+  const actual = await original<typeof import("@/infrastructure/adapters/assets/artworkLoader")>();
+  return {
+    ...actual,
+    artworkLoader: {
+      ...actual.artworkLoader,
+      load: vi.fn(async () => ({ src: "blob:lobby-button-artwork" }) as HTMLImageElement),
+    },
+  };
+});
+
 const { setupGame } = vi.hoisted(() => ({ setupGame: vi.fn() }));
 vi.mock("@/application/hooks/useGameStoreService", () => ({
   useGameStoreService: () => ({ setupGame }),
