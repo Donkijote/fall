@@ -9,6 +9,19 @@ import userEvent from "@testing-library/user-event";
 
 import { LoginScreen } from "./LoginScreen";
 
+// Login tests assert that navigation never sends credentials. Optional button
+// decoration has its own loader coverage and must not reach that fetch spy.
+vi.mock("@/infrastructure/adapters/assets/artworkLoader", async (original) => {
+  const actual = await original<typeof import("@/infrastructure/adapters/assets/artworkLoader")>();
+  return {
+    ...actual,
+    artworkLoader: {
+      ...actual.artworkLoader,
+      load: vi.fn(async () => ({ src: "blob:login-button-artwork" }) as HTMLImageElement),
+    },
+  };
+});
+
 function render(element: ReactNode) {
   return renderComponent(
     <MemoryRouter initialEntries={[LOGIN_PATH]}>
