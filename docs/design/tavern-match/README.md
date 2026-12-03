@@ -487,3 +487,10 @@ without opening Leave, then focus returns to the gear.
 Chromium checks covered short landscape layout, normal/reduced motion changes
 with dealt cards, mute and deck changes, and unchanged current-match artwork.
 Native iOS/Android, Safari and Firefox remain untested.
+
+## Loading decision — 2026-12-03 (#171)
+
+Preserve approved art and gate gameplay on the selected deck and table only,
+including reduced motion/no WebGL. Optional effects/audio remain separate.
+Failed Leave/waiting illustrations use opaque semantic fallback surfaces.
+[Evidence and outstanding production checks](../../asset-delivery-171.md).

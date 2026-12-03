@@ -7,10 +7,12 @@ import landscape from "@/assets/lobby/tavern-match/table-landscape.webp";
 import { ActionButton } from "@/components/actions/ActionButton";
 import { DeckArtworkContext } from "@/components/cards/useDeckArtwork";
 import { Icon } from "@/components/icons/Icon";
-import type { CardDeckId } from "@/domain/artwork/decks";
 import type { GameMode } from "@/domain/entities/GameState";
+import { artworkSource } from "@/infrastructure/adapters/assets/artworkLoader";
 import { chooseMatchCardDeck } from "@/infrastructure/adapters/cards/cardArtwork";
+import { getCardFaceUrls, getCardBackUrl } from "@/infrastructure/adapters/cards/cardArtwork";
 import { readGamePreferences } from "@/infrastructure/preferences/gamePreferences";
+import { ArtworkGate } from "@/modules/assetLoading";
 import { SettingsDialog } from "@/modules/settings";
 
 import { useGSAP } from "@gsap/react";
@@ -46,7 +48,12 @@ export function TavernMatch(props: TavernMatchProps) {
   const [deck] = useState(() => chooseMatchCardDeck(readGamePreferences().cardDeck));
   return (
     <DeckArtworkContext value={deck}>
-      <TavernMatchContent {...props} deck={deck} />
+      <ArtworkGate
+        urls={[...getCardFaceUrls(deck), getCardBackUrl(deck), landscape]}
+        exit={props.cancel}
+      >
+        <TavernMatchContent {...props} />
+      </ArtworkGate>
     </DeckArtworkContext>
   );
 }
@@ -58,8 +65,7 @@ function TavernMatchContent({
   returning,
   reducedMotion,
   cancel,
-  deck,
-}: TavernMatchProps & { deck: CardDeckId }) {
+}: TavernMatchProps) {
   const seats = getMatchSeats(mode);
   const guestCount = useSimulatedLobby(seats.length, returning);
   const connectedCount = guestCount + 1;
@@ -91,13 +97,6 @@ function TavernMatchContent({
 
   const hasBoard = Boolean(match.frame);
   const finished = match.frame?.state.phase === "gameOver" && !match.frame.motion;
-
-  useEffect(() => {
-    if (reducedMotion || typeof WebGL2RenderingContext === "undefined") return;
-    void import("../../../adapters/three/MatchCardCanvas")
-      .then(({ preloadMatchCardArt }) => preloadMatchCardArt(deck))
-      .catch(() => {}); // The match canvas handles unavailable graphics.
-  }, [reducedMotion, deck]);
 
   useLayoutEffect(() => {
     if (hasBoard && !returning && !background && document.activeElement === document.body) {
@@ -149,7 +148,7 @@ function TavernMatchContent({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 block"
         >
-          <img src={landscape} alt="" className="size-full object-fill" />
+          <img src={artworkSource(landscape)} alt="" className="size-full object-fill" />
         </picture>
         <TavernMatchAtmosphere playing={!reducedMotion && !returning && !background} />
         {match.frame && !background ? (

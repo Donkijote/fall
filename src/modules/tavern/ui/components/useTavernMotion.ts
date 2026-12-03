@@ -11,6 +11,7 @@ export function useTavernMotion(
   popup: HTMLDivElement | null,
   origin?: HTMLElement | null,
   returningFromTable = false,
+  artworkReady = true,
 ) {
   const reducedMotion = useReducedMotion();
   const animation = useRef<{
@@ -30,7 +31,7 @@ export function useTavernMotion(
 
   useGSAP(
     () => {
-      if (!popup || reducedMotion) return;
+      if (!popup || reducedMotion || !artworkReady) return;
 
       const room = popup.querySelector("[data-tavern-room]");
       const chrome = popup.querySelector("[data-tavern-chrome]");
@@ -123,7 +124,7 @@ export function useTavernMotion(
     },
     {
       scope: popup ?? undefined,
-      dependencies: [popup, origin, reducedMotion, returningFromTable],
+      dependencies: [popup, origin, reducedMotion, returningFromTable, artworkReady],
       revertOnUpdate: true,
     },
   );

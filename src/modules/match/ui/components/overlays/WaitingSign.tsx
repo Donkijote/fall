@@ -1,6 +1,6 @@
 import { cn } from "cn";
 import gsap from "gsap";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 import occupiedSeat from "@/assets/lobby/tavern-match/occupied-seat-token.webp";
 import sign from "@/assets/lobby/tavern-match/waiting-sign.webp";
@@ -25,6 +25,7 @@ export function WaitingSign({
   returning: boolean;
   cancel: () => void;
 }) {
+  const [artFailed, setArtFailed] = useState(true);
   const seats = useRef<HTMLDivElement>(null);
   const previousFilled = useRef(filled);
   const reducedMotion = useReducedMotion();
@@ -49,8 +50,16 @@ export function WaitingSign({
   );
 
   return (
-    <section className="relative grid w-[min(100%,21rem)] justify-items-center gap-1 px-6 pt-10 pb-4 text-center text-artwork-foreground lg:gap-2 lg:pt-12 lg:pb-6">
-      <img src={sign} alt="" className="pointer-events-none absolute inset-0 size-full" />
+    <section
+      className={`${artFailed ? "rounded-md bg-background text-foreground" : "text-artwork-foreground"} relative grid w-[min(100%,21rem)] justify-items-center gap-1 px-6 pt-10 pb-4 text-center lg:gap-2 lg:pt-12 lg:pb-6`}
+    >
+      <img
+        src={sign}
+        onLoad={() => setArtFailed(false)}
+        onError={() => setArtFailed(true)}
+        alt=""
+        className="pointer-events-none absolute inset-0 size-full"
+      />
       <h1 className="relative artwork-title text-[clamp(1.25rem,5vmin,2rem)]">{title}</h1>
       <div className="relative grid justify-items-center gap-2 text-sm" role="status">
         <div ref={seats} aria-hidden="true" className="flex gap-2">

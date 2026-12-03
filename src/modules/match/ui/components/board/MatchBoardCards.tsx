@@ -6,6 +6,7 @@ import { SuitGlyph } from "@/components/cards/SuitGlyph";
 import { useDeckArtwork } from "@/components/cards/useDeckArtwork";
 import type { Card } from "@/domain/entities/Card";
 import { toCardKey } from "@/domain/helpers/card";
+import { artworkSource } from "@/infrastructure/adapters/assets/artworkLoader";
 
 import { TableBonusDecoration } from "../flow/tableBonus/TableBonusDecoration";
 import { MatchHandCard } from "./MatchHandCard";
@@ -25,7 +26,7 @@ function CardImage({ card }: { card?: Card }) {
       imgProps={{ loading: "eager" }}
     />
   ) : (
-    <img src={back} alt="" draggable={false} className={cardStyle} />
+    <img src={artworkSource(back)} alt="" draggable={false} className={cardStyle} />
   );
 }
 

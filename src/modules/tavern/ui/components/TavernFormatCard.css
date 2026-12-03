@@ -13,5 +13,5 @@
   pointer-events: none;
   content: "";
   border-inline: 0.875rem solid transparent;
-  border-image: url("../../../../assets/lobby/tavern/format-ribbon.webp") 0 58 fill stretch;
+  border-image: var(--format-ribbon) 0 58 fill stretch;
 }

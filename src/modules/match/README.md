@@ -1012,3 +1012,14 @@ lifecycle regressions. Chromium exercised live Settings with normal/reduced moti
 mute and a changed named preference, preserving the dealt deck. Settings layout
 checks covered all ten documented landscape sizes. Physical/native platforms,
 Safari and Firefox remain untested.
+
+## Critical artwork readiness (#171)
+
+`TavernMatch` resolves the deck once, then mounts its local flow only after
+`ArtworkGate` has decoded the selected 40 faces, back and table background.
+This is shared by reduced-motion and no-WebGL rendering. There is no unbounded
+Three texture prefetch alongside the DOM path. Shared card renderers reuse the
+decoded image cache; optional effects and audio remain outside readiness.
+Loading/failure offers truthful counts and Retry/Back; failed Leave/waiting art
+uses opaque semantic surfaces. See the [delivery investigation](../../../docs/asset-delivery-171.md)
+for verification and unresolved production requirements.

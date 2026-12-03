@@ -6,6 +6,7 @@ import appEmblem from "@/assets/branding/wingfoot.svg";
 import { ActivityCard, PlayerIdentity, ResourceReadout } from "@/components";
 import type { PlayerIdentityProps } from "@/components";
 import { Icon } from "@/components/icons/Icon";
+import { artworkSource } from "@/infrastructure/adapters/assets/artworkLoader";
 import { useReducedMotion } from "@/infrastructure/ui/hooks/useGamePreferences";
 
 import { useGSAP } from "@gsap/react";
@@ -182,7 +183,7 @@ export function CardHall({ player, resources, canPlay, onPlay, onSettings }: Car
             <img
               className="card-hall-backdrop block size-full object-cover object-[center_54%]"
               aria-hidden="true"
-              src={cardHallArtwork.hall}
+              src={artworkSource(cardHallArtwork.hall)}
               width={1683}
               height={935}
               alt=""
@@ -208,7 +209,7 @@ export function CardHall({ player, resources, canPlay, onPlay, onSettings }: Car
       >
         <PlayerIdentity
           {...player}
-          fallbackAvatarUrl={cardHallArtwork.traveller}
+          fallbackAvatarUrl={artworkSource(cardHallArtwork.traveller)}
           levelCrestUrl={cardHallIcons.level}
         />
         <h1 className="card-hall-wordmark m-0 flex items-center gap-[0.3em] artwork-title text-[clamp(1.25rem,3.4vw,1.8rem)] whitespace-nowrap lg:text-[clamp(2rem,3.5vw,3.4rem)]">

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { MemoryRouter, Route, Routes } from "react-router";
 
 import { StorageKeys, StorageService } from "@/application/services/StorageService";
@@ -303,3 +304,7 @@ test("future activities cannot start a game; return to Tavern to choose a format
   await user.keyboard("{Escape}");
   await waitFor(() => expect(screen.getByRole("button", { name: "Tavern" })).toHaveFocus());
 });
+
+vi.mock("@/modules/assetLoading", () => ({
+  ArtworkGate: ({ children }: { children: ReactNode }) => children,
+}));

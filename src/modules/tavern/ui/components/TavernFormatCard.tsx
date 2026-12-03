@@ -1,9 +1,11 @@
-import { useId, useRef, useState } from "react";
+import { useId, useRef, useState, type CSSProperties } from "react";
 
 import duelFrame from "@/assets/lobby/tavern/duel-frame.webp";
+import ribbon from "@/assets/lobby/tavern/format-ribbon.webp";
 import freeForAllFrame from "@/assets/lobby/tavern/free-for-all-frame.webp";
 import teamMatchFrame from "@/assets/lobby/tavern/team-match-frame.webp";
 import type { GameMode } from "@/domain/entities/GameState";
+import { artworkSource } from "@/infrastructure/adapters/assets/artworkLoader";
 
 import { useTavernCardMotion } from "./useTavernCardMotion";
 import "./TavernFormatCard.css";
@@ -94,7 +96,7 @@ export function TavernFormatCard({
             <span data-tavern-card-attention="" className="absolute inset-0">
               <span className="absolute inset-[1.5%] overflow-hidden rounded-[7%] bg-card shadow-lg shadow-artwork-shadow/45">
                 <img
-                  src={artwork}
+                  src={artworkSource(artwork)}
                   alt=""
                   width={1024}
                   height={1536}
@@ -115,7 +117,7 @@ export function TavernFormatCard({
                 </span>
               </span>
               <img
-                src={modeFrames[mode]}
+                src={artworkSource(modeFrames[mode])}
                 alt=""
                 data-tavern-card-frame=""
                 draggable={false}
@@ -125,6 +127,7 @@ export function TavernFormatCard({
           </span>
         </span>
         <span
+          style={{ "--format-ribbon": `url("${artworkSource(ribbon)}")` } as CSSProperties}
           className={`${ribbonBox} tavern-format-ribbon isolate grid content-center justify-items-center gap-0 px-4 text-center text-artwork-foreground lg:gap-0.5`}
         >
           <span id={`${id}-title`} className="sr-only title-type text-sm">

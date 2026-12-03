@@ -1,11 +1,27 @@
 import { createContext, useContext, useEffect, useMemo } from "react";
 import type { ReactNode } from "react";
-import { CanvasTexture, SRGBColorSpace } from "three";
+import { Cache, CanvasTexture, SRGBColorSpace } from "three";
 import type { Texture } from "three";
+
+import { artworkLoader } from "@/infrastructure/adapters/assets/artworkLoader";
 
 import { useTexture } from "@react-three/drei";
 
 import { useDeckArtwork } from "../useDeckArtwork";
+
+// Three's ImageLoader can reuse the same decoded images as the readiness gate.
+// This also prevents a second network burst when the first deal mounts its canvas.
+function useReadyTextures(urls: string[]) {
+  const signature = urls.join("\n");
+  useMemo(() => {
+    Cache.enabled = true;
+    for (const url of signature.split("\n")) {
+      const image = artworkLoader.get(url);
+      if (image) Cache.add(`image:${url}`, image);
+    }
+  }, [signature]);
+  return useTexture(urls);
+}
 
 type CardImage = CanvasImageSource & { width: number; height: number };
 const CardArtworkContext = createContext<readonly [Texture, Texture] | null>(null);
@@ -34,7 +50,7 @@ export function createCardBackTexture(image: CardImage) {
 }
 export function CardArtworkProvider({ children }: { children: ReactNode }) {
   const artwork = useDeckArtwork();
-  const [art, backArt] = useTexture([artwork.face, artwork.back]);
+  const [art, backArt] = useReadyTextures([artwork.face, artwork.back]);
   const face = useMemo(() => createCardFaceTexture(art.image as HTMLImageElement), [art]);
   const back = useMemo(() => createCardBackTexture(backArt.image as HTMLImageElement), [backArt]);
   useEffect(
@@ -52,7 +68,7 @@ export function useCardArtwork() {
   return textures;
 }
 export function useCardFaceTextures(urls: string[], resolution = 504) {
-  const artwork = useTexture(urls);
+  const artwork = useReadyTextures(urls);
   const signature = urls.join("\n");
   const faces = useMemo(
     () =>

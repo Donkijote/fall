@@ -88,3 +88,12 @@ reduced-motion rules, the global cursor/selection policy and implemented
 state-change animations. `CardHall.test.tsx` asserts the updated accessible resource action names.
 
 Card skins (#132): Settings persists Mountain Keep, Maritime Guild or Moonlit Grove and links to the development-only /dev/cards collection alongside the component gallery and animation playground. Shared DeckPicker preserves SelectField keyboard and touch behavior. Reset preferences restores Mountain Keep.
+
+## Hall artwork readiness (#171)
+
+HomeLobby gates the Hall's visible background, default portrait and three
+activity illustrations/frames through the shared ArtworkGate. Tavern remains a
+separate stage when opened, and match decks do not preload at Hall startup.
+Controls use semantic fallbacks when optional decoration fails. See the
+[delivery investigation](../../../docs/asset-delivery-171.md) for evidence and
+remaining production verification.

@@ -1,10 +1,16 @@
 .game-button[data-frame] {
   isolation: isolate;
-  --action-art: url("../../assets/ui/actions/outline.webp");
+  --action-art: none;
 }
 
-.game-button[data-frame][data-tone="primary"] {
-  --action-art: url("../../assets/ui/actions/primary.webp");
+.game-button[data-frame][data-tone="primary"]::before {
+  background-color: var(--primary);
+  border-radius: inherit;
+}
+
+.game-button[data-frame][data-tone="outline"]::before {
+  background-color: var(--popover);
+  border-radius: inherit;
 }
 
 .game-button[data-frame]::before,
@@ -112,4 +118,12 @@
   .game-button[data-frame]::before {
     border: 1px solid ButtonText;
   }
+}
+
+.game-button[data-frame][data-tone="outline"]:not([data-artwork-ready]) {
+  color: var(--popover-foreground);
+}
+
+.game-button[data-frame][data-tone="quiet"]:not([data-artwork-ready]) {
+  color: var(--foreground);
 }

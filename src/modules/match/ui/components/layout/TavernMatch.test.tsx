@@ -11,6 +11,7 @@ import { tableBonusPreview } from "../../../application/tableBonusPreview";
 import { TavernMatch } from "./TavernMatch";
 
 const playback = vi.hoisted(() => ({
+  realArtwork: false,
   initial: [] as MatchFrame[],
   frame: undefined as MatchFrame | undefined,
   complete: () => {},
@@ -40,6 +41,7 @@ vi.mock("../flow/MatchMotionLayer", () => ({
 }));
 
 afterEach(() => {
+  playback.realArtwork = false;
   cleanup();
   gsap.globalTimeline.clear();
   vi.restoreAllMocks();
@@ -288,3 +290,64 @@ test("live Settings preserves match/artwork through preference changes, resume a
     expect.stringContaining("mountain-keep"),
   );
 });
+
+vi.mock("@/modules/assetLoading", async (original) => {
+  const actual = await original<typeof import("@/modules/assetLoading")>();
+  return {
+    ...actual,
+    ArtworkGate: (props: React.ComponentProps<typeof actual.ArtworkGate>) =>
+      playback.realArtwork ? <actual.ArtworkGate {...props} /> : props.children,
+  };
+});
+
+test.each(["mountain-keep", "maritime-guild", "moonlit-grove", "random"] as const)(
+  "%s waits for decoded artwork before mounting the live match without WebGL",
+  async (cardDeck) => {
+    const { artworkLoader } = await import("@/modules/assetLoading");
+    const { updateGamePreferences } = await import("@/infrastructure/preferences/gamePreferences");
+    updateGamePreferences({ cardDeck, motion: "reduced" });
+    playback.realArtwork = true;
+    playback.initial = [];
+    playback.frame = undefined;
+    let release!: () => void;
+    const first = new Promise<HTMLImageElement>((resolve) => {
+      release = () => resolve({} as HTMLImageElement);
+    });
+    const load = vi.spyOn(artworkLoader, "load").mockResolvedValue({} as HTMLImageElement);
+    let held = false;
+    load.mockImplementation(async (url) => {
+      if (url.includes("/decks/") && !held) {
+        held = true;
+        return first;
+      }
+      return {} as HTMLImageElement;
+    });
+    const view = render(
+      <MemoryRouter>
+        <TavernMatch
+          mode="1vs1"
+          title="Duel"
+          player={{ name: "Traveller" }}
+          returning={false}
+          reducedMotion
+          cancel={vi.fn()}
+        />
+      </MemoryRouter>,
+    );
+    await view.findByRole("progressbar");
+    expect(playback.frame).toBeUndefined();
+    expect(view.queryByRole("button", { name: "Settings" })).toBeNull();
+    await act(async () => release());
+    await view.findByRole("button", { name: "Settings" });
+    expect(playback.frame).toBeDefined();
+    // 40 selected faces, one back and the table; no other decks, sounds or effects.
+    expect(load.mock.calls.filter(([url]) => !url.includes("/ui/actions/"))).toHaveLength(42);
+    const deckPaths = new Set(
+      load.mock.calls
+        .filter(([url]) => url.includes("/decks/"))
+        .map(([url]) => url.split("/decks/")[1].split("/")[0]),
+    );
+    expect(deckPaths.size).toBe(1);
+    if (cardDeck !== "random") expect(deckPaths.has(cardDeck)).toBe(true);
+  },
+);

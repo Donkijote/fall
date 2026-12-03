@@ -3,6 +3,7 @@ import gsap from "gsap";
 import type { CardDeckId } from "@/domain/artwork/decks";
 import type { CardKey } from "@/domain/entities/Card";
 import { toCardKey } from "@/domain/helpers/card";
+import { artworkSource } from "@/infrastructure/adapters/assets/artworkLoader";
 import { getCardFaceUrl } from "@/infrastructure/adapters/cards/cardArtwork";
 
 import type { MatchFrame } from "../../../application/localMatch";
@@ -56,7 +57,7 @@ export function reducedMatchPlayback(
     const card = cards.get(key);
     if (!card) return;
     const image = document.createElement("img");
-    image.src = getCardFaceUrl(card.suit, card.rank, deck);
+    image.src = artworkSource(getCardFaceUrl(card.suit, card.rank, deck));
     image.alt = "";
     image.draggable = false;
     image.className = "absolute object-contain drop-shadow-sm";

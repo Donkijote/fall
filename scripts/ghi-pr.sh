@@ -3,7 +3,7 @@ set -euo pipefail
 # ghi-pr: Create a branch and draft PR from a GitHub issue
 #
 # Usage:
-#   ghi-pr <issue-number> [--base <branch>]
+#   ghi-pr <issue-number> [--base <branch>] [--prepare-only]
 #
 # Examples:
 #   ghi-pr 123
@@ -19,15 +19,17 @@ set -euo pipefail
 ghi-pr() {
 
   if [[ $# -lt 1 ]]; then
-    echo "Usage: ghi-pr <issue-number> [--base <branch>]" >&2
+    echo "Usage: ghi-pr <issue-number> [--base <branch>] [--prepare-only]" >&2
     return 2
   fi
 
-  local issue="" base="develop"
+  local issue="" base="develop" prepare_only=false
 
   # Parse args
   while [[ $# -gt 0 ]]; do
     case "$1" in
+      --prepare-only)
+        prepare_only=true; shift;;
       --base)
         base="$2"; shift 2;;
       -*)
@@ -87,6 +89,13 @@ ghi-pr() {
     git checkout "$branch"
   else
     git checkout -b "$branch"
+  fi
+
+  # Hosts with native PR tools can reuse validation/branch preparation, then
+  # create and link the draft through that host instead of gh pr create.
+  if [[ "$prepare_only" == true ]]; then
+    echo "Prepared $branch for a draft PR against $base."
+    return 0
   fi
 
   # Ensure there is at least one commit ahead of base

@@ -1,9 +1,12 @@
 import { cn } from "cn";
 import gsap from "gsap";
-import { useImperativeHandle, useRef } from "react";
+import { useEffect, useImperativeHandle, useRef } from "react";
 import type { ComponentProps } from "react";
 
+import outlineArtwork from "@/assets/ui/actions/outline.webp";
+import primaryArtwork from "@/assets/ui/actions/primary.webp";
 import { Button } from "@/components/ui/button";
+import { artworkLoader } from "@/infrastructure/adapters/assets/artworkLoader";
 import { useReducedMotion } from "@/infrastructure/ui/hooks/useGamePreferences";
 
 import { useGSAP } from "@gsap/react";
@@ -81,6 +84,28 @@ export function ActionButton({
     },
     { dependencies: [animateSurface, reducedMotion], revertOnUpdate: true },
   );
+
+  useEffect(() => {
+    const element = button.current;
+    if (!element || iconOnly) return;
+    let cancelled = false;
+    element.style.setProperty("--action-art", "none");
+    element.removeAttribute("data-artwork-ready");
+    void artworkLoader
+      .load(tone === "primary" ? primaryArtwork : outlineArtwork)
+      .then((image) => {
+        if (!cancelled && image.src) {
+          element.style.setProperty("--action-art", `url("${image.src}")`);
+          element.setAttribute("data-artwork-ready", "");
+        }
+      })
+      .catch(() => {}); // Solid semantic colors remain usable without decoration.
+    return () => {
+      cancelled = true;
+      element.style.removeProperty("--action-art");
+      element.removeAttribute("data-artwork-ready");
+    };
+  }, [tone, iconOnly]);
 
   const glint = !iconOnly;
   useBorderGlint(button, glint);

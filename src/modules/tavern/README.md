@@ -21,3 +21,11 @@ The Home and legacy navigation tests cover entry and dismissal.
 The module entry point also exports `tavernGallery` for the development-only
 Component gallery. Preview fixtures live under `ui/components/previews` and
 render this module’s styled components with sample props.
+
+## Artwork readiness (#171)
+
+The open picker decodes its eight current images through the shared ArtworkGate
+before mounting format cards. Entry motion waits for that composition to mount;
+the dialog retains its accessible name, dismissal and focus ownership during
+loading/failure. The ribbon and illustrations reuse decoded local sources.
+No unopened route/deck is fetched. See the [delivery investigation](../../../docs/asset-delivery-171.md).

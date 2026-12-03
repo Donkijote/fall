@@ -71,3 +71,10 @@ Hall-to-room travel, dismissal, lanterns and table travel retain their owners.
 ## Mobile ribbon copy — 2026-11-20
 
 The player count and description share the small landscape ribbon. Use the shorter descriptions “Face off”, “Play solo” and “Team up” so the ribbon reads as two lines rather than three. Both text rows use tight line height to leave space inside the painted edge.
+
+## Loading decision — 2026-12-03 (#171)
+
+Preserve the approved artwork; stage the eight picker images when the dialog
+opens and show an accessible semantic loading/recovery surface until decoded.
+Entry motion starts after the content mounts. Do not preload every route/deck
+with a global splash. [Evidence and verification](../../asset-delivery-171.md).

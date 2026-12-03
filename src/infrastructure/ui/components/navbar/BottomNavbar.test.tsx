@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { MemoryRouter, Route, Routes } from "react-router";
 
 import { StorageKeys, StorageService } from "@/application/services/StorageService";
@@ -57,3 +58,7 @@ test.each(["Duel", "Free-for-All", "Team Match"])(
     expect(await screen.findByRole("main", { name: label }, { timeout: 2000 })).toBeVisible();
   },
 );
+
+vi.mock("@/modules/assetLoading", () => ({
+  ArtworkGate: ({ children }: { children: ReactNode }) => children,
+}));

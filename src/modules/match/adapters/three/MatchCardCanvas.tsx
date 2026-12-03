@@ -10,7 +10,6 @@ import {
 } from "react";
 import { MathUtils, Plane, Vector3, type Group, type Texture } from "three";
 
-import emberTexture from "@/assets/effects/ember.svg";
 import { sampleCardCapture } from "@/components/cards/motion/cardCapture";
 import { countingArrival, createCountingPlayback } from "@/components/cards/motion/cardCounting";
 import { sampleDeal, samplePlay, type CardPose } from "@/components/cards/motion/cardFlights";
@@ -40,11 +39,10 @@ import {
   type FallShadowMesh,
 } from "@/components/cards/three/FallShadow";
 import { useDeckArtwork } from "@/components/cards/useDeckArtwork";
-import type { CardDeckId } from "@/domain/artwork/decks";
-import { getCardArtwork, getCardFaceUrls } from "@/infrastructure/adapters/cards/cardArtwork";
+import { getCardFaceUrls } from "@/infrastructure/adapters/cards/cardArtwork";
 
 import { useGSAP } from "@gsap/react";
-import { OrthographicCamera, useTexture } from "@react-three/drei";
+import { OrthographicCamera } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 
 import { cardPitch, viewHeight, type PlaybackChannel, type PlaybackProps } from "./matchCardScene";
@@ -52,13 +50,6 @@ import { appendMatchDeal } from "./matchDealPlayback";
 import { matchFallEffect } from "./matchFallEffect";
 import { sampleFallCascade } from "./sampleFallCascade";
 import { samplePocketCount } from "./samplePocketCount";
-
-export function preloadMatchCardArt(deck?: CardDeckId) {
-  const artwork = getCardArtwork(deck);
-  useTexture.preload(getCardFaceUrls(deck));
-  useTexture.preload([artwork.face, artwork.back]);
-  useTexture.preload(emberTexture);
-}
 
 function applyPose(mesh: Group | undefined, pose: CardPose, size: number) {
   if (!mesh) return;

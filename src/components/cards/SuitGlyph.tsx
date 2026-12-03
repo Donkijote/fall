@@ -2,6 +2,7 @@ import type { ImgHTMLAttributes } from "react";
 
 import type { CardDeckId } from "@/domain/artwork/decks";
 import type { Rank, Suit } from "@/domain/entities/Card";
+import { artworkSource } from "@/infrastructure/adapters/assets/artworkLoader";
 import { getCardFaceUrl } from "@/infrastructure/adapters/cards/cardArtwork";
 
 import { useDeckArtwork } from "./useDeckArtwork";
@@ -24,7 +25,7 @@ export function SuitGlyph({
   const selected = useDeckArtwork();
   return (
     <img
-      src={getCardFaceUrl(suit, rank, deck ?? selected.deck)}
+      src={artworkSource(getCardFaceUrl(suit, rank, deck ?? selected.deck))}
       alt={`${rank} of ${suit}`}
       className={className}
       loading="lazy"

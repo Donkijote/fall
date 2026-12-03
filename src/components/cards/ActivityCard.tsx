@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { useId, useImperativeHandle, useRef, useState } from "react";
 import type { ComponentProps, CSSProperties } from "react";
 
+import { artworkSource } from "@/infrastructure/adapters/assets/artworkLoader";
 import { useReducedMotion } from "@/infrastructure/ui/hooks/useGamePreferences";
 
 import { useGSAP } from "@gsap/react";
@@ -310,7 +311,7 @@ export function ActivityCard({
                   "pointer-events-none block size-full scale-[1.035] object-cover",
                   unavailable && "brightness-75 grayscale",
                 )}
-                src={imageUrl}
+                src={artworkSource(imageUrl)}
                 width={imageWidth}
                 height={imageHeight}
                 alt=""
@@ -362,7 +363,9 @@ export function ActivityCard({
               "game-activity-frame pointer-events-none absolute inset-0",
               unavailable || disabled ? "brightness-75 grayscale" : undefined,
             )}
-            style={{ "--activity-frame-image": `url("${frameUrl}")` } as CSSProperties}
+            style={
+              { "--activity-frame-image": `url("${artworkSource(frameUrl)}")` } as CSSProperties
+            }
           />
         </span>
       </span>

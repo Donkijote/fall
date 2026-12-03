@@ -4,10 +4,12 @@ import { useSearchParams } from "react-router";
 import { StorageKeys, StorageService } from "@/application/services/StorageService";
 import type { User } from "@/domain/entities/User";
 import { WelcomeModal } from "@/infrastructure/ui/components/modal/WelcomeModal";
+import { ArtworkGate } from "@/modules/assetLoading";
 import { SettingsDialog } from "@/modules/settings";
 import { TavernPicker } from "@/modules/tavern";
 
 import { CardHall } from "./CardHall";
+import { cardHallArtwork, homeActivities } from "./cardHallArtwork";
 
 const hudPreview = import.meta.env.MODE === "development";
 const previewProgress = { level: 12, experience: { value: 680, maximum: 1000 } };
@@ -27,20 +29,28 @@ export function HomeLobby() {
 
   return (
     <main className="home-screen h-dvh overflow-x-hidden overflow-y-auto overscroll-contain">
-      <CardHall
-        player={{
-          name: player?.name || player?.username || "Traveller",
-          avatarUrl: player?.avatar,
-          ...(hudPreview ? previewProgress : undefined),
-        }}
-        resources={hudPreview ? previewResources : undefined}
-        onSettings={() => setPanel("settings")}
-        canPlay={Boolean(player)}
-        onPlay={(trigger) => {
-          setTavernOrigin(trigger);
-          setPanel("play");
-        }}
-      />
+      <ArtworkGate
+        urls={[
+          ...Object.values(cardHallArtwork),
+          ...homeActivities.flatMap((activity) => [activity.imageUrl, activity.frameUrl]),
+        ]}
+        exit={() => window.location.assign("/login")}
+      >
+        <CardHall
+          player={{
+            name: player?.name || player?.username || "Traveller",
+            avatarUrl: player?.avatar,
+            ...(hudPreview ? previewProgress : undefined),
+          }}
+          resources={hudPreview ? previewResources : undefined}
+          onSettings={() => setPanel("settings")}
+          canPlay={Boolean(player)}
+          onPlay={(trigger) => {
+            setTavernOrigin(trigger);
+            setPanel("play");
+          }}
+        />
+      </ArtworkGate>
       <TavernPicker
         open={panel === "play"}
         canPlay={Boolean(player?.id)}

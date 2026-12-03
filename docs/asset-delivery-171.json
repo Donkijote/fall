@@ -1,0 +1,2183 @@
+{
+  "date": "2026-12-03",
+  "release": {
+    "tag": "v0.3.0",
+    "commit": "c825380d18fe03a78d98839bbad0a9fb3e163ad5"
+  },
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "format": "Sanitized Resource Timing records; not a HAR. Relative milliseconds since navigation. No cookies, authorization headers, player data or response bodies.",
+  "hall": [
+    {
+      "bytes": 292613,
+      "end": 226.6999999997206,
+      "initiator": "script",
+      "start": 124,
+      "status": 200,
+      "transfer": 292913,
+      "url": "https://fall.manuelmjgc.com/assets/index-DePrXUe-.js"
+    },
+    {
+      "bytes": 4117,
+      "end": 178.89999999990687,
+      "initiator": "other",
+      "start": 124.10000000009313,
+      "status": 200,
+      "transfer": 4417,
+      "url": "https://fall.manuelmjgc.com/assets/with-selector-D6t0q9ry.js"
+    },
+    {
+      "bytes": 39031,
+      "end": 183.6999999997206,
+      "initiator": "link",
+      "start": 124.10000000009313,
+      "status": 200,
+      "transfer": 39331,
+      "url": "https://fall.manuelmjgc.com/assets/index-BZdB_Yem.css"
+    },
+    {
+      "bytes": 10154,
+      "end": 304.10000000009313,
+      "initiator": "css",
+      "start": 259.29999999981374,
+      "status": 200,
+      "transfer": 10454,
+      "url": "https://fall.manuelmjgc.com/assets/brass-ring-Dk7PH9ey.webp"
+    },
+    {
+      "bytes": 89600,
+      "end": 353.89999999990687,
+      "initiator": "css",
+      "start": 263.39999999990687,
+      "status": 200,
+      "transfer": 89900,
+      "url": "https://fall.manuelmjgc.com/assets/SplineSans-Variable-hyQjagY8.ttf"
+    },
+    {
+      "bytes": 36788,
+      "end": 297,
+      "initiator": "css",
+      "start": 266.6999999997206,
+      "status": 200,
+      "transfer": 37088,
+      "url": "https://fall.manuelmjgc.com/assets/tavern-frame-Dq1dgnAG.webp"
+    },
+    {
+      "bytes": 37168,
+      "end": 328.10000000009313,
+      "initiator": "css",
+      "start": 266.89999999990687,
+      "status": 200,
+      "transfer": 37468,
+      "url": "https://fall.manuelmjgc.com/assets/campaign-frame-J0uofIxp.webp"
+    },
+    {
+      "bytes": 5996,
+      "end": 334.89999999990687,
+      "initiator": "css",
+      "start": 267,
+      "status": 200,
+      "transfer": 6296,
+      "url": "https://fall.manuelmjgc.com/assets/dock-tile-BEUCEoj5.webp"
+    },
+    {
+      "bytes": 32416,
+      "end": 342.5,
+      "initiator": "css",
+      "start": 267,
+      "status": 200,
+      "transfer": 32716,
+      "url": "https://fall.manuelmjgc.com/assets/arena-frame-ScyoOVuY.webp"
+    },
+    {
+      "bytes": 60115,
+      "end": 333,
+      "initiator": "css",
+      "start": 269.10000000009313,
+      "status": 200,
+      "transfer": 60415,
+      "url": "https://fall.manuelmjgc.com/assets/Cinzel-Variable-Dzu6Mfm8.ttf"
+    },
+    {
+      "bytes": 10786,
+      "end": 327,
+      "initiator": "css",
+      "start": 270,
+      "status": 200,
+      "transfer": 11086,
+      "url": "https://fall.manuelmjgc.com/assets/outline-Cs7CEIgt.webp"
+    },
+    {
+      "bytes": 7306,
+      "end": 354.1999999997206,
+      "initiator": "css",
+      "start": 285.89999999990687,
+      "status": 200,
+      "transfer": 7606,
+      "url": "https://fall.manuelmjgc.com/assets/text-input-DNHHySZE.webp"
+    },
+    {
+      "bytes": 13836,
+      "end": 338.39999999990687,
+      "initiator": "css",
+      "start": 286,
+      "status": 200,
+      "transfer": 14136,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 22196,
+      "end": 341.29999999981374,
+      "initiator": "css",
+      "start": 286.10000000009313,
+      "status": 200,
+      "transfer": 22496,
+      "url": "https://fall.manuelmjgc.com/assets/riveted-frame-cTYwU9Jy.webp"
+    },
+    {
+      "bytes": 182376,
+      "end": 349.5,
+      "initiator": "img",
+      "start": 288.1999999997206,
+      "status": 200,
+      "transfer": 182676,
+      "url": "https://fall.manuelmjgc.com/assets/hall-landscape-Ds5P_bBy.webp"
+    },
+    {
+      "bytes": 30114,
+      "end": 323,
+      "initiator": "img",
+      "start": 288.29999999981374,
+      "status": 200,
+      "transfer": 30414,
+      "url": "https://fall.manuelmjgc.com/assets/tavern-Dnc2YiYC.webp"
+    },
+    {
+      "bytes": 37970,
+      "end": 328,
+      "initiator": "img",
+      "start": 288.39999999990687,
+      "status": 200,
+      "transfer": 38270,
+      "url": "https://fall.manuelmjgc.com/assets/arena-BTlP-Vhh.webp"
+    },
+    {
+      "bytes": 40140,
+      "end": 341.39999999990687,
+      "initiator": "img",
+      "start": 288.39999999990687,
+      "status": 200,
+      "transfer": 40440,
+      "url": "https://fall.manuelmjgc.com/assets/campaign-RlS5uN0O.webp"
+    },
+    {
+      "bytes": 97,
+      "end": 17550.600000000093,
+      "initiator": "fetch",
+      "start": 17268.899999999907,
+      "status": 200,
+      "transfer": 397,
+      "url": "https://fall.manuelmjgc.com/release.json"
+    }
+  ],
+  "tavern": [
+    {
+      "bytes": 11520,
+      "end": 164863.19999999972,
+      "initiator": "xmlhttprequest",
+      "start": 164773.7999999998,
+      "status": 200,
+      "transfer": 11820,
+      "url": "https://fall.manuelmjgc.com/assets/deal-card-DgHflqpd.mp3"
+    },
+    {
+      "bytes": 16128,
+      "end": 164895.3999999999,
+      "initiator": "xmlhttprequest",
+      "start": 164774,
+      "status": 200,
+      "transfer": 16428,
+      "url": "https://fall.manuelmjgc.com/assets/play-card-DLcGBIw3.mp3"
+    },
+    {
+      "bytes": 25572,
+      "end": 164902.5,
+      "initiator": "css",
+      "start": 164777.7999999998,
+      "status": 200,
+      "transfer": 25872,
+      "url": "https://fall.manuelmjgc.com/assets/format-ribbon-CCQGuMU4.webp"
+    },
+    {
+      "bytes": 144946,
+      "end": 164925.7999999998,
+      "initiator": "img",
+      "start": 164782.2999999998,
+      "status": 200,
+      "transfer": 145246,
+      "url": "https://fall.manuelmjgc.com/assets/inn-landscape-CClb1zUK.webp"
+    },
+    {
+      "bytes": 34110,
+      "end": 164899.6000000001,
+      "initiator": "img",
+      "start": 164782.3999999999,
+      "status": 200,
+      "transfer": 34410,
+      "url": "https://fall.manuelmjgc.com/assets/duel-frame-Oyq366jw.webp"
+    },
+    {
+      "bytes": 37738,
+      "end": 164916.2999999998,
+      "initiator": "img",
+      "start": 164782.3999999999,
+      "status": 200,
+      "transfer": 38038,
+      "url": "https://fall.manuelmjgc.com/assets/free-for-all-frame-CaF9M69m.webp"
+    },
+    {
+      "bytes": 381142,
+      "end": 164943.69999999972,
+      "initiator": "img",
+      "start": 164782.3999999999,
+      "status": 200,
+      "transfer": 381442,
+      "url": "https://fall.manuelmjgc.com/assets/free-for-all-Cil5BJug.webp"
+    },
+    {
+      "bytes": 387840,
+      "end": 164944.69999999972,
+      "initiator": "img",
+      "start": 164782.3999999999,
+      "status": 200,
+      "transfer": 388140,
+      "url": "https://fall.manuelmjgc.com/assets/duel-KqNDsLpm.webp"
+    },
+    {
+      "bytes": 380118,
+      "end": 164948.5,
+      "initiator": "img",
+      "start": 164782.3999999999,
+      "status": 200,
+      "transfer": 380418,
+      "url": "https://fall.manuelmjgc.com/assets/team-match-DBNFYkve.webp"
+    },
+    {
+      "bytes": 35254,
+      "end": 164847.6000000001,
+      "initiator": "img",
+      "start": 164782.5,
+      "status": 200,
+      "transfer": 35554,
+      "url": "https://fall.manuelmjgc.com/assets/team-match-frame-CwFupJmj.webp"
+    }
+  ],
+  "duel": [
+    {
+      "bytes": 13836,
+      "end": 218467.6000000001,
+      "initiator": "fetch",
+      "start": 218384,
+      "status": 200,
+      "transfer": 300,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 855,
+      "end": 218483.5,
+      "initiator": "fetch",
+      "start": 218384.1000000001,
+      "status": 200,
+      "transfer": 1155,
+      "url": "https://fall.manuelmjgc.com/assets/fall-171-missing.webp"
+    },
+    {
+      "bytes": 99296,
+      "end": 218608.19999999972,
+      "initiator": "script",
+      "start": 218528.3999999999,
+      "status": 200,
+      "transfer": 99596,
+      "url": "https://fall.manuelmjgc.com/assets/match-BrNLveDf.js"
+    },
+    {
+      "bytes": 394,
+      "end": 218636.8999999999,
+      "initiator": "script",
+      "start": 218528.3999999999,
+      "status": 200,
+      "transfer": 694,
+      "url": "https://fall.manuelmjgc.com/assets/SceneBoundary-C3-tCrlC.js"
+    },
+    {
+      "bytes": 249937,
+      "end": 218636.6000000001,
+      "initiator": "script",
+      "start": 218528.3999999999,
+      "status": 200,
+      "transfer": 250237,
+      "url": "https://fall.manuelmjgc.com/assets/Texture-CvdN5ih4.js"
+    },
+    {
+      "bytes": 4973,
+      "end": 218568.2999999998,
+      "initiator": "link",
+      "start": 218529.1000000001,
+      "status": 200,
+      "transfer": 5273,
+      "url": "https://fall.manuelmjgc.com/assets/match-B2oLA_UN.css"
+    },
+    {
+      "bytes": 180898,
+      "end": 218733.5,
+      "initiator": "link",
+      "start": 218670.1000000001,
+      "status": 200,
+      "transfer": 181198,
+      "url": "https://fall.manuelmjgc.com/assets/table-landscape-C7YEat3_.webp"
+    },
+    {
+      "bytes": 10057,
+      "end": 218711.5,
+      "initiator": "script",
+      "start": 218673.69999999972,
+      "status": 200,
+      "transfer": 10357,
+      "url": "https://fall.manuelmjgc.com/assets/MatchCardCanvas-rO2P0x1E.js"
+    },
+    {
+      "bytes": 117064,
+      "end": 218738.5,
+      "initiator": "img",
+      "start": 218673.8999999999,
+      "status": 200,
+      "transfer": 117364,
+      "url": "https://fall.manuelmjgc.com/assets/waiting-sign-8sn4C8_h.webp"
+    },
+    {
+      "bytes": 13222,
+      "end": 218717.69999999972,
+      "initiator": "img",
+      "start": 218674,
+      "status": 200,
+      "transfer": 13522,
+      "url": "https://fall.manuelmjgc.com/assets/occupied-seat-token-DkAO7Gym.webp"
+    },
+    {
+      "bytes": 153546,
+      "end": 218836.1000000001,
+      "initiator": "img",
+      "start": 218713.1000000001,
+      "status": 200,
+      "transfer": 153846,
+      "url": "https://fall.manuelmjgc.com/assets/coins-4-D0vNOv4K.webp"
+    },
+    {
+      "bytes": 151498,
+      "end": 218869.5,
+      "initiator": "img",
+      "start": 218713.1000000001,
+      "status": 200,
+      "transfer": 151798,
+      "url": "https://fall.manuelmjgc.com/assets/coins-1-DICaKb6c.webp"
+    },
+    {
+      "bytes": 155436,
+      "end": 218884.19999999972,
+      "initiator": "img",
+      "start": 218713.1000000001,
+      "status": 200,
+      "transfer": 155736,
+      "url": "https://fall.manuelmjgc.com/assets/coins-5-CwWIOYtz.webp"
+    },
+    {
+      "bytes": 155112,
+      "end": 218887.6000000001,
+      "initiator": "img",
+      "start": 218713.1000000001,
+      "status": 200,
+      "transfer": 155412,
+      "url": "https://fall.manuelmjgc.com/assets/coins-2-CaVH0rFr.webp"
+    },
+    {
+      "bytes": 160334,
+      "end": 218897,
+      "initiator": "img",
+      "start": 218713.1000000001,
+      "status": 200,
+      "transfer": 160634,
+      "url": "https://fall.manuelmjgc.com/assets/coins-3-C36TTmTs.webp"
+    },
+    {
+      "bytes": 153872,
+      "end": 218815.7999999998,
+      "initiator": "img",
+      "start": 218713.19999999972,
+      "status": 200,
+      "transfer": 154172,
+      "url": "https://fall.manuelmjgc.com/assets/coins-7-dqer83Ov.webp"
+    },
+    {
+      "bytes": 154690,
+      "end": 218839.2999999998,
+      "initiator": "img",
+      "start": 218713.19999999972,
+      "status": 200,
+      "transfer": 154990,
+      "url": "https://fall.manuelmjgc.com/assets/coins-6-CJZZfN0K.webp"
+    },
+    {
+      "bytes": 152528,
+      "end": 218882,
+      "initiator": "img",
+      "start": 218713.19999999972,
+      "status": 200,
+      "transfer": 152828,
+      "url": "https://fall.manuelmjgc.com/assets/coins-10-B5EQtChT.webp"
+    },
+    {
+      "bytes": 104970,
+      "end": 218882.6000000001,
+      "initiator": "img",
+      "start": 218713.19999999972,
+      "status": 200,
+      "transfer": 105270,
+      "url": "https://fall.manuelmjgc.com/assets/cups-1-D_hwxjEX.webp"
+    },
+    {
+      "bytes": 171980,
+      "end": 218887.8999999999,
+      "initiator": "img",
+      "start": 218713.19999999972,
+      "status": 200,
+      "transfer": 172280,
+      "url": "https://fall.manuelmjgc.com/assets/coins-11-XQoK20Rv.webp"
+    },
+    {
+      "bytes": 107918,
+      "end": 218893.3999999999,
+      "initiator": "img",
+      "start": 218713.19999999972,
+      "status": 200,
+      "transfer": 108218,
+      "url": "https://fall.manuelmjgc.com/assets/cups-2-BRhSFGXm.webp"
+    },
+    {
+      "bytes": 178566,
+      "end": 218893.69999999972,
+      "initiator": "img",
+      "start": 218713.19999999972,
+      "status": 200,
+      "transfer": 178866,
+      "url": "https://fall.manuelmjgc.com/assets/coins-12-CvghePiv.webp"
+    },
+    {
+      "bytes": 123088,
+      "end": 218773.69999999972,
+      "initiator": "img",
+      "start": 218713.2999999998,
+      "status": 200,
+      "transfer": 123388,
+      "url": "https://fall.manuelmjgc.com/assets/cups-3-CG_XY46L.webp"
+    },
+    {
+      "bytes": 107754,
+      "end": 218822.3999999999,
+      "initiator": "img",
+      "start": 218713.2999999998,
+      "status": 200,
+      "transfer": 108054,
+      "url": "https://fall.manuelmjgc.com/assets/cups-5-6zIAZGx_.webp"
+    },
+    {
+      "bytes": 114074,
+      "end": 218824.3999999999,
+      "initiator": "img",
+      "start": 218713.2999999998,
+      "status": 200,
+      "transfer": 114374,
+      "url": "https://fall.manuelmjgc.com/assets/cups-4-S1ruKGOW.webp"
+    },
+    {
+      "bytes": 152684,
+      "end": 218837.5,
+      "initiator": "img",
+      "start": 218713.3999999999,
+      "status": 200,
+      "transfer": 152984,
+      "url": "https://fall.manuelmjgc.com/assets/cups-12-BUUrq7-L.webp"
+    },
+    {
+      "bytes": 100730,
+      "end": 218882.1000000001,
+      "initiator": "img",
+      "start": 218713.3999999999,
+      "status": 200,
+      "transfer": 101030,
+      "url": "https://fall.manuelmjgc.com/assets/swords-1-DzULzG9I.webp"
+    },
+    {
+      "bytes": 105594,
+      "end": 218882.19999999972,
+      "initiator": "img",
+      "start": 218713.3999999999,
+      "status": 200,
+      "transfer": 105894,
+      "url": "https://fall.manuelmjgc.com/assets/swords-3-C7shpsgD.webp"
+    },
+    {
+      "bytes": 107056,
+      "end": 218884.5,
+      "initiator": "img",
+      "start": 218713.3999999999,
+      "status": 200,
+      "transfer": 107356,
+      "url": "https://fall.manuelmjgc.com/assets/swords-2-aH_rUgiv.webp"
+    },
+    {
+      "bytes": 118422,
+      "end": 218889,
+      "initiator": "img",
+      "start": 218713.3999999999,
+      "status": 200,
+      "transfer": 118722,
+      "url": "https://fall.manuelmjgc.com/assets/swords-4-BCKVV6uB.webp"
+    },
+    {
+      "bytes": 117000,
+      "end": 218892.5,
+      "initiator": "img",
+      "start": 218713.3999999999,
+      "status": 200,
+      "transfer": 117300,
+      "url": "https://fall.manuelmjgc.com/assets/cups-10-Bnaj8Toy.webp"
+    },
+    {
+      "bytes": 120246,
+      "end": 218892.5,
+      "initiator": "img",
+      "start": 218713.3999999999,
+      "status": 200,
+      "transfer": 120546,
+      "url": "https://fall.manuelmjgc.com/assets/cups-7-D16FMcFH.webp"
+    },
+    {
+      "bytes": 113012,
+      "end": 218892.6000000001,
+      "initiator": "img",
+      "start": 218713.3999999999,
+      "status": 200,
+      "transfer": 113312,
+      "url": "https://fall.manuelmjgc.com/assets/cups-6-IdX9SKfO.webp"
+    },
+    {
+      "bytes": 174842,
+      "end": 218896.19999999972,
+      "initiator": "img",
+      "start": 218713.3999999999,
+      "status": 200,
+      "transfer": 175142,
+      "url": "https://fall.manuelmjgc.com/assets/cups-11-BAKCA-Xj.webp"
+    },
+    {
+      "bytes": 136504,
+      "end": 218877.19999999972,
+      "initiator": "img",
+      "start": 218713.5,
+      "status": 200,
+      "transfer": 136804,
+      "url": "https://fall.manuelmjgc.com/assets/swords-7-CPzELLLC.webp"
+    },
+    {
+      "bytes": 111488,
+      "end": 218888.69999999972,
+      "initiator": "img",
+      "start": 218713.5,
+      "status": 200,
+      "transfer": 111788,
+      "url": "https://fall.manuelmjgc.com/assets/swords-5-CBgQ3Wyt.webp"
+    },
+    {
+      "bytes": 114566,
+      "end": 218893.3999999999,
+      "initiator": "img",
+      "start": 218713.5,
+      "status": 200,
+      "transfer": 114866,
+      "url": "https://fall.manuelmjgc.com/assets/swords-6-CPNtk1Pl.webp"
+    },
+    {
+      "bytes": 141416,
+      "end": 218893.5,
+      "initiator": "img",
+      "start": 218713.5,
+      "status": 200,
+      "transfer": 141716,
+      "url": "https://fall.manuelmjgc.com/assets/swords-11-BU_AovEM.webp"
+    },
+    {
+      "bytes": 130076,
+      "end": 219293.1000000001,
+      "initiator": "img",
+      "start": 218713.5,
+      "status": 200,
+      "transfer": 130376,
+      "url": "https://fall.manuelmjgc.com/assets/swords-10-D2bhnQcs.webp"
+    },
+    {
+      "bytes": 133440,
+      "end": 218874.2999999998,
+      "initiator": "img",
+      "start": 218713.6000000001,
+      "status": 200,
+      "transfer": 133740,
+      "url": "https://fall.manuelmjgc.com/assets/clubs-5-CYqVF8El.webp"
+    },
+    {
+      "bytes": 125830,
+      "end": 218876.8999999999,
+      "initiator": "img",
+      "start": 218713.6000000001,
+      "status": 200,
+      "transfer": 126130,
+      "url": "https://fall.manuelmjgc.com/assets/clubs-2-CpJTmhcY.webp"
+    },
+    {
+      "bytes": 169256,
+      "end": 218877.5,
+      "initiator": "img",
+      "start": 218713.6000000001,
+      "status": 200,
+      "transfer": 169556,
+      "url": "https://fall.manuelmjgc.com/assets/clubs-11-B921d0kL.webp"
+    },
+    {
+      "bytes": 157262,
+      "end": 218895.5,
+      "initiator": "img",
+      "start": 218713.6000000001,
+      "status": 200,
+      "transfer": 157562,
+      "url": "https://fall.manuelmjgc.com/assets/swords-12-CoK8XbvS.webp"
+    },
+    {
+      "bytes": 124412,
+      "end": 218895.8999999999,
+      "initiator": "img",
+      "start": 218713.6000000001,
+      "status": 200,
+      "transfer": 124712,
+      "url": "https://fall.manuelmjgc.com/assets/clubs-4-BE8lj085.webp"
+    },
+    {
+      "bytes": 150040,
+      "end": 218896.7999999998,
+      "initiator": "img",
+      "start": 218713.6000000001,
+      "status": 200,
+      "transfer": 150340,
+      "url": "https://fall.manuelmjgc.com/assets/clubs-10-DWm5dOhn.webp"
+    },
+    {
+      "bytes": 131486,
+      "end": 218896.3999999999,
+      "initiator": "img",
+      "start": 218713.6000000001,
+      "status": 200,
+      "transfer": 131786,
+      "url": "https://fall.manuelmjgc.com/assets/clubs-1-BjNElt8W.webp"
+    },
+    {
+      "bytes": 128982,
+      "end": 218896.6000000001,
+      "initiator": "img",
+      "start": 218713.6000000001,
+      "status": 200,
+      "transfer": 129282,
+      "url": "https://fall.manuelmjgc.com/assets/clubs-3-DIPUbXDE.webp"
+    },
+    {
+      "bytes": 138468,
+      "end": 218896.6000000001,
+      "initiator": "img",
+      "start": 218713.6000000001,
+      "status": 200,
+      "transfer": 138768,
+      "url": "https://fall.manuelmjgc.com/assets/clubs-6-Bav9q5GE.webp"
+    },
+    {
+      "bytes": 113520,
+      "end": 218896.6000000001,
+      "initiator": "img",
+      "start": 218713.6000000001,
+      "status": 200,
+      "transfer": 113820,
+      "url": "https://fall.manuelmjgc.com/assets/clubs-7-B8eElr55.webp"
+    },
+    {
+      "bytes": 176550,
+      "end": 218898.1000000001,
+      "initiator": "img",
+      "start": 218713.6000000001,
+      "status": 200,
+      "transfer": 176850,
+      "url": "https://fall.manuelmjgc.com/assets/clubs-12-VD-ItsQG.webp"
+    },
+    {
+      "bytes": 536602,
+      "end": 218901.69999999972,
+      "initiator": "img",
+      "start": 218713.69999999972,
+      "status": 200,
+      "transfer": 536902,
+      "url": "https://fall.manuelmjgc.com/assets/back-CGCL7H2L.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 219883,
+      "initiator": "link",
+      "start": 219856.6000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/clean-table-plaque-DUqbSGq1.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 219882.8999999999,
+      "initiator": "link",
+      "start": 219857,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/matching-card-frame-Bsoso6f7.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 219884,
+      "initiator": "css",
+      "start": 219857.69999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/score-pennant-C08jo-7a.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 219887.3999999999,
+      "initiator": "xmlhttprequest",
+      "start": 219864.3999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/deal-card-DgHflqpd.mp3"
+    },
+    {
+      "bytes": 7110,
+      "end": 219887.2999999998,
+      "initiator": "xmlhttprequest",
+      "start": 219864.6000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/play-card-DLcGBIw3.mp3"
+    },
+    {
+      "bytes": 7110,
+      "end": 219886.8999999999,
+      "initiator": "xmlhttprequest",
+      "start": 219864.8999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/capture-flight-CXFos5Xc.mp3"
+    },
+    {
+      "bytes": 7110,
+      "end": 219889,
+      "initiator": "xmlhttprequest",
+      "start": 219865,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/simple-capture-Vo_BLCtB.mp3"
+    },
+    {
+      "bytes": 7110,
+      "end": 219910.69999999972,
+      "initiator": "xmlhttprequest",
+      "start": 219865.19999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/simple-capture-Vo_BLCtB.mp3"
+    },
+    {
+      "bytes": 7110,
+      "end": 219891.19999999972,
+      "initiator": "xmlhttprequest",
+      "start": 219865.2999999998,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/frozen-card-effect-CoG6MYmb.mp3"
+    },
+    {
+      "bytes": 7110,
+      "end": 219890.8999999999,
+      "initiator": "xmlhttprequest",
+      "start": 219865.3999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/break-frozen-card-CmuUTs8w.mp3"
+    },
+    {
+      "bytes": 7110,
+      "end": 219891.19999999972,
+      "initiator": "xmlhttprequest",
+      "start": 219865.69999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/heat-transfer-BylHA_S_.mp3"
+    },
+    {
+      "bytes": 7110,
+      "end": 219889.1000000001,
+      "initiator": "xmlhttprequest",
+      "start": 219865.7999999998,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/flame-rise-CM3_zjhB.mp3"
+    },
+    {
+      "bytes": 7110,
+      "end": 219891.1000000001,
+      "initiator": "xmlhttprequest",
+      "start": 219865.8999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/flame-impact-1UIeNiVw.mp3"
+    },
+    {
+      "bytes": 7110,
+      "end": 219897.5,
+      "initiator": "img",
+      "start": 219867.3999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/score-ivory-tile-Da7i5-Vd.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 219897.6000000001,
+      "initiator": "img",
+      "start": 219867.3999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/score-seal-sword-DiglpnZF.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 219899.69999999972,
+      "initiator": "img",
+      "start": 219867.5,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/back-CGCL7H2L.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 219899.69999999972,
+      "initiator": "img",
+      "start": 219867.5,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/score-seal-cup-EiLgURZL.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 220753.7999999998,
+      "initiator": "css",
+      "start": 220729.69999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/matching-card-frame-Bsoso6f7.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 220755.7999999998,
+      "initiator": "img",
+      "start": 220731,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/coins-2-CaVH0rFr.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 220753.8999999999,
+      "initiator": "img",
+      "start": 220731.1000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/cups-4-S1ruKGOW.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 220754.1000000001,
+      "initiator": "img",
+      "start": 220731.1000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/coins-4-D0vNOv4K.webp"
+    },
+    {
+      "bytes": 624,
+      "end": 220754.1000000001,
+      "initiator": "img",
+      "start": 220731.1000000001,
+      "status": 429,
+      "transfer": 924,
+      "url": "https://fall.manuelmjgc.com/assets/coins-6-CJZZfN0K.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 220755.1000000001,
+      "initiator": "img",
+      "start": 220731.1000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/cups-11-BAKCA-Xj.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 220755.69999999972,
+      "initiator": "img",
+      "start": 220731.1000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/clubs-10-DWm5dOhn.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 220758.5,
+      "initiator": "img",
+      "start": 220731.1000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/swords-3-C7shpsgD.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 220776.19999999972,
+      "initiator": "img",
+      "start": 220731.1000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/matching-card-frame-Bsoso6f7.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 220753.7999999998,
+      "initiator": "img",
+      "start": 220731.19999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/back-CGCL7H2L.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 226522.7999999998,
+      "initiator": "css",
+      "start": 226496.3999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/choice-wax-BASQ1vyH.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 226522.69999999972,
+      "initiator": "css",
+      "start": 226496.69999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 226522.5,
+      "initiator": "css",
+      "start": 226497.1000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/brass-frame-feSQvp7m.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 226528.8999999999,
+      "initiator": "img",
+      "start": 226505.2999999998,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/manor-CzguZ4G3.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 226529.1000000001,
+      "initiator": "img",
+      "start": 226505.2999999998,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/board-BqCB8sA5.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 226529.19999999972,
+      "initiator": "img",
+      "start": 226505.2999999998,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/lodge-D_w6EgXi.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 226530.19999999972,
+      "initiator": "img",
+      "start": 226505.2999999998,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/tower-DcwVkA3d.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 226534.19999999972,
+      "initiator": "img",
+      "start": 226505.2999999998,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/guard-leader-DgRFMEB5.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 226530.3999999999,
+      "initiator": "img",
+      "start": 226505.3999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/counter-C9BB4h6f.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 226530.3999999999,
+      "initiator": "img",
+      "start": 226505.3999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/figure-right-AGOZ-Zm7.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 226530.5,
+      "initiator": "img",
+      "start": 226505.3999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/figure-left-Bru7hJqR.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 226551.19999999972,
+      "initiator": "css",
+      "start": 226527.5,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 226582.6000000001,
+      "initiator": "css",
+      "start": 226557.3999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 226610,
+      "initiator": "css",
+      "start": 226587.69999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 226640,
+      "initiator": "css",
+      "start": 226617.6000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 226669.8999999999,
+      "initiator": "css",
+      "start": 226647.5,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 226700.2999999998,
+      "initiator": "css",
+      "start": 226677.69999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 226728.69999999972,
+      "initiator": "css",
+      "start": 226706.6000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 226760.69999999972,
+      "initiator": "css",
+      "start": 226737.6000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 226789,
+      "initiator": "css",
+      "start": 226766.5,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 226820.5,
+      "initiator": "css",
+      "start": 226797.69999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 226850.1000000001,
+      "initiator": "css",
+      "start": 226827.7999999998,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 226880.5,
+      "initiator": "css",
+      "start": 226857.7999999998,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 226911.19999999972,
+      "initiator": "css",
+      "start": 226887.8999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 226939.5,
+      "initiator": "css",
+      "start": 226917.19999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 226970.7999999998,
+      "initiator": "css",
+      "start": 226947.7999999998,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227000,
+      "initiator": "css",
+      "start": 226977.7999999998,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227030.69999999972,
+      "initiator": "css",
+      "start": 227007.8999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227058.7999999998,
+      "initiator": "css",
+      "start": 227037.5,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227091,
+      "initiator": "css",
+      "start": 227067.69999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227118.19999999972,
+      "initiator": "css",
+      "start": 227097.69999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227150,
+      "initiator": "css",
+      "start": 227127.5,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227181,
+      "initiator": "css",
+      "start": 227157.6000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227208.7999999998,
+      "initiator": "css",
+      "start": 227187.7999999998,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227242.7999999998,
+      "initiator": "css",
+      "start": 227217.69999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227270.2999999998,
+      "initiator": "css",
+      "start": 227247.8999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227301.2999999998,
+      "initiator": "css",
+      "start": 227277.69999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227330.3999999999,
+      "initiator": "css",
+      "start": 227307.69999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227359.7999999998,
+      "initiator": "css",
+      "start": 227337.7999999998,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227389.7999999998,
+      "initiator": "css",
+      "start": 227367.69999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227420.3999999999,
+      "initiator": "css",
+      "start": 227397.7999999998,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227450.19999999972,
+      "initiator": "css",
+      "start": 227427.8999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227479.1000000001,
+      "initiator": "css",
+      "start": 227455.6000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227510.3999999999,
+      "initiator": "css",
+      "start": 227487.6000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227540.1000000001,
+      "initiator": "css",
+      "start": 227517.69999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227570.1000000001,
+      "initiator": "css",
+      "start": 227547.6000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227600.3999999999,
+      "initiator": "css",
+      "start": 227577.8999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227630.1000000001,
+      "initiator": "css",
+      "start": 227607.8999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227660.8999999999,
+      "initiator": "css",
+      "start": 227637.7999999998,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227690,
+      "initiator": "css",
+      "start": 227667.8999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227720.69999999972,
+      "initiator": "css",
+      "start": 227697.8999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227750.6000000001,
+      "initiator": "css",
+      "start": 227727.69999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227782.7999999998,
+      "initiator": "css",
+      "start": 227757.69999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227810.5,
+      "initiator": "css",
+      "start": 227787.69999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227840,
+      "initiator": "css",
+      "start": 227817.69999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227869.6000000001,
+      "initiator": "css",
+      "start": 227847.7999999998,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227900.7999999998,
+      "initiator": "css",
+      "start": 227877.7999999998,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227929.8999999999,
+      "initiator": "css",
+      "start": 227907.69999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227959.7999999998,
+      "initiator": "css",
+      "start": 227937.8999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 227990.1000000001,
+      "initiator": "css",
+      "start": 227967.5,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 228022.6000000001,
+      "initiator": "css",
+      "start": 227997.69999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 228049.19999999972,
+      "initiator": "css",
+      "start": 228027.69999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 228079.2999999998,
+      "initiator": "css",
+      "start": 228057.6000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 228111.2999999998,
+      "initiator": "css",
+      "start": 228087.8999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 228140.1000000001,
+      "initiator": "css",
+      "start": 228117.8999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 228194.6000000001,
+      "initiator": "css",
+      "start": 228147.8999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 228222.6000000001,
+      "initiator": "css",
+      "start": 228196.5,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 228252.2999999998,
+      "initiator": "css",
+      "start": 228227.8999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 228281,
+      "initiator": "css",
+      "start": 228257.7999999998,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 228309.6000000001,
+      "initiator": "css",
+      "start": 228287.3999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 228338.8999999999,
+      "initiator": "css",
+      "start": 228317.3999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 228398.1000000001,
+      "initiator": "css",
+      "start": 228347.3999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 228429.19999999972,
+      "initiator": "css",
+      "start": 228407.3999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 228459.1000000001,
+      "initiator": "css",
+      "start": 228437.6000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 228490.6000000001,
+      "initiator": "css",
+      "start": 228467.6000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 228517.7999999998,
+      "initiator": "css",
+      "start": 228495.6000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 228548.5,
+      "initiator": "css",
+      "start": 228527.2999999998,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 228579,
+      "initiator": "css",
+      "start": 228557.3999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 228638.5,
+      "initiator": "css",
+      "start": 228587.3999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 228671.1000000001,
+      "initiator": "css",
+      "start": 228647.6000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 228702,
+      "initiator": "css",
+      "start": 228677.69999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 228730.69999999972,
+      "initiator": "css",
+      "start": 228707.6000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 228760.19999999972,
+      "initiator": "css",
+      "start": 228737.8999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 228790.19999999972,
+      "initiator": "css",
+      "start": 228767.6000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 228820.3999999999,
+      "initiator": "css",
+      "start": 228797.7999999998,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 228856.2999999998,
+      "initiator": "css",
+      "start": 228827.69999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 228880,
+      "initiator": "css",
+      "start": 228857.5,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 228909.3999999999,
+      "initiator": "css",
+      "start": 228886.6000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 228939.8999999999,
+      "initiator": "css",
+      "start": 228917.7999999998,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 228969.8999999999,
+      "initiator": "css",
+      "start": 228947.69999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 229000.19999999972,
+      "initiator": "css",
+      "start": 228977.6000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 229063.1000000001,
+      "initiator": "css",
+      "start": 229007.7999999998,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 229091,
+      "initiator": "css",
+      "start": 229067.7999999998,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 229121.3999999999,
+      "initiator": "css",
+      "start": 229097.69999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 229151.19999999972,
+      "initiator": "css",
+      "start": 229127.69999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 229181.19999999972,
+      "initiator": "css",
+      "start": 229157.1000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 229211.19999999972,
+      "initiator": "css",
+      "start": 229187.6000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 229240.3999999999,
+      "initiator": "css",
+      "start": 229217.6000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 229298.19999999972,
+      "initiator": "css",
+      "start": 229247.3999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 229330.3999999999,
+      "initiator": "css",
+      "start": 229307.6000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 229359.6000000001,
+      "initiator": "css",
+      "start": 229337.69999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 229389.6000000001,
+      "initiator": "css",
+      "start": 229367.5,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 229421.2999999998,
+      "initiator": "css",
+      "start": 229397.6000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 229450.1000000001,
+      "initiator": "css",
+      "start": 229427.5,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 229480.69999999972,
+      "initiator": "css",
+      "start": 229457.7999999998,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 229511.8999999999,
+      "initiator": "css",
+      "start": 229487.6000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 229540.7999999998,
+      "initiator": "css",
+      "start": 229517.69999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 229570.69999999972,
+      "initiator": "css",
+      "start": 229547.69999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 229600.19999999972,
+      "initiator": "css",
+      "start": 229577.8999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 229630.6000000001,
+      "initiator": "css",
+      "start": 229607.7999999998,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 229662.69999999972,
+      "initiator": "css",
+      "start": 229637.1000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 229689.69999999972,
+      "initiator": "css",
+      "start": 229667.6000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 229719,
+      "initiator": "css",
+      "start": 229695.8999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 229751.19999999972,
+      "initiator": "css",
+      "start": 229727.8999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 229780.69999999972,
+      "initiator": "css",
+      "start": 229757.8999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 229809.7999999998,
+      "initiator": "css",
+      "start": 229787.8999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 229840.6000000001,
+      "initiator": "css",
+      "start": 229817.7999999998,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 229870.3999999999,
+      "initiator": "css",
+      "start": 229847.7999999998,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 229899.5,
+      "initiator": "css",
+      "start": 229877,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 229929.8999999999,
+      "initiator": "css",
+      "start": 229907.69999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 229957.3999999999,
+      "initiator": "css",
+      "start": 229935.6000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 229989,
+      "initiator": "css",
+      "start": 229967.2999999998,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 230020,
+      "initiator": "css",
+      "start": 229997.3999999999,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 230048.3999999999,
+      "initiator": "css",
+      "start": 230026.1000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 230079.6000000001,
+      "initiator": "css",
+      "start": 230057.2999999998,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 230110.5,
+      "initiator": "css",
+      "start": 230087.6000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 230145.3999999999,
+      "initiator": "css",
+      "start": 230117.69999999972,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 230170.7999999998,
+      "initiator": "css",
+      "start": 230146.2999999998,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 7110,
+      "end": 230201.2999999998,
+      "initiator": "css",
+      "start": 230178.1000000001,
+      "status": 429,
+      "transfer": 7410,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    },
+    {
+      "bytes": 13836,
+      "end": 230246.19999999972,
+      "initiator": "css",
+      "start": 230208.1000000001,
+      "status": 200,
+      "transfer": 14136,
+      "url": "https://fall.manuelmjgc.com/assets/primary-CkMemZYo.webp"
+    }
+  ],
+  "missingDuelImages": [
+    "https://fall.manuelmjgc.com/assets/score-ivory-tile-Da7i5-Vd.webp",
+    "https://fall.manuelmjgc.com/assets/score-seal-sword-DiglpnZF.webp",
+    "https://fall.manuelmjgc.com/assets/score-ivory-tile-Da7i5-Vd.webp",
+    "https://fall.manuelmjgc.com/assets/score-seal-cup-EiLgURZL.webp",
+    "https://fall.manuelmjgc.com/assets/matching-card-frame-Bsoso6f7.webp",
+    "https://fall.manuelmjgc.com/assets/coins-2-CaVH0rFr.webp",
+    "https://fall.manuelmjgc.com/assets/matching-card-frame-Bsoso6f7.webp",
+    "https://fall.manuelmjgc.com/assets/coins-4-D0vNOv4K.webp",
+    "https://fall.manuelmjgc.com/assets/matching-card-frame-Bsoso6f7.webp",
+    "https://fall.manuelmjgc.com/assets/cups-11-BAKCA-Xj.webp",
+    "https://fall.manuelmjgc.com/assets/matching-card-frame-Bsoso6f7.webp",
+    "https://fall.manuelmjgc.com/assets/clubs-10-DWm5dOhn.webp",
+    "https://fall.manuelmjgc.com/assets/coins-6-CJZZfN0K.webp",
+    "https://fall.manuelmjgc.com/assets/cups-4-S1ruKGOW.webp",
+    "https://fall.manuelmjgc.com/assets/swords-3-C7shpsgD.webp",
+    "https://fall.manuelmjgc.com/assets/back-CGCL7H2L.webp",
+    "https://fall.manuelmjgc.com/assets/back-CGCL7H2L.webp",
+    "https://fall.manuelmjgc.com/assets/back-CGCL7H2L.webp",
+    "https://fall.manuelmjgc.com/assets/back-CGCL7H2L.webp",
+    "https://fall.manuelmjgc.com/assets/manor-CzguZ4G3.webp",
+    "https://fall.manuelmjgc.com/assets/lodge-D_w6EgXi.webp",
+    "https://fall.manuelmjgc.com/assets/board-BqCB8sA5.webp",
+    "https://fall.manuelmjgc.com/assets/tower-DcwVkA3d.webp",
+    "https://fall.manuelmjgc.com/assets/guard-leader-DgRFMEB5.webp",
+    "https://fall.manuelmjgc.com/assets/figure-left-Bru7hJqR.webp",
+    "https://fall.manuelmjgc.com/assets/figure-right-AGOZ-Zm7.webp",
+    "https://fall.manuelmjgc.com/assets/counter-C9BB4h6f.webp",
+    "https://fall.manuelmjgc.com/assets/counter-C9BB4h6f.webp",
+    "https://fall.manuelmjgc.com/assets/counter-C9BB4h6f.webp"
+  ]
+}
