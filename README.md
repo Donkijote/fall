@@ -302,61 +302,29 @@ performed by the local regression suite.
   for seven days, instead of rebuilding a potentially different branch.
 - Production deployments are serialized independently of Preview deployments.
 
-#### Release sync and recovery
+#### Release sync
 
-After **Release** (including its production deployment) succeeds, **Sync Release**
-reads that run's `release.json` and verifies its published GitHub release and tag
-source commit. The published version is authoritative for all release labels:
-`release/major`, `release/minor`, `release/patch`, and `release/current`. Sync never
-computes another bump. Release retains this small metadata artifact for 90 days;
-the production build remains available for seven days. Older runs can use the
-metadata inside their original build artifact while it is retained.
+After **Release** (including production deployment) succeeds, **Sync Release**
+creates `sync/develop-<release-run-id>` from the latest `main` and opens one PR
+into `develop`. Runs whose release job was skipped do nothing. The PR receives
+`kind/internal`, is assigned to its creator, and has no release label. Merge it
+with a merge commit to retain main's ancestry and newer develop work.
 
-1. `sync/release-<version>` carries the exact released package version and one
-   correctly spaced changelog heading into `main`. GitHub's
-   `createCommitOnBranch` API signs the commit, and sync verifies the signature
-   before opening its PR and enabling a normal merge through the existing rules.
-2. After that PR merges, sync reads `main` again and creates
-   `sync/develop-<version>` at its merged tip. Automatic deletion of the first
-   branch cannot affect this second branch. Its PR targets `develop`, keeps
-   release ancestry, and leaves newer develop work for GitHub's normal merge.
-   Resolve any conflicts in this existing PR and use a merge commit to retain
-   ancestry; do not overwrite develop.
-3. Both PRs receive only `kind/internal` and are assigned to their creator. They
-   have no release label, so merging them cannot publish or deploy another
-   release. Develop retains the released version until the next release.
+The workflow creates no commits and does not change versions or the changelog.
+It syncs exactly what is committed on main. Release currently changes the package
+version only in its runner checkout; persisting that version on main belongs to
+the release process and is outside this sync's scope.
 
-Sync uses the existing `TOKEN` secret, a user token with repository contents and
-pull-request write access, so its PR events trigger **Report Build Status**.
-That independent workflow runs formatting/lint, coverage, and build against the
-PR head on opening, reopening, update, and readiness. No status is fabricated and
-signature or required-check branch rules are not bypassed. The built-in
-`GITHUB_TOKEN` downloads artifacts with read permissions. Sync runs are serialized
-without cancellation; GitHub API clients and orchestration are in
-`scripts/sync-release.mjs`, with regressions in `scripts/sync-release.test.mjs`.
+The existing user `TOKEN` secret needs repository contents and pull-request write
+access, plus Actions read access. Using it to open the PR allows the independent
+**Report Build Status** workflow to run on opening. Branch protections stay in
+place. No additional sync script, artifact, or main-targeted PR is involved.
 
-To recover safely:
-
-- Inspect the successful **Release** run, published tag, both sync PRs, and the
-  **Sync Release** summary (`pr_main` / `pr_develop` outputs name the actual PRs).
-  If main is still waiting for review or merge, finish its existing PR first.
-- Rerun a failed **Sync Release** job to resume with the same metadata. To use
-  the current workflow after a workflow fix, run **Sync Release** manually on
-  `develop` with the original successful **Release** run ID as `release-run-id`.
-  This resumes sync without publishing or deploying. Do not rerun **Release**
-  to repair a sync failure, or bump the package manually.
-- A retry reuses open PRs and signed branches, skips an already merged main
-  sync, and reports success without changes when develop has already received
-  the release. It never force-pushes a sync branch. An unexpected branch tip,
-  unverified commit, or newer main version stops for inspection.
-- If metadata has expired, stop automated recovery and inspect the published
-  release/tag and deployed metadata before a manual PR using the same two-branch
-  flow. Do not guess a version from labels or the latest package file. If a
-  sync was reverted, inspect that revert before restoring anything.
-- v0.3.0 was already recovered by PR #169; it needs no further release or sync.
-  Live verification of a future sync should confirm GitHub marks its API commit
-  verified and the develop PR receives the required `report-build-status` check.
-  Local regression tests simulate those contracts without publishing a release.
+Rerunning **Sync Release** reuses the same branch and PR for that Release run.
+It never force-pushes, and does nothing when main is already included in develop.
+If the PR has conflicts, resolve them in that PR. A closed unmerged PR must be
+reopened manually before retrying. Do not rerun **Release** to repair a sync.
+v0.3.0 was already recovered by PR #169 and needs no further action.
 
 GitHub Pages was disabled on 2026-11-18 and the remote `deployment` branch
 was deleted. The legacy publishing workflow is already absent from `develop`;

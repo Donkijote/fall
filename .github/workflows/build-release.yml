@@ -146,14 +146,6 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-      - name: Retain release metadata for sync recovery
-        uses: actions/upload-artifact@v4
-        with:
-          name: release-metadata
-          path: dist/release.json
-          if-no-files-found: error
-          retention-days: 90
-
       - name: Create and push signed tag
         env:
           GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
