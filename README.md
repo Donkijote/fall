@@ -277,8 +277,8 @@ performed by the local regression suite.
   run independently or accept an arbitrary deployment branch. It is called
   only after the **Release** job succeeds.
 - For PRs labeled `release/major`, `release/minor`, `release/patch`, or
-  `release/current`, **Release** builds the merge commit after its existing
-  version-bump step and saves `dist` as `cloudflare-release-assets`. Only after
+  `release/current`, **Release** validates and builds the committed stable
+  merge version and saves `dist` as `cloudflare-release-assets`. Only after
   that job has also pushed the tag and created the GitHub release does it call
   **Deploy Main** with the artifact and release tag. Production uploads that
   exact build without rebuilding or racing a second main deploy.
@@ -290,17 +290,26 @@ performed by the local regression suite.
   Apply one of the release labels before merging when a release is intended.
 - Reusing a release tag for a different source commit fails rather than
   deploying new assets under an old version. Use a new version label instead.
-- A failed release job blocks its production deployment. Release signing,
-  tagging, changelog, and release-sync behavior are otherwise unchanged.
+- A failed release job blocks its production deployment. Tags must be signed;
+  a signing failure stops the release. Retries verify existing tag signatures
+  and reject a tag attached to another commit.
 - Release checkout and tag pushes use the workflow's built-in `GITHUB_TOKEN`
   with `contents: write`; they do not depend on the personal `TOKEN` secret.
-  If a workflow fix is needed before a release tag is created, merge the fix
-  into `main` with the original release label to retry the intended version.
-  Rerunning the failed run uses its original workflow revision.
+  A workflow/source fix after a main merge normally needs a new patch release;
+  rerunning the failed run uses its original workflow revision. Follow the
+  recovery steps in [RELEASE.md](RELEASE.md).
 - To retry a failed production upload, rerun the failed **Deploy Main** job in
   the original **Release** run. It reuses the same release artifact, retained
   for seven days, instead of rebuilding a potentially different branch.
 - Production deployments are serialized independently of Preview deployments.
+
+#### Release runbook
+
+Follow [RELEASE.md](RELEASE.md) for the developer/agent step-by-step guide:
+prepare and review the stable version PR, publish/deploy its exact merged commit,
+then review and merge the signed snapshot sync into develop. It covers normal
+releases, hotfixes, required checks and signatures, recovery, production
+verification, and owner-authorized test-release cleanup.
 
 GitHub Pages was disabled on 2026-11-18 and the remote `deployment` branch
 was deleted. The legacy publishing workflow is already absent from `develop`;

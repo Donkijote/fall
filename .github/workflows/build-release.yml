@@ -36,40 +36,13 @@ jobs:
       - uses: pnpm/action-setup@v4
 
       - name: Install
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
 
-      - name: Determine bump type from labels
-        id: bump
-        run: |
-          BUMP="current"
-          echo '${{ toJson(github.event.pull_request.labels.*.name) }}' | grep -q 'release/major' && BUMP=major
-          echo '${{ toJson(github.event.pull_request.labels.*.name) }}' | grep -q 'release/minor' && BUMP=minor
-          echo '${{ toJson(github.event.pull_request.labels.*.name) }}' | grep -q 'release/patch' && BUMP=patch
-          echo "type=$BUMP" >> "$GITHUB_OUTPUT"
-
-      - name: Compute next version
-        id: ver
+      - name: Validate the committed release version
         env:
-          BUMP: ${{ steps.bump.outputs.type }}
-        run: |
-          CURR=$(node -p "require('./package.json').version")
-          if [ "$BUMP" = "major" ]; then
-            NEXT=$(node -e "let[vM,vm,vp]=require('./package.json').version.split('.').map(Number);console.log([vM+1,0,0].join('.'))")
-          elif [ "$BUMP" = "minor" ]; then
-            NEXT=$(node -e "let[vM,vm,vp]=require('./package.json').version.split('.').map(Number);console.log([vM,vm+1,0].join('.'))")
-          elif [ "$BUMP" = "patch" ]; then
-            NEXT=$(node -e "let[vM,vm,vp]=require('./package.json').version.split('.').map(Number);console.log([vM,vm,vp+1].join('.'))")
-          else
-            NEXT="$CURR"
-          fi
-          echo "current=$CURR" >> "$GITHUB_OUTPUT"
-          echo "next=$NEXT" >> "$GITHUB_OUTPUT"
-          echo "bump=$BUMP" >> "$GITHUB_OUTPUT"
-          echo "Current: $CURR  Next: $NEXT"
-
-      - name: Skip if no bump (current)
-        if: ${{ steps.ver.outputs.bump == 'current' }}
-        run: echo "No version bump requested; proceeding to tag/release with current version."
+          RELEASE_LABELS: ${{ toJson(github.event.pull_request.labels.*.name) }}
+          RELEASE_COMMIT: ${{ github.event.pull_request.merge_commit_sha }}
+        run: node scripts/release-version.mjs "$RELEASE_COMMIT^1"
 
       - name: Import GPG key & configure loopback
         env:
@@ -105,13 +78,7 @@ jobs:
           echo test | gpg --batch --yes --pinentry-mode loopback \
             ${GPG_PASSPHRASE:+--passphrase "$GPG_PASSPHRASE"} --clearsign >/dev/null
 
-      - name: Bump version in package.json (when requested)
-        if: ${{ steps.ver.outputs.bump != 'current' }}
-        run: |
-          node -e "const fs=require('fs');const p='package.json';const pkg=JSON.parse(fs.readFileSync(p,'utf8'));pkg.version='${{ steps.ver.outputs.next }}';fs.writeFileSync(p,JSON.stringify(pkg,null,2)+'\n')"
-          pnpm install --lockfile-only
-
-      - name: Build (after version bump)
+      - name: Build the committed release
         run: pnpm run build
 
       - name: Determine final version
@@ -153,33 +120,34 @@ jobs:
           RELEASE_COMMIT: ${{ github.event.pull_request.merge_commit_sha }}
         run: |
           TAG="$RELEASE_TAG"
+          cat > "$RUNNER_TEMP/sign-release-tag" <<'SH'
+          #!/bin/sh
+          exec gpg --batch --yes --pinentry-mode loopback --passphrase "$GPG_PASSPHRASE" "$@"
+          SH
+          chmod 700 "$RUNNER_TEMP/sign-release-tag"
           git fetch --tags
           if git rev-parse "$TAG" >/dev/null 2>&1; then
             if [ "$(git rev-list -n 1 "$TAG")" != "$RELEASE_COMMIT" ]; then
               echo "::error::Tag $TAG belongs to a different commit; choose a new release version."
               exit 1
             fi
+            git verify-tag "$TAG"
             echo "Tag $TAG already points to this release commit; skipping"
           else
-            git tag -s "$TAG" -m "Version $TAG" || git tag -a "$TAG" -m "Version $TAG"
+            git -c gpg.program="$RUNNER_TEMP/sign-release-tag" tag -s "$TAG" -m "Version $TAG"
             git push origin "$TAG"
           fi
 
       - name: Create changelog diff
         id: changelog_diff
         run: |
-          git fetch --tags
-          LAST_TAG=$(git describe --abbrev=0 --tags $(git rev-list --tags --max-count=1))
-          PREV_TAG=$(git describe --abbrev=0 --tags $(git rev-list --tags --skip=1 --max-count=1) 2>/dev/null || echo "")
-          if [ -n "$PREV_TAG" ]; then
-            sed -n "/^## \[${LAST_TAG}\]/,/^## \[$PREV_TAG\]/{/^## \[$PREV_TAG\]/!p;}" CHANGELOG.md > release_notes.md || true
-          else
-            sed -n "/^## \[${LAST_TAG}\]/,\$p" CHANGELOG.md > release_notes.md || true
-          fi
-          if [ ! -s release_notes.md ]; then
-            echo "Changes for ${LAST_TAG}" > release_notes.md
-            git log --oneline --decorate --no-merges "${PREV_TAG:+$PREV_TAG..}${LAST_TAG}" >> release_notes.md || true
-          fi
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from 'node:fs';
+          const version = JSON.parse(readFileSync('package.json', 'utf8')).version;
+          const text = readFileSync('CHANGELOG.md', 'utf8');
+          const notes = text.split(`## [${version}]`)[1].split(/\n## \[/)[0].trim();
+          writeFileSync('release_notes.md', notes || `Release ${version}`);
+          NODE
 
       - name: Create release
         id: create_release
@@ -192,6 +160,7 @@ jobs:
           bodyFile: release_notes.md
           draft: false
           prerelease: false
+          skipIfReleaseExists: true
 
       - name: Delete release_notes file
         run: rm -f release_notes.md

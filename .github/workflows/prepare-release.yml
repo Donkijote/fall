@@ -1,0 +1,69 @@
+name: Prepare Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      type:
+        description: Release label (patch also covers hotfixes)
+        required: true
+        type: choice
+        options: [minor, patch, major, current]
+      source:
+        description: Optional source branch (defaults to main for patch, develop otherwise)
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prepare-release
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      - name: Commit the stable version and open a release PR
+        id: pr_release
+        uses: actions/github-script@v7
+        env:
+          RELEASE_TYPE: ${{ inputs.type }}
+          RELEASE_SOURCE: ${{ inputs.source }}
+        with:
+          github-token: ${{ secrets.TOKEN }}
+          script: |
+            const { releaseKind, releaseVersion, packageVersion, releaseChangelog } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/release-version.mjs`);
+            const { versionPR, readVersionFile } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/release-pr.mjs`);
+            const repo = context.repo;
+            const branch = `release/prepare-${context.runId}`;
+            const existing = await github.paginate(github.rest.pulls.list, {
+              ...repo, head: `${repo.owner}:${branch}`, base: 'main', state: 'all', per_page: 100,
+            });
+            if (existing.length) {
+              const pr = await versionPR({ github, repo, branch, base: 'main', labels: ['kind/internal', `release/${process.env.RELEASE_TYPE}`] });
+              core.setOutput('pull-request-number', pr.number);
+              await core.summary.addHeading('Existing release PR').addLink(`PR #${pr.number}`, pr.html_url).write();
+              return;
+            }
+            const kind = releaseKind([`release/${process.env.RELEASE_TYPE}`]);
+            const source = process.env.RELEASE_SOURCE || (kind === 'patch' ? 'main' : 'develop');
+            if (kind === 'patch' && source === 'develop') throw new Error('Use main or a main-based hotfix branch for patch releases');
+            const main = (await github.rest.git.getRef({ ...repo, ref: 'heads/main' })).data.object.sha;
+            const start = (await github.rest.git.getRef({ ...repo, ref: `heads/${source}` })).data.object.sha;
+            const pkg = await readVersionFile(github, repo, 'package.json', start);
+            const baseVersion = JSON.parse(await readVersionFile(github, repo, 'package.json', main)).version;
+            const version = releaseVersion(baseVersion, kind, JSON.parse(pkg).version);
+            const changelog = await readVersionFile(github, repo, 'CHANGELOG.md', start);
+            const pr = await versionPR({ github, repo, branch, base: 'main', start,
+              files: { 'package.json': packageVersion(pkg, version), 'CHANGELOG.md': releaseChangelog(changelog, version) },
+              title: `Release ${version}`,
+              body: `Release **${version}** from **${source}**.\n\nThe stable version and changelog are committed for review. Merge after release validation and tests pass.`,
+              labels: ['kind/internal', `release/${kind}`],
+            });
+            core.setOutput('pull-request-number', pr.number);
+            await core.summary.addHeading(`Release ${version}`).addLink(`PR #${pr.number}`, pr.html_url).write();
