@@ -4,6 +4,12 @@
 
 ## [0.4.0]
 
+### Added
+
+- Stable release preparation with verified version/changelog commits and mandatory signed tags.
+- Development snapshot synchronization that preserves planned versions after hotfixes.
+- A developer and agent release runbook covering deployment verification and recovery.
+
 ## [0.3.0]
 
 ## [0.2.0]
