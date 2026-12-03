@@ -4,12 +4,12 @@ on:
   workflow_dispatch:
     inputs:
       type:
-        description: Release label (patch also covers hotfixes)
+        description: Release label (hotfix uses a patch increment)
         required: true
         type: choice
-        options: [minor, patch, major, current]
+        options: [minor, patch, hotfix, major, current]
       source:
-        description: Optional source branch (defaults to main for patch, develop otherwise)
+        description: Optional source branch (defaults to main for patch/hotfix, develop otherwise)
         type: string
 
 permissions:
@@ -51,8 +51,9 @@ jobs:
               return;
             }
             const kind = releaseKind([`release/${process.env.RELEASE_TYPE}`]);
-            const source = process.env.RELEASE_SOURCE || (kind === 'patch' ? 'main' : 'develop');
-            if (kind === 'patch' && source === 'develop') throw new Error('Use main or a main-based hotfix branch for patch releases');
+            const patch = kind === 'patch' || kind === 'hotfix';
+            const source = process.env.RELEASE_SOURCE || (patch ? 'main' : 'develop');
+            if (patch && source === 'develop') throw new Error('Use main or a main-based hotfix branch for patch/hotfix releases');
             const main = (await github.rest.git.getRef({ ...repo, ref: 'heads/main' })).data.object.sha;
             const start = (await github.rest.git.getRef({ ...repo, ref: `heads/${source}` })).data.object.sha;
             const pkg = await readVersionFile(github, repo, 'package.json', start);

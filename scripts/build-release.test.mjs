@@ -53,3 +53,19 @@ test("production still uses the saved build and verifies its tag/version/source 
   expect(deploy).toContain("assert.equal(metadata.tag, `v${metadata.version}`)");
   expect(deploy).not.toContain("pnpm run build");
 });
+
+test("only a merged main PR with a release label can start publication, including explicit hotfixes", () => {
+  const predicate = release.match(/    if: >\n([\s\S]*?)\n\n    steps:/)[1];
+  // Convert the Actions projection to the equivalent JS field for execution.
+  const expression = predicate.replaceAll("labels.*.name", "labels.name");
+  const evaluate = (labels, merged) =>
+    new Function("github", "contains", `return (${expression.trim()});`)(
+      { event: { pull_request: { merged, labels: { name: labels } } } },
+      (names, label) => names.includes(label),
+    );
+  expect(evaluate(["kind/hotfix", "release/hotfix"], true)).toBe(true);
+  expect(evaluate(["release/patch"], true)).toBe(true);
+  expect(evaluate(["kind/hotfix"], true)).toBe(false);
+  expect(evaluate(["release/hotfix"], false)).toBe(false);
+  expect(release).toContain("branches: [main]");
+});

@@ -15,12 +15,13 @@ recovery. Releasing includes a real production deployment to Cloudflare.
 
 With main `0.3.0` and develop `0.4.0-snapshot`:
 
-| Type                         | Default source                    | Released version                | Develop after sync                          |
-| ---------------------------- | --------------------------------- | ------------------------------- | ------------------------------------------- |
-| `minor`                      | develop                           | `0.4.0`                         | `0.5.0-snapshot`                            |
-| `patch` (including hotfixes) | main                              | `0.3.1`                         | `0.4.0-snapshot`                            |
-| `major`                      | develop                           | `1.0.0`                         | `1.1.0-snapshot`                            |
-| `current`                    | explicitly prepared stable branch | source version, newer than main | preserve higher plan or next minor snapshot |
+| Type      | Default source                     | Released version                | Develop after sync                          |
+| --------- | ---------------------------------- | ------------------------------- | ------------------------------------------- |
+| `minor`   | develop                            | `0.4.0`                         | `0.5.0-snapshot`                            |
+| `patch`   | main                               | `0.3.1`                         | `0.4.0-snapshot`                            |
+| `hotfix`  | main or a main-based hotfix branch | `0.3.1`                         | `0.4.0-snapshot`                            |
+| `major`   | develop                            | `1.0.0`                         | `1.1.0-snapshot`                            |
+| `current` | explicitly prepared stable branch  | source version, newer than main | preserve higher plan or next minor snapshot |
 
 `current` cannot publish a snapshot or reuse the version already on main. It is
 not a production redeploy command. Exactly one supported `release/*` label is
@@ -53,10 +54,10 @@ release type and optionally the source branch. CLI equivalents:
 
 ```sh
 gh workflow run prepare-release.yml --ref develop -f type=minor
-gh workflow run prepare-release.yml --ref develop -f type=patch -f source=hotfix/example
+gh workflow run prepare-release.yml --ref develop -f type=hotfix -f source=hotfix/example
 ```
 
-Run only the command appropriate to the release. Omitting source for a patch
+Run only the command appropriate to the release. Omitting source for a patch or hotfix
 uses main itself; it does not collect fixes from develop.
 
 Find the dispatched run and inspect its completed steps and summary:
@@ -87,6 +88,27 @@ If main advanced, update the release branch with a signed merge, reconcile the
 release version/changelog, and rerun checks. Do not merely change the label or
 merge a stale release candidate. An agent should use the provided PR tools when
 available; CLI examples here are for human operators.
+
+### Hotfix branches and manual release PRs
+
+`kind/hotfix` classifies the issue/work and produces a `hotfix/ghi#<issue>` branch
+under the normal issue workflow. Create that branch from main and commit only
+the production fix. `release/hotfix` is a separate release instruction: it uses
+the same patch increment as `release/patch` and triggers publication/deployment.
+The work-type label alone never publishes anything.
+
+Either run Prepare Release with `type=hotfix` and that source branch, or prepare
+the hotfix PR yourself: commit the stable patch version and changelog with
+verified signatures, target main, and apply `kind/hotfix` plus `release/hotfix`.
+Do not also add `release/patch`; there must be exactly one release label. For
+main `0.4.0` and develop `0.5.0-snapshot`, the hotfix releases `0.4.1` and its
+snapshot sync preserves `0.5.0-snapshot`. The label does not bypass the required
+pre-merge version/changelog validation or bump an unprepared PR automatically.
+
+Roll out hotfix-label support to main before relying on an old main-based
+candidate: merge the updated workflow/version policy through the next normal
+release, or include their reviewed backport in a main-based `release/patch`
+candidate. A label alone cannot add this support to older workflow code.
 
 ## 2. Merge, publish and deploy
 

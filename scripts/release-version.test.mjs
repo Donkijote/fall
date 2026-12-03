@@ -21,6 +21,7 @@ const changelog = "### CHANGELOG\n\n## [Unreleased]\n\n### Added\n\n- Feature\n\
 test.each([
   ["minor", "0.4.0", "0.5.0-snapshot"],
   ["patch", "0.3.1", "0.4.0-snapshot"],
+  ["hotfix", "0.3.1", "0.4.0-snapshot"],
   ["major", "1.0.0", "1.1.0-snapshot"],
 ])(
   "%s release comes from stable main and preserves/advances the development plan",
@@ -49,7 +50,12 @@ test("higher planned versions survive repeated hotfixes and major release syncs"
 
 test("requires one supported release label and rejects invalid versions", () => {
   expect(releaseKind([{ name: "kind/internal" }, { name: "release/patch" }])).toBe("patch");
-  for (const labels of [[], ["release/patch", "release/minor"], ["release/unknown"]]) {
+  for (const labels of [
+    [],
+    ["release/patch", "release/minor"],
+    ["release/patch", "release/hotfix"],
+    ["release/unknown"],
+  ]) {
     expect(() => releaseKind(labels)).toThrow("exactly one");
   }
   for (const version of [
@@ -124,7 +130,7 @@ test("CLI validates the committed release against its actual git parent without 
   }
 });
 
-test.each(["minor", "patch"])(
+test.each(["minor", "patch", "hotfix"])(
   "real Git %s release and snapshot merge preserve release ancestry and newer develop work",
   (kind) => {
     const directory = mkdtempSync(join(tmpdir(), "fall-release-merge-"));
@@ -151,14 +157,14 @@ test.each(["minor", "patch"])(
       writeVersion("0.4.0-snapshot");
       writeFileSync(join(directory, "future-feature"), "preserve develop work");
       commit("development iteration");
-      git("checkout", "-qb", "release", kind === "patch" ? "main" : "develop");
+      git("checkout", "-qb", "release", kind !== "minor" ? "main" : "develop");
       const stable = releaseVersion("0.3.0", kind, "0.4.0-snapshot");
       writeVersion(stable);
       writeFileSync(
         join(directory, "CHANGELOG.md"),
         releaseChangelog("## [Unreleased]\n\n## [0.3.0]\n", stable),
       );
-      if (kind === "patch") writeFileSync(join(directory, "hotfix"), "fix production");
+      if (kind !== "minor") writeFileSync(join(directory, "hotfix"), "fix production");
       commit("prepared stable release");
       git("checkout", "-q", "main");
       git("merge", "--no-ff", "-qm", "release merged", "release");
@@ -171,10 +177,10 @@ test.each(["minor", "patch"])(
       git("merge", "--no-ff", "-qm", "snapshot sync", "sync");
       git("merge-base", "--is-ancestor", releasedTip, "HEAD");
       expect(JSON.parse(git("show", "HEAD:package.json")).version).toBe(
-        kind === "patch" ? "0.4.0-snapshot" : "0.5.0-snapshot",
+        kind !== "minor" ? "0.4.0-snapshot" : "0.5.0-snapshot",
       );
       expect(git("show", "HEAD:future-feature")).toBe("preserve develop work");
-      if (kind === "patch") expect(git("show", "HEAD:hotfix")).toBe("fix production");
+      if (kind !== "minor") expect(git("show", "HEAD:hotfix")).toBe("fix production");
     } finally {
       rmSync(directory, { recursive: true, force: true });
     }
@@ -188,4 +194,14 @@ test("main maintenance PRs keep their stable version; version changes require on
   expect(
     validateMainPR("0.3.0", "0.4.0", releaseChangelog(changelog, "0.4.0"), ["release/minor"]),
   ).toBe("0.4.0");
+});
+
+test("a manually prepared main-targeted hotfix validates independently of its work-type label", () => {
+  const text = releaseChangelog(changelog, "0.4.1");
+  expect(validateMainPR("0.4.0", "0.4.1", text, ["kind/hotfix", "release/hotfix"])).toBe("0.4.1");
+  expect(snapshotVersion("0.4.1", "0.5.0-snapshot")).toBe("0.5.0-snapshot");
+  expect(() => validateMainPR("0.4.0", "0.4.1", text, ["kind/hotfix"])).toThrow("release label");
+  expect(() =>
+    validateMainPR("0.4.0", "0.5.0", releaseChangelog(changelog, "0.5.0"), ["release/hotfix"]),
+  ).toThrow("0.4.1");
 });

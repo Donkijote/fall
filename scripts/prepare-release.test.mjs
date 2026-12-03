@@ -37,6 +37,7 @@ test.each([
   ["minor", "develop", "0.4.0"],
   ["major", "develop", "1.0.0"],
   ["patch", "main", "0.3.1"],
+  ["hotfix", "main", "0.3.1"],
 ])("prepares %s from %s with stable committed files", async (kind, start, version) => {
   const f = fixture(kind);
   await f.run();
@@ -51,14 +52,17 @@ test.each([
   expect(params.files["CHANGELOG.md"]).toContain(`## [${version}]\n\n`);
 });
 
-test("hotfixes accept an explicit main-based branch but reject develop as patch source", async () => {
-  const hotfix = fixture("patch", "hotfix/fix");
-  await hotfix.run();
-  expect(hotfix.adapter.versionPR).toHaveBeenCalledWith(
-    expect.objectContaining({ start: "hotfix/fix" }),
-  );
-  await expect(fixture("patch", "develop").run()).rejects.toThrow("main-based hotfix");
-});
+test.each(["patch", "hotfix"])(
+  "%s accepts an explicit main-based branch but rejects develop",
+  async (kind) => {
+    const hotfix = fixture(kind, "hotfix/fix");
+    await hotfix.run();
+    expect(hotfix.adapter.versionPR).toHaveBeenCalledWith(
+      expect.objectContaining({ start: "hotfix/fix" }),
+    );
+    await expect(fixture(kind, "develop").run()).rejects.toThrow("main-based hotfix");
+  },
+);
 
 test("current rejects snapshot sources and accepts an explicitly prepared stable branch", async () => {
   const f = fixture("current", "prepared");
