@@ -8,6 +8,7 @@ on:
 permissions:
   actions: read
   contents: read
+  pull-requests: read
 
 concurrency:
   group: sync-release
@@ -18,7 +19,12 @@ jobs:
     if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
-      - name: Check that a release was published
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      - name: Check release and existing sync PR
         id: release
         uses: actions/github-script@v7
         with:
@@ -26,51 +32,63 @@ jobs:
             const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRun, {
               ...context.repo, run_id: context.payload.workflow_run.id, filter: 'latest', per_page: 100,
             });
-            core.setOutput('published', jobs.some(job => job.name === 'release' && job.conclusion === 'success'));
+            const published = jobs.some(job => job.name === 'release' && job.conclusion === 'success');
+            core.setOutput('published', published);
+            if (!published) return;
+            const prs = await github.paginate(github.rest.pulls.list, {
+              ...context.repo, head: `${context.repo.owner}:sync/develop-${context.payload.workflow_run.id}`,
+              base: 'develop', state: 'all', per_page: 100,
+            });
+            core.setOutput('new', prs.length === 0);
 
-      - name: Open main-to-develop sync PR
+      - name: Read the published build metadata
+        if: steps.release.outputs.published == 'true' && steps.release.outputs.new == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: cloudflare-release-assets
+          path: release-build
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ github.event.workflow_run.id }}
+
+      - name: Open snapshot sync PR into develop
         if: steps.release.outputs.published == 'true'
         id: pr_develop
         uses: actions/github-script@v7
+        env:
+          NEW_SYNC: ${{ steps.release.outputs.new }}
         with:
-          # A user token lets the generated PR trigger independent PR checks.
+          # A user token lets the generated PR and signed commit trigger independent checks.
           github-token: ${{ secrets.TOKEN }}
           script: |
-            const { owner, repo } = context.repo;
+            const { readFile } = await import('node:fs/promises');
+            const { snapshotVersion, packageVersion } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/release-version.mjs`);
+            const { versionPR, readVersionFile } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/release-pr.mjs`);
+            const repo = context.repo;
             const run = context.payload.workflow_run;
-            const branch = `sync/develop-${run.id}`;
-            const prs = await github.paginate(github.rest.pulls.list, {
-              owner, repo, head: `${owner}:${branch}`, base: 'develop', state: 'all', per_page: 100,
-            });
-            let pr = prs[0];
-            if (pr?.state === 'closed' && !pr.merged_at) {
-              throw new Error(`Reopen sync PR #${pr.number} before retrying.`);
-            }
-            if (!pr) {
-              const { data: main } = await github.rest.git.getRef({ owner, repo, ref: 'heads/main' });
-              const { data: comparison } = await github.rest.repos.compareCommitsWithBasehead({
-                owner, repo, basehead: `develop...${main.object.sha}`,
-              });
-              if (comparison.ahead_by === 0) {
-                core.info('Main is already included in develop; nothing to sync.');
+            const params = { github, repo, branch: `sync/develop-${run.id}`, base: 'develop', labels: ['kind/internal'] };
+            if (process.env.NEW_SYNC === 'true') {
+              const metadata = JSON.parse(await readFile('release-build/release.json', 'utf8'));
+              const main = (await github.rest.git.getRef({ ...repo, ref: 'heads/main' })).data.object.sha;
+              const pkg = await readVersionFile(github, repo, 'package.json', main);
+              const released = JSON.parse(pkg).version;
+              if (released !== metadata.version || metadata.tag !== `v${released}`) throw new Error('Main has a different release version; inspect the newer Release run');
+              const { data: tagged } = await github.rest.repos.getCommit({ ...repo, ref: metadata.tag });
+              if (tagged.sha !== metadata.commit) throw new Error('Published build and tag source do not match');
+              const { data: ancestry } = await github.rest.repos.compareCommitsWithBasehead({ ...repo, basehead: `${metadata.commit}...${main}` });
+              if (!['ahead', 'identical'].includes(ancestry.status)) throw new Error('Main lost release ancestry');
+              const develop = (await github.rest.git.getRef({ ...repo, ref: 'heads/develop' })).data.object.sha;
+              const { data: comparison } = await github.rest.repos.compareCommitsWithBasehead({ ...repo, basehead: `${main}...${develop}` });
+              const planned = JSON.parse(await readVersionFile(github, repo, 'package.json', develop)).version;
+              const snapshot = snapshotVersion(released, planned);
+              if (comparison.behind_by === 0 && planned === snapshot) {
+                core.info('Release and planned snapshot are already in develop; nothing to sync.');
                 return;
               }
-              try {
-                await github.rest.git.getRef({ owner, repo, ref: `heads/${branch}` });
-              } catch (error) {
-                if (error.status !== 404) throw error;
-                await github.rest.git.createRef({ owner, repo, ref: `refs/heads/${branch}`, sha: main.object.sha });
-              }
-              ({ data: pr } = await github.rest.pulls.create({
-                owner, repo, head: branch, base: 'develop',
-                title: 'Sync main into develop after release',
-                body: `Sync main into **develop** after the successful [Release run](${run.html_url}).\n\nUse a merge commit to preserve main ancestry and newer develop work.`,
-              }));
+              Object.assign(params, { start: main, files: { 'package.json': packageVersion(pkg, snapshot) },
+                title: `Sync release ${released} into develop (${snapshot})`,
+                body: `Sync **${released}** into **develop** after the successful [Release run](${run.html_url}).\n\nPlanned development version: **${snapshot}**. Use a merge commit to preserve main ancestry and newer develop work.`,
+              });
             }
-            if (pr.state === 'open') {
-              const { data: creator } = await github.rest.users.getAuthenticated();
-              await github.rest.issues.setLabels({ owner, repo, issue_number: pr.number, labels: ['kind/internal'] });
-              await github.rest.issues.addAssignees({ owner, repo, issue_number: pr.number, assignees: [creator.login] });
-            }
+            const pr = await versionPR(params);
             core.setOutput('pull-request-number', pr.number);
-            await core.summary.addHeading('Main to develop sync').addLink(`PR #${pr.number}`, pr.html_url).write();
+            await core.summary.addHeading('Main to develop snapshot sync').addLink(`PR #${pr.number}`, pr.html_url).write();

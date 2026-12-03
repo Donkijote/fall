@@ -1,122 +1,123 @@
 // @vitest-environment node
-import { readFileSync } from "node:fs";
 import { expect, test, vi } from "vitest";
 
-// Exercise the actual github-script steps without an implementation helper.
-const workflow = readFileSync(
-  new URL("../.github/workflows/sync-release.yml", import.meta.url),
-  "utf8",
-);
-const AsyncFunction = Object.getPrototypeOf(async () => {}).constructor;
-const steps = [...workflow.matchAll(/^ {10}script: \|\n((?: {12}.*\n|\n)+)/gm)].map(
-  (match) => new AsyncFunction("github", "context", "core", match[1].replace(/^ {12}/gm, "")),
-);
+import * as policy from "./release-version.mjs";
+import { workflowCore, workflowSteps } from "./testing/workflowSteps.mjs";
+
+const [check, sync] = workflowSteps("sync-release");
 const context = {
   repo: { owner: "owner", repo: "fall" },
   payload: { workflow_run: { id: 170, html_url: "https://example.test/release/170" } },
 };
-const branch = "sync/develop-170";
-
-function fixture(existing = []) {
-  const pr = { number: 12, state: "open", html_url: "https://example.test/pr/12" };
-  const summary = {
-    addHeading: vi.fn(() => summary),
-    addLink: vi.fn(() => summary),
-    write: vi.fn(),
-  };
-  const core = { setOutput: vi.fn(), info: vi.fn(), summary };
+function fixture(released = "0.4.0", planned = "0.4.0-snapshot", fresh = "true") {
   const github = {
-    paginate: vi.fn().mockResolvedValue(existing),
+    paginate: vi.fn().mockResolvedValue([{ name: "release", conclusion: "success" }]),
     rest: {
       actions: { listJobsForWorkflowRun: vi.fn() },
-      pulls: { list: vi.fn(), create: vi.fn().mockResolvedValue({ data: pr }) },
-      git: {
-        getRef: vi.fn(async ({ ref }) => {
-          if (ref === "heads/main") return { data: { object: { sha: "latest-main" } } };
-          throw Object.assign(new Error("Branch absent"), { status: 404 });
-        }),
-        createRef: vi.fn(),
+      pulls: { list: vi.fn() },
+      git: { getRef: vi.fn(async ({ ref }) => ({ data: { object: { sha: ref.slice(6) } } })) },
+      repos: {
+        getCommit: vi.fn().mockResolvedValue({ data: { sha: "released-source" } }),
+        compareCommitsWithBasehead: vi
+          .fn()
+          .mockResolvedValue({ data: { status: "ahead", behind_by: 3 } }),
       },
-      repos: { compareCommitsWithBasehead: vi.fn().mockResolvedValue({ data: { ahead_by: 3 } }) },
-      users: { getAuthenticated: vi.fn().mockResolvedValue({ data: { login: "creator" } }) },
-      issues: { setLabels: vi.fn(), addAssignees: vi.fn() },
     },
   };
-  return { github, core, run: () => steps[1](github, context, core) };
+  const adapter = {
+    versionPR: vi.fn().mockResolvedValue({ number: 12, html_url: "https://example.test/pr/12" }),
+    readVersionFile: vi.fn(async (_github, _repo, _path, ref) =>
+      JSON.stringify({ version: ref === "main" ? released : planned }),
+    ),
+  };
+  const core = workflowCore(vi);
+  const fs = {
+    readFile: vi
+      .fn()
+      .mockResolvedValue(
+        JSON.stringify({ version: released, tag: `v${released}`, commit: "released-source" }),
+      ),
+  };
+  const run = () =>
+    sync(
+      github,
+      context,
+      core,
+      { env: { NEW_SYNC: fresh } },
+      { "release-version": policy, "release-pr": adapter, fs },
+    );
+  return { github, adapter, core, fs, run };
 }
 
-test("only a successful release job qualifies, including when internal main merges skip Release", async () => {
+test("only successful release jobs qualify and an existing sync skips artifact download", async () => {
   const f = fixture();
-  for (const conclusion of ["success", "skipped", "failure"]) {
-    f.github.paginate.mockResolvedValue([{ name: "release", conclusion }]);
-    await steps[0](f.github, context, f.core);
-    expect(f.core.setOutput).toHaveBeenLastCalledWith("published", conclusion === "success");
-  }
-  expect(workflow).toContain("github.event.workflow_run.conclusion == 'success'");
+  f.github.paginate
+    .mockResolvedValueOnce([{ name: "release", conclusion: "success" }])
+    .mockResolvedValueOnce([]);
+  await check(f.github, context, f.core);
+  expect(f.core.setOutput).toHaveBeenCalledWith("published", true);
+  expect(f.core.setOutput).toHaveBeenCalledWith("new", true);
+  f.github.paginate.mockResolvedValueOnce([{ name: "release", conclusion: "skipped" }]);
+  await check(f.github, context, f.core);
+  expect(f.core.setOutput).toHaveBeenLastCalledWith("published", false);
+  f.github.paginate
+    .mockResolvedValueOnce([{ name: "release", conclusion: "success" }])
+    .mockResolvedValueOnce([{ number: 12 }]);
+  await check(f.github, context, f.core);
+  expect(f.core.setOutput).toHaveBeenLastCalledWith("new", false);
 });
 
-test("branches from latest main and opens an internal PR into develop without creating commits", async () => {
-  const f = fixture();
-  await f.run();
-  expect(f.github.rest.git.createRef).toHaveBeenCalledWith({
-    owner: "owner",
-    repo: "fall",
-    ref: `refs/heads/${branch}`,
-    sha: "latest-main",
-  });
-  expect(f.github.rest.pulls.create).toHaveBeenCalledWith(
-    expect.objectContaining({
-      head: branch,
+test.each([
+  ["0.4.0", "0.4.0-snapshot", "0.5.0-snapshot"],
+  ["0.3.1", "0.4.0-snapshot", "0.4.0-snapshot"],
+  ["1.0.0", "0.4.0-snapshot", "1.1.0-snapshot"],
+])(
+  "syncs released %s from main while updating planned %s to %s",
+  async (released, planned, snapshot) => {
+    const f = fixture(released, planned);
+    await f.run();
+    const params = f.adapter.versionPR.mock.calls[0][0];
+    expect(params).toMatchObject({
+      start: "main",
       base: "develop",
-      body: expect.stringContaining("**develop**"),
-    }),
-  );
-  expect(f.github.rest.issues.setLabels).toHaveBeenCalledWith(
-    expect.objectContaining({ labels: ["kind/internal"] }),
-  );
-  expect(f.github.rest.issues.addAssignees).toHaveBeenCalledWith(
-    expect.objectContaining({ assignees: ["creator"] }),
-  );
-  expect(f.core.setOutput).toHaveBeenCalledWith("pull-request-number", 12);
-  expect(f.core.summary.addLink).toHaveBeenCalledWith("PR #12", "https://example.test/pr/12");
-});
+      branch: "sync/develop-170",
+      labels: ["kind/internal"],
+    });
+    expect(JSON.parse(params.files["package.json"]).version).toBe(snapshot);
+    expect(params.body).toContain("**develop**");
+    expect(f.core.setOutput).toHaveBeenCalledWith("pull-request-number", 12);
+  },
+);
 
-test("retry reuses an open PR and repairs its labels/assignment without replacing its branch", async () => {
-  const f = fixture([{ number: 12, state: "open", html_url: "https://example.test/pr/12" }]);
+test("retry after PR creation/merge works after artifact expiry and branch deletion", async () => {
+  const f = fixture("0.4.0", "0.5.0-snapshot", "false");
   await f.run();
-  expect(f.github.rest.pulls.create).not.toHaveBeenCalled();
+  expect(f.fs.readFile).not.toHaveBeenCalled();
   expect(f.github.rest.git.getRef).not.toHaveBeenCalled();
-  expect(f.github.rest.issues.setLabels).toHaveBeenCalled();
+  expect(f.adapter.versionPR).toHaveBeenCalledWith(
+    expect.objectContaining({ branch: "sync/develop-170" }),
+  );
 });
 
-test("retry after branch creation reuses that branch if opening the PR previously failed", async () => {
-  const f = fixture();
-  f.github.rest.git.getRef.mockResolvedValue({ data: { object: { sha: "latest-main" } } });
+test("an already synchronized release/snapshot is a no-op without another commit or PR", async () => {
+  const f = fixture("0.4.0", "0.5.0-snapshot");
+  f.github.rest.repos.compareCommitsWithBasehead.mockResolvedValue({
+    data: { status: "ahead", behind_by: 0 },
+  });
   await f.run();
-  expect(f.github.rest.git.createRef).not.toHaveBeenCalled();
-  expect(f.github.rest.pulls.create).toHaveBeenCalledOnce();
+  expect(f.adapter.versionPR).not.toHaveBeenCalled();
 });
 
-test("a completed sync remains a no-op after its branch has been deleted", async () => {
-  const f = fixture([
-    { number: 12, state: "closed", merged_at: "today", html_url: "https://example.test/pr/12" },
-  ]);
-  await f.run();
-  expect(f.github.rest.git.getRef).not.toHaveBeenCalled();
-  expect(f.github.rest.pulls.create).not.toHaveBeenCalled();
-  expect(f.github.rest.issues.setLabels).not.toHaveBeenCalled();
-});
-
-test("main already contained in develop needs no branch or PR", async () => {
-  const f = fixture();
-  f.github.rest.repos.compareCommitsWithBasehead.mockResolvedValue({ data: { ahead_by: 0 } });
-  await f.run();
-  expect(f.github.rest.git.createRef).not.toHaveBeenCalled();
-  expect(f.github.rest.pulls.create).not.toHaveBeenCalled();
-});
-
-test("a closed unmerged PR requires manual reopening instead of creating duplicates", async () => {
-  const f = fixture([{ number: 12, state: "closed" }]);
-  await expect(f.run()).rejects.toThrow("Reopen sync PR #12");
-  expect(f.github.rest.pulls.create).not.toHaveBeenCalled();
+test("rejects a changed main version, mismatched tag source, or lost main ancestry", async () => {
+  const changed = fixture();
+  changed.fs.readFile.mockResolvedValue(JSON.stringify({ version: "0.3.0", tag: "v0.3.0" }));
+  await expect(changed.run()).rejects.toThrow("different release version");
+  const tag = fixture();
+  tag.github.rest.repos.getCommit.mockResolvedValue({ data: { sha: "other-source" } });
+  await expect(tag.run()).rejects.toThrow("do not match");
+  const ancestry = fixture();
+  ancestry.github.rest.repos.compareCommitsWithBasehead.mockResolvedValue({
+    data: { status: "diverged" },
+  });
+  await expect(ancestry.run()).rejects.toThrow("lost release ancestry");
 });
