@@ -295,100 +295,21 @@ performed by the local regression suite.
   and reject a tag attached to another commit.
 - Release checkout and tag pushes use the workflow's built-in `GITHUB_TOKEN`
   with `contents: write`; they do not depend on the personal `TOKEN` secret.
-  If a workflow fix is needed before a release tag is created, merge the fix
-  into `main` with the original release label to retry the intended version.
-  Rerunning the failed run uses its original workflow revision.
+  A workflow/source fix after a main merge normally needs a new patch release;
+  rerunning the failed run uses its original workflow revision. Follow the
+  recovery steps in [RELEASE.md](RELEASE.md).
 - To retry a failed production upload, rerun the failed **Deploy Main** job in
   the original **Release** run. It reuses the same release artifact, retained
   for seven days, instead of rebuilding a potentially different branch.
 - Production deployments are serialized independently of Preview deployments.
 
-#### Release versions and preparation
+#### Release runbook
 
-`main` holds the released stable version; `develop` holds the next planned
-version with `-snapshot`. This change initializes develop to `0.4.0-snapshot`
-while main stays at `0.3.0`. Version numbers follow SemVer; hotfixes use
-`release/patch`, not a fourth number.
-
-Run **Prepare Release** on the default branch (`develop`). Choose one type:
-
-- `minor`: calculate the next minor from stable main; source defaults to develop.
-- `major`: calculate the next major from stable main; source defaults to develop.
-- `patch`: calculate the next patch from stable main; source defaults to main.
-  For a hotfix, first commit the fix on a main-based branch and provide that
-  branch as `source`. Do not use develop: it contains the next iteration's work.
-- `current`: use an explicitly prepared stable source version newer than main.
-  Supply its source branch; snapshot versions and already released versions
-  are rejected. This is not a redeploy command.
-
-Preparation creates `release/prepare-<run-id>` from that source, commits the stable
-`package.json` version and one formatted changelog heading, and opens a release PR
-into main with `kind/internal` and exactly one `release/*` label. Unreleased notes
-move under that release heading. Review the content and release notes before
-merging; no workflow bypasses review or merges it for you. The pnpm lockfile does
-not record the root package version, and Tauri reads the root package version.
-
-**Report Build Status** runs independently on main/develop PR opening, updates,
-readiness, and label/base edits. Main PRs must have a stable package version;
-changing that version requires a release label. Release PRs must have exactly one supported release label, the matching committed
-version relative to main, and a prepared changelog. Release validates these rules
-again against the merged commit's first parent, then builds, signs the tag,
-publishes, and deploys that exact version. It never bumps the runner's version.
-Keep `report-build-status` required on main and develop, with branches up to date,
-so release validation gates merging. Manual commits also need verified signatures.
-
-#### Snapshot sync and signing
-
-After **Release** and production deployment succeed, **Sync Release** branches
-from latest main into `sync/develop-<release-run-id>`. It adds one signed snapshot
-commit and opens a PR into develop, assigned to its creator and labeled only
-`kind/internal`. It cannot publish another release. Merge with a merge commit to
-retain main ancestry and newer develop work; resolve any conflicts in that PR.
-
-The snapshot rule compares the released version with develop's planned version:
-keep a higher plan, otherwise advance to the next minor snapshot. Thus main
-`0.3.0` / develop `0.4.0-snapshot` yields:
-
-- Minor release: main `0.4.0`, develop `0.5.0-snapshot` after sync.
-- Patch/hotfix release: main `0.3.1`, develop remains `0.4.0-snapshot`.
-- Major release: main `1.0.0`, develop `1.1.0-snapshot` after sync, unless develop
-  already has a higher planned version.
-
-Generated release and sync commits use GitHub's `createCommitOnBranch` API with
-`TOKEN`; GitHub signs them and the workflow checks `verification.verified` before
-opening a PR. No new signing key or GitHub App is required. TOKEN needs contents
-and pull-request write access, so its PR/commit events can trigger independent
-checks. The built-in GITHUB_TOKEN authenticates artifact reads and tag pushes. Tag
-signing uses the existing `GPG_PRIVATE_KEY` and `GPG_PASSPHRASE` secrets. Keep their public
-GPG key registered to the account that owns its email. Tag signing has no unsigned
-fallback. Rules require verified signatures and normal PRs; no bypass is added.
-
-The shared version policy is `scripts/release-version.mjs`. The small GitHub
-adapter `scripts/release-pr.mjs` creates verified commits/PRs; workflows own the
-three lifecycle stages. Each module/workflow has its own focused regression file
-under `scripts`; tests execute inline workflow steps and also exercise real Git
-release/hotfix merges locally without publishing or accessing signing secrets.
-
-To recover, rerun the original Prepare Release or Sync Release run so it reuses
-its branch/PR rather than dispatching a new preparation. Partial retries reuse an
-already signed commit; merged PRs are successful no-ops even after branch deletion.
-Unexpected branch edits stop for inspection; nothing is force-pushed. Reopen a
-closed unmerged PR manually. If main advanced to another release, finish/retry
-that newer release and inspect its sync instead of overwriting versions.
-
-New syncs read and verify the triggering Release build's `release.json` against
-its tag, main ancestry and package version. That build is retained for seven days.
-An existing sync PR can be resumed after artifact expiry. If no PR was created
-before expiry, inspect the published release/tag before performing a manual
-snapshot sync; do not guess a version or rerun Release just to repair sync.
-Production-upload retries still use the original saved build as described above.
-v0.3.0 was already recovered by PR #169 and needs no further release or recovery.
-
-Rollout: merge this change into develop, then use Prepare Release for the next
-main release so both branches receive the updated workflows. Workflow dispatch
-uses trusted default-branch code; preparing a release does not build untrusted
-source or expose signing secrets to PR checks. Live publication, tag signing and
-Cloudflare deployment are intentionally not exercised by local tests.
+Follow [RELEASE.md](RELEASE.md) for the developer/agent step-by-step guide:
+prepare and review the stable version PR, publish/deploy its exact merged commit,
+then review and merge the signed snapshot sync into develop. It covers normal
+releases, hotfixes, required checks and signatures, recovery, production
+verification, and owner-authorized test-release cleanup.
 
 GitHub Pages was disabled on 2026-11-18 and the remote `deployment` branch
 was deleted. The legacy publishing workflow is already absent from `develop`;
