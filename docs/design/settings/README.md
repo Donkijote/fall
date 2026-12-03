@@ -37,10 +37,11 @@ gear beside Leave. The existing dark OKLCH palette is the sole palette, includin
 startup and development previews. Appearance controls in older mockups are
 superseded; no new artwork was adopted.
 
-Cards offers a saved Random/named preference and an independent named preview
-with an ace, three court cards and the shared back. Previewing never selects a
-deck; **Use [deck]** explicitly commits the preview. Random is the default/reset
-and chooses a complete deck once per match. Current-match artwork stays fixed.
+Cards offers one Random/named selector. Selecting a named deck saves the
+preference and updates the ace, three court cards and shared back below it.
+Random displays no preview, is the default/reset, and chooses a complete
+deck once per match. Current-match artwork stays fixed. The owner requested this
+single selector flow, superseding independent preview selection and **Use [deck]**.
 The match dialog explains that changes apply next match and play/timers continue.
 Navigation to Credits/development tools is available in the Hall only.
 

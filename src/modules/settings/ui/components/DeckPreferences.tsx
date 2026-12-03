@@ -1,21 +1,13 @@
-import { useState } from "react";
-
-import { ActionButton, SelectField } from "@/components";
-import { DeckPicker } from "@/components/cards/DeckPicker";
+import { SelectField } from "@/components";
 import { SuitGlyph } from "@/components/cards/SuitGlyph";
 import { cardDecks, isCardDeckId } from "@/domain/artwork/decks";
-import {
-  getCardBackUrl,
-  isCardDeckAvailable,
-  resolveCardDeck,
-} from "@/infrastructure/adapters/cards/cardArtwork";
+import { getCardBackUrl, isCardDeckAvailable } from "@/infrastructure/adapters/cards/cardArtwork";
 import { updateGamePreferences } from "@/infrastructure/preferences/gamePreferences";
 import { useGamePreferences } from "@/infrastructure/ui/hooks/useGamePreferences";
 
 export function DeckPreferences({ inMatch = false }: { inMatch?: boolean }) {
   const { cardDeck } = useGamePreferences();
-  const [preview, setPreview] = useState(() => resolveCardDeck(cardDeck));
-  const selected = cardDecks.find(({ id }) => id === preview)!;
+  const previews = cardDecks.filter(({ id }) => isCardDeckAvailable(id) && id === cardDeck);
   const preference =
     cardDeck === "random" ? "Random" : cardDecks.find(({ id }) => id === cardDeck)!.name;
 
@@ -47,32 +39,24 @@ export function DeckPreferences({ inMatch = false }: { inMatch?: boolean }) {
           ? " Deck changes apply to your next match; this match keeps its artwork. Play and timers continue while Settings is open."
           : " Deck changes apply to your next match."}
       </p>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-medium">Preview a deck</span>
-        <DeckPicker value={preview} onValueChange={setPreview} label="Preview deck" />
-      </div>
-      <div aria-label={`${selected.name} artwork preview`} className="grid grid-cols-5 gap-2">
-        <SuitGlyph deck={preview} suit="coins" rank={1} className="w-full" />
-        <SuitGlyph deck={preview} suit="cups" rank={10} className="w-full" />
-        <SuitGlyph deck={preview} suit="swords" rank={11} className="w-full" />
-        <SuitGlyph deck={preview} suit="clubs" rank={12} className="w-full" />
-        <img
-          src={getCardBackUrl(preview)}
-          alt={`${selected.name} card back`}
-          className="w-full"
-          draggable={false}
-        />
-      </div>
-      <p className="text-xs text-muted-foreground">
-        {selected.description} Previewing does not change your selection.
-      </p>
-      <ActionButton
-        tone="quiet"
-        className="justify-self-start"
-        onClick={() => updateGamePreferences({ cardDeck: preview })}
-      >
-        Use {selected.name}
-      </ActionButton>
+      {previews.map(({ id, name, description }) => (
+        <div key={id} role="group" aria-label={`${name} artwork preview`} className="grid gap-2">
+          <h3 className="text-sm">{name}</h3>
+          <div className="grid grid-cols-5 gap-2">
+            <SuitGlyph deck={id} suit="coins" rank={1} className="w-full" />
+            <SuitGlyph deck={id} suit="cups" rank={10} className="w-full" />
+            <SuitGlyph deck={id} suit="swords" rank={11} className="w-full" />
+            <SuitGlyph deck={id} suit="clubs" rank={12} className="w-full" />
+            <img
+              src={getCardBackUrl(id)}
+              alt={`${name} card back`}
+              className="w-full"
+              draggable={false}
+            />
+          </div>
+          <p className="text-xs text-muted-foreground">{description}</p>
+        </div>
+      ))}
     </section>
   );
 }

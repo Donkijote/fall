@@ -245,7 +245,9 @@ test("live Settings preserves match/artwork through preference changes, resume a
   expect(blockedHand).toHaveAttribute("aria-disabled", "true");
   fireEvent.click(blockedHand);
   expect(playback.frame!.state).toBe(state);
-  await user.click(screen.getByRole("button", { name: "Use Mountain Keep" }));
+  act(() => screen.getByRole("combobox", { name: "Card deck" }).focus());
+  await user.keyboard("{ArrowDown}");
+  await user.click(await screen.findByRole("option", { name: "Mountain Keep" }));
   await user.click(screen.getByRole("switch", { name: "Mute card effects" }));
   expect(readGamePreferences()).toMatchObject({ muted: true, cardDeck: "mountain-keep" });
   act(() => updateGamePreferences({ motion: "system", volume: 0.2 }));
