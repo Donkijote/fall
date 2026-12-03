@@ -967,9 +967,9 @@ The approved direction is recorded in the [match design README](../../../docs/de
 resolved frame and selected card deck, and owns its temporary decorative DOM
 packet, GSAP context, reveal/placement timeline, resize listener and sound cleanup.
 It never computes capture rules. Cards appear at their destinations; accumulated
-capture packets jump to each resolved target at 320ms intervals, then disappear
-after a 400ms reading interval. Deal reveals are 120ms apart; ordinary plays hold
-250ms. Only short play/deal cues accompany these steps, and the owner stops audio
+capture packets jump to each resolved target at 700ms intervals, then disappear
+after a 850ms reading interval. Deal reveals are 350ms apart; ordinary plays hold
+750ms. Reduced-motion automatic turns/queued deals wait 800ms between transitions. Only short play/deal cues accompany these steps, and the owner stops audio
 at completion or interruption. Reduced counting retains a static final-count
 reading interval without a flight sound. Preference changes during a started
 sequence settle the existing authoritative transition without replaying it.

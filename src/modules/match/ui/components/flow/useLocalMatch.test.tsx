@@ -56,7 +56,9 @@ test("holds the score handoff while paused, then advances the queued deal; dupli
   act(() => vi.advanceTimersByTime(2000));
   expect(view.result.current.frame.motion).toBeUndefined();
   view.rerender({ paused: false });
-  act(() => vi.advanceTimersByTime(220));
+  act(() => vi.advanceTimersByTime(799));
+  expect(view.result.current.frame.motion).toBeUndefined();
+  act(() => vi.advanceTimersByTime(1));
   expect(view.result.current.frame.motion?.kind).toBe("deal");
   act(() => stale());
   expect(view.result.current.frame.motion?.kind).toBe("deal");
@@ -194,7 +196,7 @@ test.each(
       view.rerender({ background: true });
       act(() => stale());
       // No requestAnimationFrame or animation completion is delivered while hidden.
-      act(() => vi.advanceTimersByTime(reducedMotion ? 220 : 550));
+      act(() => vi.advanceTimersByTime(reducedMotion ? 800 : 550));
       const { frame } = view.result.current;
       expect(frame.snapshot).toBe(true);
       expect(frame.motion).toBeUndefined();

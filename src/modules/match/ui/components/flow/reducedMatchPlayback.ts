@@ -80,10 +80,10 @@ export function reducedMatchPlayback(
         const element = find("table-card", key) ?? find("hand-card", key);
         if (!element) return;
         gsap.set(element, { visibility: "hidden" });
-        timeline.set(element, { visibility: "visible" }, index * 0.12 + 0.001);
-        timeline.call(audio.playDealCard, [], index * 0.12 + 0.001);
+        timeline.set(element, { visibility: "visible" }, index * 0.35 + 0.001);
+        timeline.call(audio.playDealCard, [], index * 0.35 + 0.001);
       });
-      timeline.to({}, { duration: 0.25 });
+      timeline.to({}, { duration: 0.75 });
       const perfect = root.querySelector("[data-perfect-award]");
       if (perfect && motion.openingTable?.award?.sourceCards?.length === 4) {
         timeline
@@ -97,7 +97,7 @@ export function reducedMatchPlayback(
       const target = find("table-card", motion.card);
       if (source) timeline.set(source, { visibility: "hidden" }, 0.001);
       if (target) timeline.set(target, { visibility: "visible" }, 0.001);
-      timeline.call(audio.playCard, [], 0.001).to({}, { duration: 0.25 });
+      timeline.call(audio.playCard, [], 0.001).to({}, { duration: 0.75 });
     } else if (motion.kind === "collect") {
       motion.targets.forEach((key, index) => {
         timeline.call(
@@ -124,10 +124,10 @@ export function reducedMatchPlayback(
               audio.playCard();
             }),
           [],
-          index * 0.32 + 0.001,
+          index * 0.7 + 0.001,
         );
       });
-      timeline.to({}, { duration: 0.4 });
+      timeline.to({}, { duration: 0.85 });
       timeline.set(layer, { visibility: "hidden" });
     }
   });

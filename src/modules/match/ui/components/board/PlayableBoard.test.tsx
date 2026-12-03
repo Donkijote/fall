@@ -152,6 +152,9 @@ it.each(["winning", "none", "broken"] as const)(
       });
     }
     expect(busy).toHaveBeenLastCalledWith(false);
+    expect(document.querySelector('[role="status"]')).toHaveClass("sr-only");
+    if (example !== "none")
+      expect(document.querySelector('[role="status"]')).not.toBeEmptyDOMElement();
     expect(document.querySelector("[data-perfect-award]")).toBeNull();
     expect(
       [...document.querySelectorAll("[data-bonus-frame]")].every(

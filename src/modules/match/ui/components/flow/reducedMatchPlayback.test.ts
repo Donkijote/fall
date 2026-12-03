@@ -81,11 +81,13 @@ it.each(["card", "fall", "cascade", "sweep"] as const)(
     expect(view.audio.playCard).toHaveBeenCalledOnce();
     expect(view.complete).not.toHaveBeenCalled();
     if (targets.length > 1) {
-      view.timeline.time(0.33);
+      view.timeline.time(0.69);
+      expect(view.audio.playCard).toHaveBeenCalledOnce();
+      view.timeline.time(0.71);
       expect(packet()).toHaveLength(capture === "sweep" ? 2 : 3);
       expect(packet()[0].style.left).toBe("100px");
       expect(packet().every((node) => !node.style.transform)).toBe(true);
-      view.timeline.time(0.65);
+      view.timeline.time(1.41);
       expect(packet()[0].dataset.reducedCard).toBe("swords-5");
       expect(packet()[0].style.left).toBe("200px");
     }
@@ -143,6 +145,8 @@ it("places a played card on the table with its sound and no spatial tween", () =
   );
   expect(view.audio.playCard).toHaveBeenCalledOnce();
   expect(view.complete).not.toHaveBeenCalled();
+  view.timeline.time(0.7);
+  expect(view.complete).not.toHaveBeenCalled();
   view.timeline.progress(1);
   expect(view.complete).toHaveBeenCalledOnce();
   view.dispose();
@@ -194,7 +198,7 @@ it("holds the perfect-table artwork after dealing and before completing the hand
     },
     true,
   );
-  view.timeline.time(0.7);
+  view.timeline.time(1.9);
   const artwork = view.root.querySelector<HTMLElement>("[data-perfect-award]")!;
   expect(artwork.style.opacity).toBe("1");
   expect(artwork.style.transform).toBe("");

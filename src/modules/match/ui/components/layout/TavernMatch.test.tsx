@@ -192,7 +192,7 @@ test.each(
     expect(document.querySelector('[data-score-side="1"]')).toHaveTextContent(
       ledger === "sing" ? "6" : "4",
     );
-    act(() => vi.advanceTimersByTime(reducedMotion ? 220 : 550));
+    act(() => vi.advanceTimersByTime(reducedMotion ? 800 : 550));
     expect(playback.frame?.motion?.kind).toBe("deal");
     expect(playback.frame?.state.players.every(({ hand }) => hand.length === 3)).toBe(true);
     view.unmount();

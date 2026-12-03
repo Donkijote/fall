@@ -463,3 +463,14 @@ Automated regressions cover placements, pickup order, sound alignment, preferenc
 changes, resize, cancellation, award gating, and the composed preview/playground
 flows. Visual review of this implementation on macOS and physical iOS is pending;
 no new browser/device verification or screenshot approval is claimed.
+
+### Reduced-motion pacing review — 2026-12-03
+
+The owner found the duplicate score text callout unnecessary beside the points
+badge and the placement steps too fast to follow. Score/clean-table announcements
+now remain screen-reader-only; the points badge supplies visible award feedback.
+The incorrect-declaration warning remains visible. Reduced-motion dealing reveals
+cards 350ms apart, plays hold for 750ms, cascade pickups wait 700ms between targets,
+and the final packet holds 850ms before disappearing. Automatic turns and queued
+deals wait 800ms. These are still reading pauses between instant placements;
+normal-motion timing and the existing artwork/points reading holds are unchanged.
