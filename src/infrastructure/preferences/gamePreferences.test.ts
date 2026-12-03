@@ -34,7 +34,7 @@ test("merges independent changes and persists reset without losing player data",
 });
 
 test("restores only known visual decks and retains other preferences when switching", () => {
-  expect(readGamePreferences('{"cardDeck":"unknown"}').cardDeck).toBe("mountain-keep");
+  expect(readGamePreferences('{"cardDeck":"unknown"}').cardDeck).toBe("random");
   updateGamePreferences({ volume: 0.3, motion: "reduced" });
   updateGamePreferences({ cardDeck: "maritime-guild" });
   expect(readGamePreferences()).toMatchObject({
@@ -43,7 +43,7 @@ test("restores only known visual decks and retains other preferences when switch
     motion: "reduced",
   });
   resetGamePreferences();
-  expect(readGamePreferences().cardDeck).toBe("mountain-keep");
+  expect(readGamePreferences().cardDeck).toBe("random");
 });
 
 test("notifies live and cross-tab subscribers and releases listeners", () => {
@@ -56,4 +56,16 @@ test("notifies live and cross-tab subscribers and releases listeners", () => {
   updateGamePreferences({ muted: true });
   window.dispatchEvent(new StorageEvent("storage", { key: null }));
   expect(listener).toHaveBeenCalledTimes(2);
+});
+
+test("Random is persisted and legacy theme choices never enter preferences", () => {
+  for (const theme of ["light", "system"]) {
+    localStorage.setItem("fall-theme", theme);
+    expect(readGamePreferences().cardDeck).toBe("random");
+    expect(readGamePreferences()).not.toHaveProperty("theme");
+    updateGamePreferences({ cardDeck: "random" });
+    expect(readGamePreferences().cardDeck).toBe("random");
+    resetGamePreferences();
+    expect(readGamePreferences().cardDeck).toBe("random");
+  }
 });

@@ -40,6 +40,7 @@ import {
   type FallShadowMesh,
 } from "@/components/cards/three/FallShadow";
 import { useDeckArtwork } from "@/components/cards/useDeckArtwork";
+import type { CardDeckId } from "@/domain/artwork/decks";
 import { getCardArtwork, getCardFaceUrls } from "@/infrastructure/adapters/cards/cardArtwork";
 
 import { useGSAP } from "@gsap/react";
@@ -52,9 +53,9 @@ import { matchFallEffect } from "./matchFallEffect";
 import { sampleFallCascade } from "./sampleFallCascade";
 import { samplePocketCount } from "./samplePocketCount";
 
-export function preloadMatchCardArt() {
-  const artwork = getCardArtwork();
-  useTexture.preload(getCardFaceUrls());
+export function preloadMatchCardArt(deck?: CardDeckId) {
+  const artwork = getCardArtwork(deck);
+  useTexture.preload(getCardFaceUrls(deck));
   useTexture.preload([artwork.face, artwork.back]);
   useTexture.preload(emberTexture);
 }

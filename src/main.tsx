@@ -1,4 +1,3 @@
-import { ThemeProvider } from "next-themes";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
@@ -15,15 +14,7 @@ void initializeNativeSafeArea().catch((error: unknown) => {
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <ThemeProvider
-      attribute="class"
-      defaultTheme="system"
-      enableSystem
-      storageKey="fall-theme"
-      enableColorScheme
-    >
-      <WindowDragRegion enabled={hasMacOsWindowChrome()} />
-      <AppRouter />
-    </ThemeProvider>
+    <WindowDragRegion enabled={hasMacOsWindowChrome()} />
+    <AppRouter />
   </StrictMode>,
 );

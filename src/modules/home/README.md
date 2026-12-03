@@ -12,7 +12,7 @@ uses the same backdrop.
 - `CardHall.tsx`: activity selection, keyboard traversal, responsive Tailwind layout and decorative background.
 - `cardHallArtwork.ts`: the three activity records and cropped runtime illustrations.
 - `HomeUtilities.tsx`: Home-only Messages, Help, Settings, and Log out controls with the anchored guide panel.
-- `HomeSettings.tsx`: persisted appearance, audio and motion controls, reset, the Credits entry point, and development tools. The [Credits module](../credits/README.md) owns the screen and attribution inventory. `/?settings=true` opens preferences on return and restores focus to the credits link.
+- [Settings module](../settings/README.md): shared deck previews, persisted audio and motion controls, reset, the Credits entry point, and development tools. The [Credits module](../credits/README.md) owns the screen and attribution inventory. `/?settings=true` opens preferences on return and restores focus to the credits link.
 - `src/components`: reusable themed components and component styles.
 - `src/components/ui`: upstream shadcn primitives; no edits for this implementation.
 
@@ -33,7 +33,7 @@ focus to its trigger. Activities remain in one landscape row. GSAP animates the 
 respecting the system reduced-motion preference.
 
 The hall uses the landscape painting at every viewport size. It fills the lobby, with a small margin for pointer parallax. Shared semantic tokens in `src/index.css` adapt the interface to
-light and dark appearance. Card artwork failures fall back to a readable title
+the dark appearance. Card artwork failures fall back to a readable title
 over a themed surface.
 
 ## Validation

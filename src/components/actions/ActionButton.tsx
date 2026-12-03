@@ -98,7 +98,7 @@ export function ActionButton({
       className={cn(
         "game-button h-auto min-h-11 min-w-11 gap-2.5 rounded-md px-4 py-2.5 transition-none active:not-aria-[haspopup]:translate-y-0 text-sm",
         !iconOnly &&
-          "relative border-transparent px-6 bg-transparent hover:bg-transparent aria-expanded:bg-transparent dark:bg-transparent dark:hover:bg-transparent",
+          "relative border-transparent px-6 bg-transparent! hover:bg-transparent! aria-expanded:bg-transparent!",
         !iconOnly &&
           tone === "primary" &&
           "title-type text-primary-foreground uppercase tracking-wide hover:text-primary-foreground text-sm lg:text-base",
@@ -108,9 +108,9 @@ export function ActionButton({
           "text-artwork-foreground hover:text-artwork-foreground aria-expanded:text-artwork-foreground",
         !iconOnly &&
           tone === "quiet" &&
-          "enabled:hover:text-artwork-foreground focus-visible:text-artwork-foreground aria-expanded:text-artwork-foreground dark:enabled:hover:text-artwork-foreground",
+          "enabled:hover:text-artwork-foreground focus-visible:text-artwork-foreground aria-expanded:text-artwork-foreground",
         iconOnly &&
-          "relative border-transparent bg-transparent text-foreground hover:bg-transparent dark:hover:bg-transparent",
+          "relative border-transparent bg-transparent! text-foreground hover:bg-transparent!",
         iconOnly &&
           "game-button-icon p-2.5 [&_svg:not([class*='size-'])]:size-[clamp(22px,1.9vw,30px)] [&_svg]:stroke-[1.5]",
         className,

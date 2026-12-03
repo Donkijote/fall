@@ -1,10 +1,8 @@
-import { useTheme } from "next-themes";
 import { useState } from "react";
 import { Link } from "react-router";
 
-import { ChoiceButton, FramedCard, SelectField, TextInput } from "@/components";
+import { FramedCard, SelectField, TextInput } from "@/components";
 import { HallReturnAction } from "@/components/navigation/HallReturnAction";
-import { ToggleGroup } from "@/components/ui/toggle-group";
 import { HOME_PATH } from "@/routes/Routes";
 
 import { gallerySections } from "./components/galleryEntries";
@@ -16,7 +14,6 @@ const categories = [allCategories, ...gallerySections.map(({ title }) => title)]
 export function ComponentGallery() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState(allCategories);
-  const { theme, setTheme } = useTheme();
   const search = query.trim().toLowerCase();
   const sections = gallerySections
     .filter(({ title }) => category === allCategories || category === title)
@@ -35,18 +32,6 @@ export function ComponentGallery() {
           <HallReturnAction render={<Link to={HOME_PATH} />} className="w-fit justify-self-start" />
           <div className="flex flex-wrap items-center justify-between gap-4">
             <h1 className="text-3xl sm:text-4xl">Component gallery</h1>
-            <ToggleGroup
-              aria-label="App theme"
-              value={theme ? [theme] : []}
-              onValueChange={([value]) => {
-                if (value) setTheme(value);
-              }}
-              className="flex gap-2"
-            >
-              <ChoiceButton value="light">Light</ChoiceButton>
-              <ChoiceButton value="dark">Dark</ChoiceButton>
-              <ChoiceButton value="system">System</ChoiceButton>
-            </ToggleGroup>
           </div>
         </header>
         <ThemePreview />

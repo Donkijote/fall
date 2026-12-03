@@ -1,4 +1,3 @@
-import { ThemeProvider } from "next-themes";
 import { MemoryRouter, Route, Routes } from "react-router";
 
 import { StorageKeys, StorageService } from "@/application/services/StorageService";
@@ -18,25 +17,18 @@ vi.mock("@/application/hooks/useGameStoreService", () => ({
 
 function renderLobby(entry = "/") {
   return render(
-    <ThemeProvider
-      attribute="class"
-      defaultTheme="light"
-      enableSystem={false}
-      storageKey="fall-theme"
-    >
-      <MemoryRouter initialEntries={[entry]}>
-        <Routes>
-          <Route path="/" element={<HomeLobby />} />
-          <Route path="/credits" element={<CreditsScreen />} />
-          <Route path={MATCH_PATH} element={<MatchScreen />} />
-          <Route path="/rules" element={<h1>Rules scene</h1>} />
-          <Route path="/sings" element={<h1>Sings scene</h1>} />
-          <Route path="/dev/animations" element={<h1>Animation playground scene</h1>} />
-          <Route path={CARDS_PATH} element={<h1>Card collection scene</h1>} />
-          <Route path={COMPONENT_GALLERY_PATH} element={<h1>Component gallery scene</h1>} />
-        </Routes>
-      </MemoryRouter>
-    </ThemeProvider>,
+    <MemoryRouter initialEntries={[entry]}>
+      <Routes>
+        <Route path="/" element={<HomeLobby />} />
+        <Route path="/credits" element={<CreditsScreen />} />
+        <Route path={MATCH_PATH} element={<MatchScreen />} />
+        <Route path="/rules" element={<h1>Rules scene</h1>} />
+        <Route path="/sings" element={<h1>Sings scene</h1>} />
+        <Route path="/dev/animations" element={<h1>Animation playground scene</h1>} />
+        <Route path={CARDS_PATH} element={<h1>Card collection scene</h1>} />
+        <Route path={COMPONENT_GALLERY_PATH} element={<h1>Component gallery scene</h1>} />
+      </Routes>
+    </MemoryRouter>,
   );
 }
 
@@ -230,15 +222,13 @@ test("production Settings keeps the deck selector without developer links", asyn
     expect(screen.queryByRole("link", { name })).not.toBeInTheDocument();
 });
 
-test("Settings preserves appearance switching and returns keyboard focus on Escape", async () => {
+test("Settings has no appearance selector and returns keyboard focus on Escape", async () => {
   const user = userEvent.setup();
   renderLobby();
   const settings = screen.getByRole("button", { name: "Settings" });
   await user.click(settings);
-  const theme = screen.getByRole("button", { name: "Dark" });
-  expect(theme).toHaveAttribute("aria-pressed", "false");
-  await user.click(theme);
-  expect(theme).toHaveAttribute("aria-pressed", "true");
+  expect(screen.queryByRole("button", { name: "Dark" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "Light" })).not.toBeInTheDocument();
   await user.keyboard("{Escape}");
   await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   await waitFor(() => expect(settings).toHaveFocus());

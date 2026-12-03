@@ -38,3 +38,14 @@ test("every runtime card export matches its recorded provenance hash", () => {
     expect(createHash("sha256").update(readFileSync(file)).digest("hex")).toBe(entry.sha256);
   }
 });
+
+test("Random chooses only complete packs and explicit choices do not consume randomness", async () => {
+  const { chooseMatchCardDeck } = await import("./cardArtwork");
+  const random = vi.fn(() => 0.5);
+  expect(chooseMatchCardDeck("mountain-keep", random)).toBe("mountain-keep");
+  expect(random).not.toHaveBeenCalled();
+  for (const [index, { id }] of cardDecks.entries()) {
+    expect(chooseMatchCardDeck("random", () => (index + 0.5) / cardDecks.length)).toBe(id);
+  }
+  expect(chooseMatchCardDeck("random", random)).toBe(chooseMatchCardDeck("random", random));
+});

@@ -1,4 +1,9 @@
-import { cardDecks, defaultCardDeck, type CardDeckId } from "@/domain/artwork/decks";
+import {
+  cardDecks,
+  defaultCardDeck,
+  type CardDeckId,
+  type CardDeckPreference,
+} from "@/domain/artwork/decks";
 import type { Rank, Suit } from "@/domain/entities/Card";
 import { createDeck } from "@/domain/rules/deck";
 import { readGamePreferences } from "@/infrastructure/preferences/gamePreferences";
@@ -23,8 +28,17 @@ const available = new Set(
 export function isCardDeckAvailable(deck: CardDeckId) {
   return available.has(deck);
 }
-export function resolveCardDeck(deck: CardDeckId): CardDeckId {
-  return available.has(deck) ? deck : defaultCardDeck;
+export function resolveCardDeck(deck: CardDeckPreference): CardDeckId {
+  return deck !== "random" && available.has(deck) ? deck : defaultCardDeck;
+}
+// Resolve once at the match boundary, never from a card render or texture lookup.
+export function chooseMatchCardDeck(
+  preference: CardDeckPreference,
+  random = Math.random,
+): CardDeckId {
+  if (preference !== "random") return resolveCardDeck(preference);
+  const complete = cardDecks.filter(({ id }) => available.has(id));
+  return complete[Math.floor(random() * complete.length)]?.id ?? defaultCardDeck;
 }
 export function getCardFaceUrl(
   suit: Suit,

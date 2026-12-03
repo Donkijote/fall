@@ -34,7 +34,7 @@ export function ModalContent({
         ref={setPopup}
         data-slot="dialog-content"
         className={cn(
-          "game-dialog fixed top-1/2 left-1/2 z-50 grid max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-6 overflow-y-auto rounded-md bg-popover p-6 text-sm text-popover-foreground shadow-xl ring-1 ring-foreground/5 outline-none sm:max-w-md dark:ring-foreground/10",
+          "game-dialog fixed top-1/2 left-1/2 z-50 grid max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-6 overflow-y-auto rounded-md bg-popover p-6 text-sm text-popover-foreground shadow-xl ring-1 ring-foreground/10 outline-none sm:max-w-md",
           modalSurfaceClassName,
           className,
         )}

@@ -1,17 +1,17 @@
-import { defaultCardDeck, isCardDeckId, type CardDeckId } from "@/domain/artwork/decks";
+import { isCardDeckId, type CardDeckPreference } from "@/domain/artwork/decks";
 
 export type GamePreferences = {
   volume: number;
   muted: boolean;
   motion: "system" | "reduced";
-  cardDeck: CardDeckId;
+  cardDeck: CardDeckPreference;
 };
 
 export const defaultGamePreferences: GamePreferences = {
   volume: 0.48,
   muted: false,
   motion: "system",
-  cardDeck: defaultCardDeck,
+  cardDeck: "random",
 };
 
 const storageKey = "fall-preferences";
@@ -37,7 +37,7 @@ export function readGamePreferences(raw = getPreferencesSnapshot()): GamePrefere
           : defaultGamePreferences.volume,
       muted: typeof value?.muted === "boolean" ? value.muted : defaultGamePreferences.muted,
       motion: value?.motion === "reduced" ? "reduced" : "system",
-      cardDeck: isCardDeckId(value?.cardDeck) ? value.cardDeck : defaultCardDeck,
+      cardDeck: isCardDeckId(value?.cardDeck) ? value.cardDeck : "random",
     };
   } catch {
     return { ...defaultGamePreferences };

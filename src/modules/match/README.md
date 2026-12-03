@@ -988,3 +988,27 @@ suite, lint, formatting and production build are recorded in the PR. Actual macO
 visual/audio review, physical iOS, other physical platforms, supported viewport
 and theme visual checks remain unperformed for this revision. Earlier #140 owner
 verification establishes preference detection, not visual acceptance of #150.
+
+## Shared Settings and match artwork (#161)
+
+`TavernMatch` resolves the player's Random/named cosmetic preference once per
+mounted match, before rendering the board, and provides the concrete deck through
+`DeckArtworkContext`. DOM faces/backs, 3D textures, reduced playback and preloads
+all use that deck. Opening Settings, preference updates, rerenders, background
+snapshots and resumed rendering retain it. A new match resolves again. The deck
+never enters authoritative rules or state and never changes other players' choices.
+
+The gear opens `SettingsDialog` through the Settings module's public entry point.
+The native modal traps focus/dismissal; the board is inert and local action controls
+are gated. Settings does not pause `useLocalMatch`, opponents or future authoritative
+timers. Presentation continues behind the modal. Volume/mute and motion reuse their
+existing owners, including cleanup during changes. Deck changes apply next match.
+Credits/development navigation stays out of in-match Settings. Escape does not
+propagate into the match Leave handler and closing restores the gear focus.
+
+The composed TavernMatch tests cover preserved state/artwork, preference changes,
+input recovery and next-match selection, alongside existing background and award
+lifecycle regressions. Chromium exercised live Settings with normal/reduced motion,
+mute and a changed named preference, preserving the dealt deck. Settings layout
+checks covered all ten documented landscape sizes. Physical/native platforms,
+Safari and Firefox remain untested.
