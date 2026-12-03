@@ -276,8 +276,8 @@ performed by the local regression suite.
 - **Deploy Main** is the only workflow that runs `wrangler deploy`. It cannot
   run independently or accept an arbitrary deployment branch. It is called
   only after the **Release** job succeeds.
-- For PRs labeled `release/major`, `release/minor`, `release/patch`, or
-  `release/current`, **Release** validates and builds the committed stable
+- For PRs labeled `release/major`, `release/minor`, `release/patch`,
+  `release/hotfix`, or `release/current`, **Release** validates and builds the committed stable
   merge version and saves `dist` as `cloudflare-release-assets`. Only after
   that job has also pushed the tag and created the GitHub release does it call
   **Deploy Main** with the artifact and release tag. Production uploads that

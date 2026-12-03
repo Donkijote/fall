@@ -22,8 +22,8 @@ export function releaseKind(labels) {
   const releases = labels
     .map((label) => (typeof label === "string" ? label : label.name))
     .filter((name) => name.startsWith("release/"));
-  if (releases.length !== 1 || !/^release\/(major|minor|patch|current)$/.test(releases[0])) {
-    throw new Error("Require exactly one release/{major|minor|patch|current} label");
+  if (releases.length !== 1 || !/^release\/(major|minor|patch|hotfix|current)$/.test(releases[0])) {
+    throw new Error("Require exactly one release/{major|minor|patch|hotfix|current} label");
   }
   return releases[0].split("/")[1];
 }
@@ -36,11 +36,12 @@ export function releaseVersion(main, kind, source) {
       throw new Error("release/current requires a prepared stable version newer than main");
     return source;
   }
+  const bump = kind === "hotfix" ? "patch" : kind;
   const next = {
     major: [major + 1, 0, 0],
     minor: [major, minor + 1, 0],
     patch: [major, minor, patch + 1],
-  }[kind];
+  }[bump];
   if (!next) throw new Error(`Unsupported release kind: ${kind}`);
   return next.join(".");
 }
