@@ -958,3 +958,33 @@ code or production board imports playground UI. Composed placement and leave-flo
 cleanup are covered in `animationPlayground/ui/AnimationPlayground.test.tsx` alongside
 the existing preview lifecycle regressions. See the playground README for the
 supported-size and full-suite verification record.
+
+## Reduced-motion placement playback — #150 (2026-12-02)
+
+The approved direction is recorded in the [match design README](../../../docs/design/tavern-match/README.md#reduced-motion-match-direction--150-2026-12-02).
+`MatchMotionLayer` routes reduced plays, deals and captures to
+`ui/components/flow/reducedMatchPlayback.ts`. This UI adapter uses the existing
+resolved frame and selected card deck, and owns its temporary decorative DOM
+packet, GSAP context, reveal/placement timeline, resize listener and sound cleanup.
+It never computes capture rules. Cards appear at their destinations; accumulated
+capture packets jump to each resolved target at 700ms intervals, then disappear
+after a 850ms reading interval. Deal reveals are 350ms apart; ordinary plays hold
+750ms. Reduced-motion automatic turns/queued deals wait 800ms between transitions. Only short play/deal cues accompany these steps, and the owner stops audio
+at completion or interruption. Reduced counting retains a static final-count
+reading interval without a flight sound. Preference changes during a started
+sequence settle the existing authoritative transition without replaying it.
+
+The existing clean-table owner now holds its still artwork for one second before
+releasing the points queue. Perfect-table artwork is held after the opening deal.
+`MatchPointsLayer` holds the normal source badge for one second, removes it and
+then credits its award once. Recipient motion and spatial flights remain exclusive
+to normal motion. Sing owners already show full static artwork/text under reduced
+motion and retain their existing reading intervals and cleanup.
+
+Verification: placement/cascade/deal audio and cleanup tests, Strict Mode and live
+preference-change regressions, score/celebration integration across all formats,
+source previews and composed playground lifecycle coverage. The full automated
+suite, lint, formatting and production build are recorded in the PR. Actual macOS
+visual/audio review, physical iOS, other physical platforms, supported viewport
+and theme visual checks remain unperformed for this revision. Earlier #140 owner
+verification establishes preference detection, not visual acceptance of #150.

@@ -44,7 +44,7 @@ export function useLocalMatch(
                 : next,
           );
       },
-      reducedMotion ? 220 : 550,
+      reducedMotion ? 800 : 550,
     );
     return () => window.clearTimeout(timer);
   }, [frame, frames.length, returning, reducedMotion, paused, background]);

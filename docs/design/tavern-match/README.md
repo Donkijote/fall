@@ -437,3 +437,40 @@ settings are retained in the prompt manifest and credits inventory.
 Automated verification passed 527 tests, lint and the production build. The
 latest browser recheck could not run because the existing port-3000 app was no
 longer reachable; a separate server was not started.
+
+### Reduced-motion match direction — #150 (2026-12-02)
+
+The owner approved discrete card placements instead of the earlier proposal for
+stationary text/highlights. The reported problem was a card appearing immediately
+while a long capture sound continued, leaving sound and action out of sync.
+
+- A played card appears directly in its table slot. Dealt cards reveal in their
+  destination slots, with a short card sound at each reveal.
+- Captures place the played card over the target. For a cascade, the accumulated
+  packet is placed instantly over each next target in the resolved capture order;
+  the packet disappears at collection. Each placement uses a card contact sound.
+  Fall uses this same treatment, without elemental buildup, bursts or particles.
+- Sing declarations retain their complete, still illustration and text. Clean-table
+  and perfect-table awards display their existing artwork without sweeps or glints.
+- Points hold at their source for one second, disappear, then update the score.
+  They do not travel to the scoreboard or pulse its recipient in reduced motion.
+
+This supersedes the older descriptions of immediate reduced-motion scoring and
+skipped clean-table artwork above. Normal-motion presentation remains with its
+existing owners. No artwork, palette or domain rules were added or changed.
+
+Automated regressions cover placements, pickup order, sound alignment, preference
+changes, resize, cancellation, award gating, and the composed preview/playground
+flows. Visual review of this implementation on macOS and physical iOS is pending;
+no new browser/device verification or screenshot approval is claimed.
+
+### Reduced-motion pacing review — 2026-12-03
+
+The owner found the duplicate score text callout unnecessary beside the points
+badge and the placement steps too fast to follow. Score/clean-table announcements
+now remain screen-reader-only; the points badge supplies visible award feedback.
+The incorrect-declaration warning remains visible. Reduced-motion dealing reveals
+cards 350ms apart, plays hold for 750ms, cascade pickups wait 700ms between targets,
+and the final packet holds 850ms before disappearing. Automatic turns and queued
+deals wait 800ms. These are still reading pauses between instant placements;
+normal-motion timing and the existing artwork/points reading holds are unchanged.

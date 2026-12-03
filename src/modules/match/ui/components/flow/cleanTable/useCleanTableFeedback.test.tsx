@@ -68,8 +68,11 @@ it("cancels interrupted decoration and never replays the same award on resume", 
 
 it("skips motion while retaining the points owner for reduced motion", () => {
   const view = setup(true);
-  expect(view.result.current).toMatchObject({ hold: false, busy: true });
-  expect(timelines).toHaveLength(0);
+  expect(view.result.current).toMatchObject({ hold: true, busy: true });
+  act(() => {
+    timelines[0].progress(1);
+  });
+  expect(view.result.current.hold).toBe(false);
   view.rerender({ ...view.props, head: undefined, scoreBusy: false });
   expect(view.result.current.busy).toBe(false);
 });
@@ -84,4 +87,20 @@ it("reverts the timeline and styles on unmount", () => {
   expect(view.board.current.querySelector<HTMLElement>("[data-clean-award]")!.style.transform).toBe(
     "",
   );
+});
+
+it("does not replay the sweep when motion is enabled during a static artwork hold", () => {
+  const view = setup(true);
+  act(() => {
+    timelines[0].time(0.4);
+  });
+  view.rerender({ ...view.props, reduced: false });
+  expect(timelines).toHaveLength(1);
+  expect(view.board.current.querySelector<HTMLElement>("[data-clean-award]")!.style.transform).toBe(
+    "",
+  );
+  act(() => {
+    timelines[0].progress(1);
+  });
+  expect(view.result.current.hold).toBe(false);
 });

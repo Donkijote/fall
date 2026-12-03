@@ -94,12 +94,21 @@ it("cancels a celebration when reset and never credits its late completion", () 
   expect(screen.getByRole("list", { name: "Scores" })).toHaveTextContent("0");
 });
 
-it("keeps immediate recipient feedback with reduced motion", () => {
+it("holds stationary artwork and points before reduced-motion scoring", () => {
   render(<CleanTablePreview />);
   fireEvent.click(screen.getByRole("checkbox", { name: "Reduce motion" }));
   fireEvent.click(screen.getByRole("button", { name: "Play / replay" }));
   act(() => motion.complete!());
+  expect(document.querySelector("[data-clean-award]")).toHaveTextContent("Clean table!");
+  expect(document.querySelector("[data-score-award]")).toBeNull();
+  act(() => {
+    timelines.at(-1)!.progress(1);
+  });
   expect(document.querySelector("[data-clean-award]")).toBeNull();
+  expect(document.querySelector("[data-score-award]")).toHaveTextContent("+4");
+  act(() => {
+    timelines.at(-1)!.progress(1);
+  });
   expect(document.querySelector("[data-score-award]")).toBeNull();
   expect(screen.getByRole("status")).toHaveTextContent("You +4 points");
 });

@@ -93,14 +93,14 @@ it.each([
   view.unmount();
 });
 
-it.each([
-  [true, true],
-  [false, false],
-])("settles reduced or missing effects immediately (%s, %s)", (reduced, destination) => {
-  const view = mount(reduced, destination);
-  expect(view.arrive).toHaveBeenCalledWith("event-1", "Mara +4 points — Fall");
-  expect(timelines).toHaveLength(0);
-});
+it.each([[false, false]])(
+  "settles reduced or missing effects immediately (%s, %s)",
+  (reduced, destination) => {
+    const view = mount(reduced, destination);
+    expect(view.arrive).toHaveBeenCalledWith("event-1", "Mara +4 points — Fall");
+    expect(timelines).toHaveLength(0);
+  },
+);
 
 it("kills interrupted timelines and restores the destination without awarding", () => {
   const view = mount();
@@ -153,10 +153,40 @@ it("displays and announces a deduction as -1 point without a plus sign", () => {
   expect(view.container).toHaveTextContent("-1");
   expect(view.container).not.toHaveTextContent("+-1");
   expect(view.container).toHaveTextContent("pt");
-  act(() => timelines.at(-1)!.progress(1));
+  act(() => {
+    timelines.at(-1)!.progress(1);
+  });
   expect(view.arrive).toHaveBeenCalledExactlyOnceWith(
     "event-1",
     "Mara -1 point — Incorrect Sing declaration",
   );
   view.unmount();
+});
+
+it("holds a stationary points badge before scoring and never moves the recipient", () => {
+  const view = mount(true);
+  const token = view.root.querySelector<HTMLElement>("[data-score-award]")!;
+  const timeline = timelines.at(-1)!;
+  const before = token.style.transform;
+  act(() => {
+    timeline.time(0.5);
+  });
+  expect(token.style.transform).toBe(before);
+  expect(view.arrive).not.toHaveBeenCalled();
+  expect(view.slot.style.transform).toBe("");
+  act(() => {
+    timeline.progress(1);
+  });
+  expect(view.arrive).toHaveBeenCalledExactlyOnceWith("event-1", "Mara +4 points — Fall");
+  expect(token.style.opacity).toBe("0");
+});
+
+it("cancels a reduced-motion badge on leave without awarding", () => {
+  const view = mount(true);
+  act(() => {
+    timelines.at(-1)!.time(0.5);
+  });
+  view.rerender(<MatchPointsLayer {...view.props} returning />);
+  expect(view.arrive).not.toHaveBeenCalled();
+  expect(timelines.at(-1)!.parent).toBeNull();
 });

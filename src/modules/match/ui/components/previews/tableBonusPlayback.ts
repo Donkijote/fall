@@ -49,10 +49,16 @@ export function tableBonusPlayback(
           });
       }
     }
-    if (perfect && matches.length === 4) gsap.set(perfect, { opacity: 1 });
-    announce(finalMessage);
-    complete();
-    return;
+    const timeline = gsap.timeline({
+      onComplete: () => {
+        announce(finalMessage);
+        complete();
+      },
+    });
+    if (perfect && matches.length === 4) timeline.set(perfect, { opacity: 1 });
+    timeline.to({}, { duration: 1 });
+    if (perfect) timeline.set(perfect, { opacity: 0 });
+    return timeline;
   }
   const timeline = gsap.timeline({
     onComplete: () => {

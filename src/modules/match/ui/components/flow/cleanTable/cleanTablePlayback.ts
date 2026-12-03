@@ -11,7 +11,7 @@ export function cleanTablePlayback(
   reducedMotion: boolean,
   complete: () => void,
 ) {
-  if (!award || award.reason !== "clear" || reducedMotion) {
+  if (!award || award.reason !== "clear") {
     complete();
     return;
   }
@@ -22,6 +22,9 @@ export function cleanTablePlayback(
     return;
   }
   const timeline = gsap.timeline({ onComplete: complete });
+  if (reducedMotion) {
+    return timeline.set(bonus, { opacity: 1 }).to({}, { duration: 1 }).set(bonus, { opacity: 0 });
+  }
   timeline.fromTo(
     sweep,
     { xPercent: -150, opacity: 0 },

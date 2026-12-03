@@ -441,3 +441,14 @@ including phone card readability, ties, no claims and configured match wins.
 The screen uses the shared `HallReturnAction` for its header's **Back to Hall**
 control, matching the other developer screens. Its explicit home `Link` preserves
 ordinary navigation without the Help-focus restoration reserved for guide returns.
+
+### Reduced-motion match feedback — #150 (2026-12-02)
+
+Existing Clean table, Table bonus, Earned points and live-match studies reuse the
+match owners' discrete placements and static artwork/badge holds. Their categories,
+catalog counts, modifiers and shared workspace are unchanged. Reduced source and
+points handoff/reset coverage lives with `CleanTablePreview.test.tsx`,
+`TableBonusPreview.test.tsx` and their playback owners; the composed
+`AnimationPlayground.test.tsx` lifecycle/navigation suite remains part of the full
+regression run. No new study or artwork was introduced. Browser viewport/theme
+review of this revision and physical-device verification remain pending.

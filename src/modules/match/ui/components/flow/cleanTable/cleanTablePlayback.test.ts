@@ -40,16 +40,16 @@ it("sweeps the emptied table, reveals the award, then hands off after one second
   view.context.revert();
 });
 
-it.each([
-  [true, "capture"],
-  [false, "last-round"],
-] as const)("settles without celebration when reduced or excluded (%s, %s)", (reduced, example) => {
-  const view = setup(reduced, example);
-  expect(view.timeline).toBeUndefined();
-  expect(view.complete).toHaveBeenCalledOnce();
-  expect(view.root.querySelector<HTMLElement>("[data-clean-award]")!.style.opacity).toBe("0");
-  view.context.revert();
-});
+it.each([[false, "last-round"]] as const)(
+  "settles without celebration when reduced or excluded (%s, %s)",
+  (reduced, example) => {
+    const view = setup(reduced, example);
+    expect(view.timeline).toBeUndefined();
+    expect(view.complete).toHaveBeenCalledOnce();
+    expect(view.root.querySelector<HTMLElement>("[data-clean-award]")!.style.opacity).toBe("0");
+    view.context.revert();
+  },
+);
 
 it("cancels handoff and restores decorations when interrupted", () => {
   const view = setup();
@@ -81,4 +81,18 @@ it("gives both diamonds a bright outward burst and a second twinkle before they 
   expect(glints.every((glint) => Number(gsap.getProperty(glint, "opacity")) === 0)).toBe(true);
   view.context.revert();
   expect(glints.every((glint) => glint.style.transform === "")).toBe(true);
+});
+
+it("holds the complete artwork without sweep, glints or motion under reduced motion", () => {
+  const view = setup(true);
+  view.timeline!.time(0.5);
+  const badge = view.root.querySelector<HTMLElement>("[data-clean-award]")!;
+  expect(badge.style.opacity).toBe("1");
+  expect(badge.style.transform).toBe("");
+  expect(view.root.querySelector<HTMLElement>("[data-clean-sweep]")!.style.opacity).toBe("0");
+  expect(view.complete).not.toHaveBeenCalled();
+  view.timeline!.progress(1);
+  expect(view.complete).toHaveBeenCalledOnce();
+  expect(badge.style.opacity).toBe("0");
+  view.context.revert();
 });

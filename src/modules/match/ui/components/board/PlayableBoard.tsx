@@ -282,14 +282,11 @@ export function PlayableBoard({
           role="status"
           aria-live="polite"
           aria-atomic="true"
-          className={cn(
-            "pointer-events-none absolute inset-x-4 top-[23%] z-30 mx-auto w-fit max-w-[calc(100%-2rem)] text-center text-sm",
-            !incorrectDeclaration &&
-              "rounded-md bg-background/90 px-3 py-2 text-foreground shadow-md",
-            !reducedMotion && !incorrectDeclaration && "sr-only",
-            (motion?.kind === "sing-declaration" || motion?.kind === "sing-result") && "sr-only",
-            !points.announcement && !clean.award && !incorrectDeclaration && "sr-only",
-          )}
+          className={
+            incorrectDeclaration
+              ? "pointer-events-none absolute inset-x-4 top-[23%] z-30 mx-auto w-fit max-w-[calc(100%-2rem)] text-center text-sm"
+              : "sr-only"
+          }
         >
           {incorrectDeclaration ? (
             <Callout tone="warning" className="text-left">

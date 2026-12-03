@@ -75,14 +75,14 @@ afterEach(() => {
   vi.unstubAllGlobals();
   vi.useRealTimers();
 });
-function mount(current: MatchFrame, reducedMotion = true) {
+function mount(current: MatchFrame, reducedMotion = false) {
   const board = { current: document.createElement("div") };
   const complete = vi.fn();
   const props = { board, frame: current, reducedMotion, returning: false, complete };
   return { ...render(<MatchMotionLayer {...props} />), props, complete };
 }
 
-it.each([true, false])(
+it.each([false])(
   "uses the approved flame sequence without WebGL (reduced motion: %s)",
   (reduced) => {
     vi.stubGlobal("WebGL2RenderingContext", undefined);
@@ -166,7 +166,7 @@ it("restarts the fallback timeline correctly after Strict Mode cleanup", () => {
   const props = {
     board: { current: document.createElement("div") },
     frame: frame(),
-    reducedMotion: true,
+    reducedMotion: false,
     returning: false,
     complete: vi.fn(),
   };
@@ -390,3 +390,78 @@ it.each(["sing-declaration", "sing-result"] as const)(
     view.unmount();
   },
 );
+
+it("switches a started rendered capture to reduced motion without replaying audio", async () => {
+  vi.stubGlobal("WebGL2RenderingContext", class {});
+  mocks.measure.mockReturnValue({
+    scene: { kind: "collect", capture: "fall", targets: [] },
+    hidden: [],
+  });
+  const view = mount(frame(), false);
+  await act(async () => {});
+  act(() => {
+    mocks.channel!.getSnapshot()!.handoff(2);
+    mocks.audio.playCapture("flame-rise");
+  });
+  view.rerender(<MatchMotionLayer {...view.props} reducedMotion />);
+  expect(mocks.audio.playCapture).toHaveBeenCalledExactlyOnceWith("flame-rise");
+  expect(view.complete).toHaveBeenCalledOnce();
+  expect(view.props.board.current.querySelector("[data-reduced-capture]")).toBeNull();
+});
+
+it("settles a reduced packet on preference changes without restarting full motion", () => {
+  const view = mount(frame(7, "card"), true);
+  act(() => {
+    timelines.at(-1)!.time(0.01);
+  });
+  expect(mocks.audio.playCard).toHaveBeenCalledOnce();
+  view.rerender(<MatchMotionLayer {...view.props} reducedMotion={false} />);
+  expect(view.complete).toHaveBeenCalledOnce();
+  expect(mocks.audio.playCard).toHaveBeenCalledOnce();
+  expect(view.props.board.current.querySelector("[data-reduced-capture]")).toBeNull();
+});
+
+it("plays a reduced capture once after Strict Mode setup and removes its packet on leave", () => {
+  const props = {
+    board: { current: document.createElement("div") },
+    frame: frame(7, "card"),
+    reducedMotion: true,
+    returning: false,
+    complete: vi.fn(),
+  };
+  const view = render(
+    <StrictMode>
+      <MatchMotionLayer {...props} />
+    </StrictMode>,
+  );
+  expect(props.board.current.querySelectorAll("[data-reduced-capture]")).toHaveLength(1);
+  act(() => {
+    timelines.at(-1)!.time(0.01);
+  });
+  expect(mocks.audio.playCard).toHaveBeenCalledOnce();
+  view.rerender(
+    <StrictMode>
+      <MatchMotionLayer {...props} returning />
+    </StrictMode>,
+  );
+  act(() => {
+    gsap.updateRoot(10);
+  });
+  expect(props.board.current.querySelector("[data-reduced-capture]")).toBeNull();
+  expect(mocks.audio.playCard).toHaveBeenCalledOnce();
+  expect(props.complete).not.toHaveBeenCalled();
+});
+
+it("holds reduced counting silently and settles a preference change without replay", () => {
+  vi.useFakeTimers();
+  const view = mount({ state, motion: { kind: "count", groups: [], piles: [] } }, true);
+  expect(mocks.audio.playDealCard).not.toHaveBeenCalled();
+  expect(view.complete).not.toHaveBeenCalled();
+  view.rerender(<MatchMotionLayer {...view.props} reducedMotion={false} />);
+  expect(view.complete).toHaveBeenCalledOnce();
+  expect(mocks.audio.playDealCard).not.toHaveBeenCalled();
+  act(() => {
+    vi.advanceTimersByTime(1100);
+  });
+  expect(view.complete).toHaveBeenCalledOnce();
+});

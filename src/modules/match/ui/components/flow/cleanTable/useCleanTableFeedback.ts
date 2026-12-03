@@ -5,7 +5,12 @@ import type { ScoreAward } from "@/domain/entities/GameState";
 
 import { cleanTablePlayback } from "./cleanTablePlayback";
 
-type Feedback = { id?: string; phase: "celebrate" | "points" | "done"; seen: ReadonlySet<string> };
+type Feedback = {
+  id?: string;
+  phase: "celebrate" | "points" | "done";
+  seen: ReadonlySet<string>;
+  reduced?: boolean;
+};
 
 /** Gate the existing award queue with the shared source celebration, once per ID. */
 export function useCleanTableFeedback(
@@ -19,8 +24,8 @@ export function useCleanTableFeedback(
   if (head?.reason === "clear" && feedback.id !== head.id) {
     setFeedback({
       id: head.id,
-      phase:
-        feedback.seen.has(head.id) || blocked ? "done" : reducedMotion ? "points" : "celebrate",
+      reduced: reducedMotion,
+      phase: feedback.seen.has(head.id) || blocked ? "done" : "celebrate",
       seen: new Set([...feedback.seen, head.id]),
     });
   } else if (
@@ -29,15 +34,17 @@ export function useCleanTableFeedback(
   ) {
     // New motion, reconnects and leave cancel decoration without replaying it later.
     setFeedback({ ...feedback, phase: "done" });
-  } else if (reducedMotion && feedback.phase === "celebrate") {
-    setFeedback({ ...feedback, phase: "points" });
+  } else if (reducedMotion && feedback.phase === "celebrate" && !feedback.reduced) {
+    setFeedback({ ...feedback, reduced: true });
   }
+  // Once a celebration becomes static, do not replay its sweep if the preference flips back.
+  const staticPlayback = reducedMotion || Boolean(feedback.reduced);
   const award =
     !blocked && feedback.phase === "celebrate" && head?.id === feedback.id ? head : undefined;
   useLayoutEffect(() => {
     if (!award || !board.current) return;
     const context = gsap.context(() => {
-      cleanTablePlayback(board.current!, award, false, () => {
+      cleanTablePlayback(board.current!, award, staticPlayback, () => {
         setFeedback((current) =>
           current.id === award.id && current.phase === "celebrate"
             ? { ...current, phase: "points" }
@@ -46,7 +53,7 @@ export function useCleanTableFeedback(
       });
     }, board);
     return () => context.revert();
-  }, [award, board]);
+  }, [award, board, staticPlayback]);
   return {
     award,
     hold: Boolean(award),

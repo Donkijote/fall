@@ -2,6 +2,7 @@ import gsap from "gsap";
 import { lazy, Suspense, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 
 import { appendCapture } from "@/components/cards/motion/cardTimelines";
+import { useDeckArtwork } from "@/components/cards/useDeckArtwork";
 import { SceneBoundary } from "@/components/surfaces/SceneBoundary";
 import type { CaptureCue } from "@/domain/audio/captureCue";
 import { toCardKey } from "@/domain/helpers/card";
@@ -14,6 +15,7 @@ import type { MatchFrame } from "../../../application/localMatch";
 import { createCaptureCounterPlayback } from "./captureCounterPlayback";
 import { measureCardScene } from "./measureCardScene";
 import { createMotionDeadline } from "./motionDeadline";
+import { reducedMatchPlayback } from "./reducedMatchPlayback";
 
 const MatchCardCanvas = lazy(() => import("../../../adapters/three/MatchCardCanvas"));
 
@@ -35,6 +37,7 @@ export function MatchMotionLayer({
   complete: () => void;
 }) {
   const { motion } = frame;
+  const { deck } = useDeckArtwork();
   const audioRef = useMotionAudio(!returning);
   const audio = useMemo(
     () => ({
@@ -47,6 +50,7 @@ export function MatchMotionLayer({
   );
   const sequence = useRef(0);
   const playback = useRef<{ motion: typeof motion; started: boolean }>({ motion, started: false });
+  const playbackMode = useRef(reducedMotion);
   const [failed, setFailed] = useState(false);
   const [channel] = useState(createPlaybackChannel);
   const animate = !reducedMotion && !failed && typeof WebGL2RenderingContext !== "undefined";
@@ -61,7 +65,10 @@ export function MatchMotionLayer({
       motion.kind === "sing-result"
     )
       return;
-    if (playback.current.motion !== motion) playback.current = { motion, started: false };
+    if (playback.current.motion !== motion) {
+      playback.current = { motion, started: false };
+      playbackMode.current = reducedMotion;
+    }
     const counters =
       motion.kind === "count" ? createCaptureCounterPlayback(root, motion.groups) : undefined;
     const overlay = motion.kind === "count" && root.querySelector("[data-count-overlay]");
@@ -87,6 +94,31 @@ export function MatchMotionLayer({
         counters?.update(side, { counted: cards, points: Math.max(0, cards - quota) }, false);
       }
     };
+    if (reducedMotion && motion.kind !== "count") {
+      if (playback.current.started) {
+        audio.stop();
+        complete();
+        return;
+      }
+      const reduced = reducedMatchPlayback(root, frame, deck, audio, complete, () => {
+        playback.current.started = true;
+      });
+      return () => reduced?.dispose();
+    }
+    // Switching preferences after a discrete placement must not replay the event.
+    if (
+      (playback.current.started || motion.kind === "count") &&
+      reducedMotion !== playbackMode.current
+    ) {
+      audio.stop();
+      showFinalCount();
+      settle();
+      return () => {
+        exit?.revert();
+        counters?.dispose();
+      };
+    }
+    playbackMode.current = reducedMotion;
     const measured = animate && measureCardScene(root, frame);
     if (!measured) {
       // If WebGL failed after handoff, settle without replaying already-started cues.
@@ -111,6 +143,13 @@ export function MatchMotionLayer({
           matchFallEffect(target?.rank),
           true,
         );
+        timeline.call(
+          () => {
+            playback.current.started = true;
+          },
+          [],
+          0.001,
+        );
         timeline.eventCallback("onComplete", () => {
           finished = true;
           complete();
@@ -121,8 +160,9 @@ export function MatchMotionLayer({
           if (!finished) audio.stop();
         };
       }
-      if (motion.kind === "deal" || motion.kind === "count") audio.playDealCard();
-      else audio.playCard();
+      if (motion.kind === "deal" || (motion.kind === "count" && !reducedMotion))
+        audio.playDealCard();
+      else if (motion.kind !== "count") audio.playCard();
       if (motion.kind === "count") {
         showFinalCount();
         const timer = window.setTimeout(settle, 1100);
@@ -230,7 +270,19 @@ export function MatchMotionLayer({
       for (const [element, visibility] of original) element.style.visibility = visibility;
       window.removeEventListener("resize", remeasure);
     };
-  }, [animate, audio, board, channel, countSpeed, frame, motion, returning, openingTable]);
+  }, [
+    animate,
+    audio,
+    board,
+    channel,
+    countSpeed,
+    deck,
+    frame,
+    motion,
+    reducedMotion,
+    returning,
+    openingTable,
+  ]);
 
   if (
     !animate ||
