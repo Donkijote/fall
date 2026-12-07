@@ -708,12 +708,32 @@ Do not upgrade the tested host dependencies as part of setup.
   deal selector with the table artwork. This demonstrates lazy match-route
   loading, not measured first-playable timing or an exhaustive asset check.
 - Native title bar, minimize/maximize/close controls and the landscape client
-  surface were visible. Their behavior, initial centering, free resizing,
-  alternate DPI/work areas and focus-return checks are not yet certified.
+  surface were visible. The owner subsequently verified minimizing and returning
+  to a maximized window as described below. Initial centering, free resizing,
+  close/relaunch, alternate DPI/work areas and focus-return checks remain open.
 - A later normal optimized rebuild passed (34.92s native rebuild). A normal
   frontend build passed the notice check and contained no `packaging-spike`,
   `Preparing capture fixture`, or `Capture measurements complete` strings.
   No instrumented fixture package was installed or distributed in this pass.
+
+### Owner-verified audio and lifecycle checks (2026-12-07)
+
+The owner reported the following observations after testing the installed app.
+These are manual runtime observations, not instrumented timing measurements:
+
+- [x] Played cards; sound stayed synchronized with the animations.
+- [x] Muted and unmuted; playback remained synchronized afterward.
+- [x] Changed audio output and switched back; playback remained synchronized.
+- [x] Minimized the window for approximately 30 seconds, then maximized it;
+      animations and sound worked correctly afterward.
+- [x] Put Windows to sleep and woke it; the game worked correctly afterward.
+      The sleep duration was not reported.
+
+These checks cover ordinary audio synchronization, mute/output switching,
+minimize return and sleep/wake on this machine. Volume-level adjustment,
+longer suspension, process termination/relaunch, forced WebGL context recovery
+and network changes still need separate checks. No sustained-rendering,
+thermal, startup or memory result is inferred from this report.
 
 The exact silent install command was:
 
@@ -736,8 +756,10 @@ controls, focus, reduced-motion and current dark-only appearance checks; route
 reloads and fresh-store offline assets; startup/first-playable timing; the shared
 five-effect capture fixture with warmups, 30 samples per effect and a 20-minute
 foreground soak; frame intervals, draw activity and process-attributed memory;
-WebGL unavailable/context recovery; minimize/background/sleep/relaunch;
-mute/volume/output changes, network changes and thermal/audio observations.
+WebGL unavailable/context recovery; longer suspension and process relaunch;
+volume-level adjustment, network changes and thermal observations. Ordinary
+audio synchronization, mute/output switching, approximately 30-second minimize
+return and sleep/wake are owner-verified above.
 Diagnostic collection was blocked during this run, so no frame, memory or soak
 numbers are reported. Do not substitute browser results for WebView2 measurements
 or count hidden/suspended time as active rendering. Reuse the shared fixture and
