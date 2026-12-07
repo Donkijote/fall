@@ -8,6 +8,10 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const target = join(root, "src/modules/credits/domain/software-notices.json");
 const reportName = "bundled-code-licenses.json";
 
+export function lockfileSha256(contents) {
+  return createHash("sha256").update(contents.replace(/\r\n/g, "\n")).digest("hex");
+}
+
 // CSS is flattened by the CSS pipeline, outside Vite's JavaScript module report.
 const distributedCss = [
   { name: "tailwindcss", specifier: "tailwindcss", source: "src/index.css" },
@@ -170,9 +174,7 @@ async function main() {
   const inventory = {
     scope:
       "Packages included in the production JavaScript chunks, plus reviewed distributed CSS imports. Fonts and artwork are inventoried separately.",
-    lockfileSha256: createHash("sha256")
-      .update(readFileSync(join(root, "pnpm-lock.yaml")))
-      .digest("hex"),
+    lockfileSha256: lockfileSha256(readFileSync(join(root, "pnpm-lock.yaml"), "utf8")),
     bundledCode,
     distributedAssets: assets,
     entries,

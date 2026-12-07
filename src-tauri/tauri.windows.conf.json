@@ -1,0 +1,18 @@
+{
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "The Fall",
+        "width": 1280,
+        "height": 720,
+        "resizable": true,
+        "fullscreen": false,
+        "center": true,
+        "preventOverflow": true,
+        "decorations": false,
+        "shadow": true
+      }
+    ]
+  }
+}

@@ -1,7 +1,13 @@
 import { useLayoutEffect } from "react";
 
-/** Transparent native title-bar strip; AppKit still owns the traffic lights. */
-export function WindowDragRegion({ enabled }: { enabled: boolean }) {
+/** Transparent drag strip that leaves the platform caption controls clear. */
+export function WindowDragRegion({
+  enabled,
+  controls = "left",
+}: {
+  enabled: boolean;
+  controls?: "left" | "right";
+}) {
   useLayoutEffect(() => {
     if (!enabled) return;
 
@@ -20,7 +26,7 @@ export function WindowDragRegion({ enabled }: { enabled: boolean }) {
     <div
       aria-hidden="true"
       data-tauri-drag-region
-      className="fixed top-0 right-0 left-22 z-[100] h-10 select-none"
+      className={`fixed top-0 z-[100] h-10 select-none ${controls === "right" ? "right-36 left-0" : "right-0 left-22"}`}
     />
   );
 }

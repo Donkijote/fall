@@ -46,4 +46,15 @@ describe("WindowDragRegion", () => {
       "1rem",
     );
   });
+
+  it("leaves Windows caption buttons clear on the right while reserving the title-bar inset", () => {
+    const { container } = render(<WindowDragRegion enabled controls="right" />);
+    const strip = container.querySelector("[data-tauri-drag-region]");
+    expect(strip).toHaveClass("left-0", "right-36");
+    expect(strip).not.toHaveClass("left-22");
+    expect(document.documentElement.style.getPropertyValue("--native-titlebar-height")).toBe(
+      "2.5rem",
+    );
+    expect(container.querySelector("button")).toBeNull();
+  });
 });

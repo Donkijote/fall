@@ -177,11 +177,19 @@ remain native. Inputs, textareas and editable content retain their editing menus
 ## Native window drag strip
 
 `navigation/WindowDragRegion` is a transparent, non-focusable title-bar strip.
-The infrastructure composition enables it only for the macOS native host; it
+The infrastructure composition enables it for the macOS and Windows native hosts; it
 does not depend on Tauri or infrastructure. It uses Tauri's declarative drag
 attribute and reserves a 2.5rem native inset through `--native-titlebar-height`,
 which the global `--safe-area-top` combines with device safe areas. Traffic lights
-remain native and the strip starts after their reserved area. Its layout effect
+remain native on macOS and the strip starts after their reserved area. On Windows
+the strip leaves 144px on the right for `WindowControls`, a caption-only set of
+Windows-style square controls receiving native action callbacks from the
+infrastructure composition. These are platform chrome rather than game actions.
+They reserve no extra surface or palette, and remain accessible while an app
+dialog is open (`aria-live="off"` avoids announcements and preserves caption
+access through modal hiding). Pointer activation keeps focus inside the app's
+current dialog. Maximize/restore state comes from the native resize subscription;
+Tauri imports and listener cleanup stay in infrastructure. Its layout effect
 restores any previous inset on disable/unmount, including StrictMode replay.
 
 ## Complete card skins — GHI #132
