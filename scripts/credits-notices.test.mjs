@@ -1,7 +1,13 @@
 // @vitest-environment node
 import { expect, test } from "vitest";
 
-import { assertCurrentInventory, selectPackages } from "./credits-notices.mjs";
+import { assertCurrentInventory, lockfileSha256, selectPackages } from "./credits-notices.mjs";
+
+test("lockfile fingerprint ignores Windows checkout line endings but detects dependency edits", () => {
+  const lockfile = "lockfileVersion: '9.0'\npackages:\n  example@1.0.0: {}\n";
+  expect(lockfileSha256(lockfile.replace(/\n/g, "\r\n"))).toBe(lockfileSha256(lockfile));
+  expect(lockfileSha256(lockfile.replace("1.0.0", "2.0.0"))).not.toBe(lockfileSha256(lockfile));
+});
 
 const installed = [
   { name: "used-library", versions: ["1.0.0", "2.0.0"], paths: ["old", "new"] },

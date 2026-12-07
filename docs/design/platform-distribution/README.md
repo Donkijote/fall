@@ -624,6 +624,132 @@ package afterward. Restore by installing the normal app over the diagnostic
 build; do not uninstall or clear the owner’s app data. See the optional local
 runner README for concrete commands on this checkout.
 
+## Windows validation in progress (#147, 2026-12-07)
+
+This is an initial Windows packaging pass, not completed performance or release
+certification. Source baseline: `8286b5c` on `develop`, with the Windows notice
+fingerprint fix on `internal/ghi#147`. Draft PR: [#178](https://github.com/Donkijote/fall/pull/178).
+The existing development server and debug host were left running. The installed
+release host uses `http://tauri.localhost/`; offline independence from port 3000
+still needs a controlled resource-blocking check.
+
+### Environment and reproducible setup
+
+| Component                 | Observed version / condition                                                             |
+| ------------------------- | ---------------------------------------------------------------------------------------- |
+| OS                        | Windows 11 Pro, 10.0.26300, x86_64                                                       |
+| GPU                       | NVIDIA GeForce RTX 5070, driver 32.0.16.1742, driver date 2026-09-30                     |
+| Display                   | 3440 × 1440 at 180 Hz reported by Windows; DPI/scaling and additional work areas pending |
+| Rust / Cargo              | 1.100.0, x86_64-pc-windows-msvc; installed through the `stable` alias during this pass   |
+| Visual Studio             | Community and Build Tools 2026, 18.12.12412.261                                          |
+| MSVC / Windows SDK        | MSVC tools 14.52.37025; SDK include directory 10.0.26100.0                               |
+| WebView2                  | 158.0.4370.61, already installed                                                         |
+| Node / pnpm               | 26.12.1 / 12.23.0                                                                        |
+| Tauri host / CLI / JS API | 2.12.7 / 2.12.6 / 2.12.5; retain Cargo.lock and pnpm-lock.yaml                           |
+| Bundlers                  | NSIS 3.13, nsis-tauri-utils 0.5.3; WiX 3.14.1 downloaded by Tauri                        |
+
+For another Windows machine, install the MSVC C++ desktop workload and Windows
+SDK, WebView2, Node/pnpm versions above, and Rust's MSVC target. Record versions
+again rather than treating an evergreen runtime or the Rust `stable` alias as a
+pin. To reproduce the tested compiler explicitly:
+
+```powershell
+rustup toolchain install 1.100.0 --profile minimal --target x86_64-pc-windows-msvc
+$env:RUSTUP_TOOLCHAIN = '1.100.0-x86_64-pc-windows-msvc'
+pnpm install --frozen-lockfile
+pnpm exec tauri info
+rustc -Vv
+cargo -V
+pnpm exec tauri build --bundles nsis
+```
+
+The explicit-version Rust installation command is a retest instruction; this
+pass used the existing stable installation reporting that exact compiler.
+See Tauri's [Windows prerequisites](https://v2.tauri.app/start/prerequisites/#windows)
+and [installer guide](https://v2.tauri.app/distribute/windows-installer/).
+Do not upgrade the tested host dependencies as part of setup.
+
+### Observed results and failures
+
+- The first `pnpm exec tauri build --bundles nsis,msi` failed before native
+  compilation because `core.autocrlf=true` converted pnpm-lock.yaml to CRLF.
+  The software-notice fingerprint hashed raw checkout bytes, so it reported
+  stale notices despite identical dependency membership. The generator now
+  fingerprints LF-normalized text. Its regression test checks LF/CRLF
+  equivalence and detection of a dependency-version change. All four notice
+  tests, focused formatting/lint and a subsequent `pnpm build` passed. The
+  checked-in software notices and third-party notices remain unchanged.
+- The broader `pnpm exec vp check` reported formatting failures in 625 files
+  on this checkout. Only the changed notice scripts and report were formatted;
+  no repository-wide rewrite was performed. The focused script lint/format
+  checks and TypeScript production build passed. Full `vp check` is not a pass.
+- The retried combined build compiled the optimized native host (2m01s for
+  that native compilation) and produced the NSIS installer, then failed at MSI:
+  `optional pre-release identifier in app version must be numeric-only and
+  cannot be greater than 65535 for msi target`. The marketing version is
+  `0.5.0-snapshot`. This is a package-version constraint, not a launch failure.
+  Use the NSIS-only command above for this snapshot; define and test the MSI
+  numeric-version mapping before enabling MSI in a release pipeline.
+- The initially installed `The Fall_0.5.0-snapshot_x64-setup.exe` is 34,920,078 bytes; SHA-256
+  `38432ffd202e69a5b5cc5646f10497f283cb58d7e3b76c433e0ff2dcd4ae6981`.
+  The installed executable is 41,587,712 bytes and is unsigned. NSIS `/S`
+  installation returned 0 and registered version `0.5.0-snapshot` with a
+  per-user installation and uninstaller under `%LOCALAPPDATA%\The Fall`.
+- A separate `pnpm exec tauri build --bundles nsis` completed with exit 0
+  (31.77s native rebuild). That final installer is 34,920,392 bytes; SHA-256
+  `9998d39d6655ae75aeba2a419e2ba8272b0e052de042b542246ea424c9ed0719`.
+  The earlier installed package remains the runtime-test subject; the second
+  artifact has not been installed over it. Installer bytes need not be identical
+  between builds; no byte-reproducibility claim is made.
+- The installed executable launched into the Hall with local artwork and
+  fonts visible. A fresh diagnostic user-data directory was used to avoid
+  editing the owner's existing profile. UI inspection verified username input,
+  local profile saving, opening Tavern, choosing Duel, and reaching the opening
+  deal selector with the table artwork. This demonstrates lazy match-route
+  loading, not measured first-playable timing or an exhaustive asset check.
+- Native title bar, minimize/maximize/close controls and the landscape client
+  surface were visible. Their behavior, initial centering, free resizing,
+  alternate DPI/work areas and focus-return checks are not yet certified.
+- A later normal optimized rebuild passed (34.92s native rebuild). A normal
+  frontend build passed the notice check and contained no `packaging-spike`,
+  `Preparing capture fixture`, or `Capture measurements complete` strings.
+  No instrumented fixture package was installed or distributed in this pass.
+
+The exact silent install command was:
+
+```powershell
+$installer = (Resolve-Path 'src-tauri/target/release/bundle/nsis/The Fall_0.5.0-snapshot_x64-setup.exe').Path
+$installation = Start-Process -FilePath $installer -ArgumentList '/S' -WindowStyle Hidden -PassThru -Wait
+$installation.ExitCode
+```
+
+### Remaining validation and scoped decision
+
+Continue the existing Tauri host for the local Windows spike using NSIS.
+Performance, offline-resource behavior and lifecycle acceptance remain open;
+this evidence does not justify a public Windows release. Keep browser/Cloudflare
+development, the shared game rules, module boundaries and proprietary/third-party
+notices intact.
+
+Still required in #147: actual display scaling/work-area coverage; native
+controls, focus, reduced-motion and current dark-only appearance checks; route
+reloads and fresh-store offline assets; startup/first-playable timing; the shared
+five-effect capture fixture with warmups, 30 samples per effect and a 20-minute
+foreground soak; frame intervals, draw activity and process-attributed memory;
+WebGL unavailable/context recovery; minimize/background/sleep/relaunch;
+mute/volume/output changes, network changes and thermal/audio observations.
+Diagnostic collection was blocked during this run, so no frame, memory or soak
+numbers are reported. Do not substitute browser results for WebView2 measurements
+or count hidden/suspended time as active rendering. Reuse the shared fixture and
+the measurement protocol above, keeping raw reports and diagnostic scripts
+outside Git. Authoritative reconnect remains an unimplemented backend follow-up.
+
+Release follow-ups: publisher signing/timestamping and trust prompts; clean
+machine WebView2 bootstrap including no-network installation; NSIS uninstall,
+same-version reinstall and upgrade/data retention; explicit MSI numeric version
+mapping and MSI install testing if selected; minimum Windows/GPU coverage and CI.
+No paid signing, store publication, or visibility change is part of this spike.
+
 ## Android emulator validation (#149, 2026-12-02)
 
 This evaluation uses the existing local Android setup on the owner's Mac; the

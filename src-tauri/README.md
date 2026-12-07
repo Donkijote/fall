@@ -40,6 +40,14 @@ notarization, and release validation are separate steps; see the
   for route orientation locking; system-controlled windowing on newer iPadOS
   still requires physical-device testing.
 
+## Windows validation
+
+For Windows snapshot validation, use `pnpm exec tauri build --bundles nsis`.
+The current `0.5.0-snapshot` marketing version is not accepted by Tauri's MSI
+bundler without an explicit numeric MSI version mapping. See the
+[Windows evidence and retest instructions](../docs/design/platform-distribution/README.md#windows-validation-in-progress-147-2026-12-07)
+for the tested toolchain, initial results and remaining checks.
+
 ## macOS window chrome
 
 The macOS window uses Tauri's `Overlay` title-bar style and `hiddenTitle` while
