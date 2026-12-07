@@ -46,20 +46,43 @@ For Windows snapshot validation, use `pnpm exec tauri build --bundles nsis`.
 The current `0.5.0-snapshot` marketing version is not accepted by Tauri's MSI
 bundler without an explicit numeric MSI version mapping. See the
 [Windows evidence and retest instructions](../docs/design/platform-distribution/README.md#windows-validation-in-progress-147-2026-12-07)
-for the tested toolchain, initial results and remaining checks.
+for the tested toolchain, 20-minute capture soak, startup/reload/offline and
+WebGL recovery results, measurement limits and remaining checks.
+
+Windows uses the platform-specific `tauri.windows.conf.json` override to remove
+the system-drawn title/icon band while keeping a resizable, shadowed native
+window. The desktop `window_chrome` plugin marks the host before React starts.
+Keep the shared initial size/centering settings aligned between the base and
+Windows window configurations; platform configuration merges replace the array.
+`NativeWindowChrome` composes the shared transparent drag strip and Windows-style
+minimize, maximize/restore and close buttons over the artwork. Their callbacks
+invoke Tauri's native window actions; native resize events update the restore
+icon. The main-window-only Windows capability grants these actions and dragging.
+The 40px shared title-bar safe inset keeps in-app controls below the caption.
+
+The Windows caption buttons are rendered by the app, unlike macOS's AppKit
+traffic lights. Native Windows Snap Layouts on maximize-button hover are not
+implemented by these DOM controls. Alt+Space retains the native system menu.
+The built Windows host was checked for artwork continuity, minimize/return,
+maximize/restore, title-strip double-click maximize, native system-menu restore,
+and Close while the welcome dialog remained open. Edge resizing and additional
+DPI/work areas still need owner verification. Eleven focused drag-strip,
+caption-control, native-marker and subscription-cleanup tests passed, as did
+the production build and focused lint/format checks. macOS runtime chrome was
+not retested; its native configuration and left-side traffic lights are unchanged.
 
 ## macOS window chrome
 
 The macOS window uses Tauri's `Overlay` title-bar style and `hiddenTitle` while
 keeping `decorations: true`. AppKit owns the rounded frame and traffic-light
-controls; the page artwork extends behind the title bar. Windows/Linux keep
-their native chrome because those configuration fields are macOS-specific.
+controls; the page artwork extends behind the title bar. Linux keeps its native
+chrome; Windows uses the separate platform override described above.
 `trafficLightPosition: { x: 20, y: 22 }` adds left clearance and moves the
 native buttons down to center them in the 40px strip. Tao’s vertical inset
 positions the button container rather than the button center. The drag strip
 begins at 88px to leave the buttons clear.
 
-The macOS-only `window_chrome` host plugin injects a flag before the document
+The `window_chrome` host plugin injects a platform flag before the document
 loads. The platform adapter reads that flag and the app composition enables the
 shared `WindowDragRegion`, without guessing the OS from the user agent. The
 transparent 2.5rem strip leaves the traffic-light area clear, exposes the native

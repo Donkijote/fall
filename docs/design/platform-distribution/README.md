@@ -91,8 +91,10 @@ header blend into the screen artwork, keeping native rounded corners, traffic
 lights and window dragging while hiding the title. Use Tauri's overlay title bar
 with native decorations retained; reserve a transparent 2.5rem drag strip above
 page controls using the existing safe-area system. A macOS-only native flag
-enables the strip before the first React layout. Browser/iOS/Windows/Linux do
-not receive that strip. The owner confirmed the blended header appearance and
+enables the strip before the first React layout. At this stage,
+Browser/iOS/Windows/Linux did not receive that strip; Windows later adopted the
+separate right-side caption arrangement documented under #147 below.
+The owner confirmed the blended header appearance and
 requested more traffic-light padding, using Chrome on macOS as the closer
 reference. After an inspector screenshot showed the buttons above center and too close
 to the left edge, increase the native inset to `{ x: 20, y: 22 }`. Reserve a 40px strip
@@ -626,27 +628,29 @@ runner README for concrete commands on this checkout.
 
 ## Windows validation in progress (#147, 2026-12-07)
 
-This is an initial Windows packaging pass, not completed performance or release
-certification. Source baseline: `8286b5c` on `develop`, with the Windows notice
-fingerprint fix on `internal/ghi#147`. Draft PR: [#178](https://github.com/Donkijote/fall/pull/178).
-The existing development server and debug host were left running. The installed
-release host uses `http://tauri.localhost/`; offline independence from port 3000
-still needs a controlled resource-blocking check.
+This Windows pass covers packaging, owner-verified interactions and measured
+rendering on one high-end desktop; broader Windows validation and release
+certification remain open. The initial packaging baseline was `8286b5c` on
+`develop`; automated diagnostics use `707c0bb` with a temporary local probe.
+Draft PR: [#178](https://github.com/Donkijote/fall/pull/178).
+The installed release host uses `http://tauri.localhost/`. The port-3000 server
+was preserved throughout; the diagnostic build restricts external resources
+inside WebView2 rather than changing system networking.
 
 ### Environment and reproducible setup
 
-| Component                 | Observed version / condition                                                             |
-| ------------------------- | ---------------------------------------------------------------------------------------- |
-| OS                        | Windows 11 Pro, 10.0.26300, x86_64                                                       |
-| GPU                       | NVIDIA GeForce RTX 5070, driver 32.0.16.1742, driver date 2026-09-30                     |
-| Display                   | 3440 × 1440 at 180 Hz reported by Windows; DPI/scaling and additional work areas pending |
-| Rust / Cargo              | 1.100.0, x86_64-pc-windows-msvc; installed through the `stable` alias during this pass   |
-| Visual Studio             | Community and Build Tools 2026, 18.12.12412.261                                          |
-| MSVC / Windows SDK        | MSVC tools 14.52.37025; SDK include directory 10.0.26100.0                               |
-| WebView2                  | 158.0.4370.61, already installed                                                         |
-| Node / pnpm               | 26.12.1 / 12.23.0                                                                        |
-| Tauri host / CLI / JS API | 2.12.7 / 2.12.6 / 2.12.5; retain Cargo.lock and pnpm-lock.yaml                           |
-| Bundlers                  | NSIS 3.13, nsis-tauri-utils 0.5.3; WiX 3.14.1 downloaded by Tauri                        |
+| Component                 | Observed version / condition                                                                     |
+| ------------------------- | ------------------------------------------------------------------------------------------------ |
+| OS                        | Windows 11 Pro, 10.0.26300, x86_64                                                               |
+| GPU                       | NVIDIA GeForce RTX 5070, driver 32.0.16.1742, driver date 2026-09-30                             |
+| Display                   | 3440 × 1440 at 180 Hz; native scale 1.0 / 100%, WebView DPR 1; additional DPI/work areas pending |
+| Rust / Cargo              | 1.100.0, x86_64-pc-windows-msvc; installed through the `stable` alias during this pass           |
+| Visual Studio             | Community and Build Tools 2026, 18.12.12412.261                                                  |
+| MSVC / Windows SDK        | MSVC tools 14.52.37025; SDK include directory 10.0.26100.0                                       |
+| WebView2                  | 158.0.4370.61, already installed                                                                 |
+| Node / pnpm               | 26.12.1 / 12.23.0                                                                                |
+| Tauri host / CLI / JS API | 2.12.7 / 2.12.6 / 2.12.5; retain Cargo.lock and pnpm-lock.yaml                                   |
+| Bundlers                  | NSIS 3.13, nsis-tauri-utils 0.5.3; WiX 3.14.1 downloaded by Tauri                                |
 
 For another Windows machine, install the MSVC C++ desktop workload and Windows
 SDK, WebView2, Node/pnpm versions above, and Rust's MSVC target. Record versions
@@ -696,7 +700,7 @@ Do not upgrade the tested host dependencies as part of setup.
   installation returned 0 and registered version `0.5.0-snapshot` with a
   per-user installation and uninstaller under `%LOCALAPPDATA%\The Fall`.
 - A separate `pnpm exec tauri build --bundles nsis` completed with exit 0
-  (31.77s native rebuild). That final installer is 34,920,392 bytes; SHA-256
+  (31.77s native rebuild). That pre-diagnostic installer is 34,920,392 bytes; SHA-256
   `9998d39d6655ae75aeba2a419e2ba8272b0e052de042b542246ea424c9ed0719`.
   The earlier installed package remains the runtime-test subject; the second
   artifact has not been installed over it. Installer bytes need not be identical
@@ -709,12 +713,127 @@ Do not upgrade the tested host dependencies as part of setup.
   loading, not measured first-playable timing or an exhaustive asset check.
 - Native title bar, minimize/maximize/close controls and the landscape client
   surface were visible. The owner subsequently verified minimizing and returning
-  to a maximized window as described below. Initial centering, free resizing,
-  close/relaunch, alternate DPI/work areas and focus-return checks remain open.
+  to a maximized window as described below. The agent later verified native
+  close and normal relaunch with the local profile retained. Free resizing,
+  alternate DPI/work areas and keyboard focus-return checks remain open.
 - A later normal optimized rebuild passed (34.92s native rebuild). A normal
   frontend build passed the notice check and contained no `packaging-spike`,
   `Preparing capture fixture`, or `Capture measurements complete` strings.
   No instrumented fixture package was installed or distributed in this pass.
+
+### Startup, reload and offline resources (2026-12-07)
+
+Thirty fresh native processes and thirty same-process Hall reloads passed the
+readiness marker: Hall heading present, Cinzel and Spline Sans loaded, document
+images decoded, then two animation frames. No failed document images or uncaught
+JavaScript errors were recorded in those launch samples.
+
+| Readiness timing                                               | Samples | Median  | p95     | Maximum |
+| -------------------------------------------------------------- | ------- | ------- | ------- | ------- |
+| Process launch request to Hall marker received by native probe | 30      | 1,406ms | 1,573ms | 1,674ms |
+| Native probe initialization to Hall marker                     | 30      | 1,214ms | 1,343ms | 1,384ms |
+| Reload document navigation start to Hall marker                | 30      | 152ms   | 169ms   | 177ms   |
+
+These are readiness-marker timings, not OS compositor presentation or input
+latency. The processes reused an isolated WebView profile and retained OS caches;
+they are not thirty cold boots. Reload timing starts at the new document's
+performance time origin. The native window fit the reported 3440 × 1392 work
+area at 100% scaling. Additional DPI/monitor configurations remain untested.
+
+Five separate real-match trials reached an enabled local hand after the
+diagnostic harness selected the default opening deal when offered and declined
+Sing. From native probe initialization, the median was **11.64s**, range
+**9.34–18.58s**; all five had decoded document images. This includes simulated
+guest arrival, dealing, bonuses and bot/declaration flow, so it is a workflow
+readiness measurement rather than asset-loading latency. These small samples
+and randomized deals do not establish a tight startup budget.
+
+Fresh isolated profiles also loaded `/`, `/login`, `/rules`, `/sings`, `/credits`
+and `/game/tavern-7f3a?mode=1vs1`, each followed by one same-process reload, under
+the diagnostic build's restrictive CSP. All twelve route readiness checks
+completed with loaded fonts, decoded document images and no failed assets or
+uncaught errors. Every recorded resource came from `http://tauri.localhost` or
+Tauri's `http://ipc.localhost` IPC endpoint. Deliberate fetches to the running
+port-3000 server and an external HTTPS origin were blocked on both loads of
+each route, with corresponding CSP-violation records. This tests local resource
+independence without disconnecting the computer or stopping the dev server.
+The match route reached an enabled three-card hand after deal/Sing choices;
+the agent advanced `No Sing` during that route test, so its elapsed time is
+not used as a startup measurement.
+
+Console warnings included the existing lazy-route hydration fallback and
+Three.Clock deprecation messages, plus diagnostic IPC callbacks racing document
+replacement during reload. They are retained locally and are not represented
+as uncaught app errors. This check is not a clean-machine test of WebView2
+installation or a simulation of an authoritative multiplayer reconnect.
+
+### Measured capture soak (2026-12-07)
+
+The unchanged shared fixture completed **20m01.819s**, five warmups followed by
+**386 measured captures**. A document-start diagnostic probe observed
+`fall:packaging` events and real WebGL draw calls. The window stayed visible,
+focused and unminimized for every capture; no capture errors, uncaught JavaScript
+errors, promise rejections or interruptions were recorded. Every capture had a
+running 48 kHz AudioContext. This verifies scheduled audio state; audible
+synchronization is covered by the separate owner observations below.
+
+The viewport/canvas was 1280 × 720 at DPR 1 on the 180 Hz display. WebGL2 reported
+ANGLE on the NVIDIA RTX 5070 using Direct3D11. The native client was 1280 × 720,
+outer window 1296 × 759 at position (1072, 320), with scale 1.0. Around 1.99
+million draw calls were observed by completion. Screenshot inspection showed
+complete card faces and the final `Capture measurements complete` status.
+
+| Effect  | Measured captures | Frame intervals | Median | p95   | Maximum | Intervals >33.3ms |
+| ------- | ----------------- | --------------- | ------ | ----- | ------- | ----------------- |
+| Plain   | 78                | 28,477          | 5.6ms  | 5.7ms | 6.0ms   | 0                 |
+| Ice     | 77                | 28,181          | 5.6ms  | 5.7ms | 11.1ms  | 0                 |
+| Heat    | 77                | 28,113          | 5.6ms  | 5.7ms | 6.1ms   | 0                 |
+| Flame   | 77                | 61,836          | 5.6ms  | 5.7ms | 11.1ms  | 0                 |
+| Cascade | 77                | 55,286          | 5.6ms  | 5.7ms | 5.9ms   | 0                 |
+
+The first 30 measured repetitions of each effect also had p95 5.7ms and no
+interval above 33.3ms. The five warmups are excluded from that table: their
+maximum interval was 27.7ms. These are `requestAnimationFrame` scheduling
+intervals, not GPU render durations, presentation latency or input latency.
+Results at 180 Hz on this GPU do not certify slower hardware or other refresh
+rates. The diagnostic logger and resource policy also make this an instrumented
+local run, not a signed-production performance certification.
+
+Process attribution followed the test host and its recursive Windows process
+descendants, including WebView2's broker, renderer, GPU, utility and crashpad
+processes. There were 226 memory samples during active rendering, approximately
+one every five seconds:
+
+| Memory scope                            | Peak      | Final     |
+| --------------------------------------- | --------- | --------- |
+| Native host working set                 | 36.9 MiB  | 36.3 MiB  |
+| Host + WebView2 gross working set       | 715.2 MiB | 516.4 MiB |
+| Host + WebView2 private committed bytes | 669.4 MiB | 451.3 MiB |
+
+Gross working set may double-count shared pages. Private committed bytes are a
+different measure and are not dedicated GPU VRAM. GPU-process memory is included
+in the process tree; dedicated graphics memory and CPU temperature remain
+unmeasured. Memory stayed below its initial warmup peak during this run; that
+observation does not prove the absence of long-duration leaks. NVIDIA telemetry
+sampled 72 times from approximately 2m10s through 19m59s of the soak at 48–54°C,
+with neither hardware nor software thermal-slowdown flags active. This is system-wide GPU telemetry,
+not an app-only thermal attribution.
+
+### WebGL failure and recovery (2026-12-07)
+
+In a separate real-match run, the probe forced WebGL context creation to return
+null. The expected four Three.js context-creation console errors were recorded;
+no uncaught JavaScript error or rejected promise followed. The app reached an
+enabled three-card hand, accepted a card play through the fallback, and returned
+to an enabled two-card hand. No WebGL contexts existed in that run.
+
+Another real-match run requested `WEBGL_lose_context` loss on two connected
+contexts during play, then restored them about 1.5s later. Both loss and both
+restoration events were recorded. Drawing resumed; a later card play increased
+the draw counter from 33,042 to 41,069, and the final hand had one enabled card
+after two local plays. No uncaught error, rejected promise or console error was
+recorded in this recovery run. This exercises controlled context loss, not a
+GPU-driver reset, WebView2 renderer crash, or recovery of an online match.
 
 ### Owner-verified audio and lifecycle checks (2026-12-07)
 
@@ -731,9 +850,10 @@ These are manual runtime observations, not instrumented timing measurements:
 
 These checks cover ordinary audio synchronization, mute/output switching,
 minimize return and sleep/wake on this machine. Volume-level adjustment,
-longer suspension, process termination/relaunch, forced WebGL context recovery
-and network changes still need separate checks. No sustained-rendering,
-thermal, startup or memory result is inferred from this report.
+longer suspension, forced process termination and network changes still need
+separate checks. Normal relaunch and controlled WebGL recovery were verified
+separately by the agent. No sustained-rendering, thermal, startup or memory
+result is inferred from the owner's interaction report.
 
 The exact silent install command was:
 
@@ -743,27 +863,104 @@ $installation = Start-Process -FilePath $installer -ArgumentList '/S' -WindowSty
 $installation.ExitCode
 ```
 
+### Repeating diagnostics and restoring the normal build
+
+The probe and raw JSONL are local only. On this machine, the harness lives in
+the ignored `scripts/tauri-validation/windows/` directory, with a durable copy
+and reports under `%LOCALAPPDATA%/FallValidation/147-2026-12-07`. An early batch
+runner accidentally launched several route trials concurrently; those abandoned
+`offline-*`/`playable-*` records are excluded. Results above use the sequential
+`offline2-*`, `offline3-match`, `playable3-*`, startup/reload and soak records.
+Raw files and process metadata are not committed.
+
+To recreate the probe on another machine, temporarily add a Tauri plugin with
+a document-start initialization script and an app command writing JSONL to a
+local path. Listen for `fall:packaging`, error/rejection and visibility events;
+count actual WebGL draws and record native scale, work area, focus and window
+geometry. Keep this instrumentation outside the normal host. Build an optimized
+diagnostic executable with `VITE_PACKAGING_SPIKE=1` and `--no-bundle`, applying
+a local-only CSP override that allows same-origin assets and Tauri IPC and
+excludes remote HTTP/HTTPS resources. A fresh WebView2 user-data directory keeps
+owner data and caches separate. Do not expose a remote-debugging listener.
+
+Open `/packaging-spike?runs=30&soak=1200&manual=1`, activate the window and click
+the stage once for audio unlock. Hold a scoped display/system wake assertion for
+the run and release it when the diagnostic host exits. Sample the host and its
+recursive process descendants about every five seconds, retaining working set
+and private committed bytes separately. Exclude one warmup per effect; report
+both the first thirty measured repetitions and the entire active-rendering
+soak. Never count hidden/suspended time as rendering. For startup/reload/offline
+and controlled context tests, use the readiness and resource-blocking conditions
+described above. Keep induced WebGL errors separate from spontaneous failures.
+
+After diagnostics, the temporary host registrations were removed and the normal
+`pnpm exec tauri build --bundles nsis` passed, including TypeScript and shipped
+notice checks (31.70s native rebuild). The restored executable is 41,587,712
+bytes; the restored installer is 34,920,882 bytes, SHA-256
+`ac2d38c0cc81b714d2aed55edb2136712302676520c5ba7760a1128752d15b97`.
+Normal `dist` contained no fixture route/status strings; the native executable
+contained none of the probe/plugin markers. Diagnostic hosts, memory/thermal
+samplers and the wake assertion exited. The installed normal app was closed and
+relaunched without debugging arguments; UI inspection confirmed the saved
+`Windows validation` local profile, and no port-9147 debug listener remained.
+The restored installer was not installed over the earlier runtime-test package.
+
+### Windows artwork title-bar refinement (owner request, 2026-12-07)
+
+The owner requested the macOS-style artwork continuation with the visible
+Windows title/icon band removed and minimize/maximize/close retained. Windows
+now has a platform-specific borderless, resizable, shadowed window configuration.
+A document-start host flag enables a 40px shared drag/safe-area strip and
+Windows-style caption controls calling Tauri's native window actions. Resize
+events switch the maximize/restore label and icon; asynchronous subscriptions
+clean up on unmount. Browser/mobile hosts remain unchanged. No experimental
+Win32 frame subclass or additional native dependency is part of the final change.
+
+The built host showed full-bleed artwork and all three controls. Minimize/return,
+maximize/restore, title-strip double-click maximize, Alt+Space/native-menu
+restore and the custom Close button were exercised successfully with the welcome
+dialog open, which survived the non-closing actions. Eleven focused tests passed
+for drag-region insets, marker isolation, actions during app modality, restore
+label and late subscription cleanup. Production build and focused lint/format
+checks passed. The native Snap Layouts hover flyout is not implemented by the
+DOM maximize button. Edge resizing and other DPI/work areas remain unverified.
+
+The NSIS build with this refinement passed and produced a 34,927,375-byte
+installer with SHA-256
+`91a527a8b14c7bc6b15cbc5426946219444926c8c39452510e38c851943c313a`.
+It was not installed over the earlier measured package. A normal optimized
+preview was left open using the isolated local validation profile.
+
+The owner subsequently requested brighter caption icons for visibility. Their
+foreground is now pure white and the icon strokes are 1.5px rather than 1px;
+icon dimensions, caption targets and layout are unchanged.
+
+These are Windows-style controls backed by native actions, rather than
+OS-painted caption buttons. The earlier measured soak and memory results above
+used the preceding standard-frame build; the renderer/domain code is unchanged,
+but that 20-minute measurement was not repeated for this UI refinement.
+
 ### Remaining validation and scoped decision
 
 Continue the existing Tauri host for the local Windows spike using NSIS.
-Performance, offline-resource behavior and lifecycle acceptance remain open;
-this evidence does not justify a public Windows release. Keep browser/Cloudflare
+The measured rendering, startup/reload, local-resource and controlled WebGL
+checks support that decision on this desktop. Wider lifecycle/display coverage
+and release acceptance remain open. Keep browser/Cloudflare
 development, the shared game rules, module boundaries and proprietary/third-party
 notices intact.
 
-Still required in #147: actual display scaling/work-area coverage; native
-controls, focus, reduced-motion and current dark-only appearance checks; route
-reloads and fresh-store offline assets; startup/first-playable timing; the shared
-five-effect capture fixture with warmups, 30 samples per effect and a 20-minute
-foreground soak; frame intervals, draw activity and process-attributed memory;
-WebGL unavailable/context recovery; longer suspension and process relaunch;
-volume-level adjustment, network changes and thermal observations. Ordinary
+Still required in #147: additional display scaling/work-area coverage; free
+resizing, keyboard focus and actual OS reduced-motion preference checks;
+volume-level adjustment, network changes, longer suspension and forced process
+termination. Multiple-theme testing is superseded by the dark-only appearance
+implemented in #161/#162; current dark appearance was visible in the native UI.
+CPU thermal and dedicated GPU-memory measurements remain limitations. Ordinary
 audio synchronization, mute/output switching, approximately 30-second minimize
 return and sleep/wake are owner-verified above.
-Diagnostic collection was blocked during this run, so no frame, memory or soak
-numbers are reported. Do not substitute browser results for WebView2 measurements
-or count hidden/suspended time as active rendering. Reuse the shared fixture and
-the measurement protocol above, keeping raw reports and diagnostic scripts
+The first remote-debugging collection attempt was blocked; the subsequent local
+native probe produced the measured soak above. Do not substitute browser results
+for WebView2 measurements or count hidden/suspended time as active rendering.
+Reuse the shared fixture and the measurement protocol above, keeping raw reports and diagnostic scripts
 outside Git. Authoritative reconnect remains an unimplemented backend follow-up.
 
 Release follow-ups: publisher signing/timestamping and trust prompts; clean
@@ -1425,7 +1622,7 @@ Agree the device/OS floor before using them to accept a release.
 | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | macOS   | Measured Apple Silicon standalone app/DMG, routes, startup and capture soak; owner-verified controls, readable text, preference handling, audio/output changes and ordinary background use        | Context loss, controlled lifecycle, GPU/low-tier Mac, macOS 14/Intel runtime and signed distribution. VoiceOver/full keyboard-only coverage excluded from this scope by owner |
 | iOS     | Measured physical iPhone 17 Pro standalone package, startup/routes/offline assets and capture soak; owner-verified orientation, touch/match/settings, audio, 30-second background and lock return | Context loss, renderer/GPU memory, longer suspension/forced termination, older hardware/iOS 17, iPad/windowing, output-device changes and production signing                  |
-| Windows | Owner-reported initial run; toolchain, WebView2, hardware and timings not captured                                                                                                                | Reproducible Windows setup, installed build, DPI/GPU/input checks and exact environment                                                                                       |
+| Windows | Measured Windows 11 / RTX 5070 NSIS app, startup/reloads/offline assets, 20-minute capture soak, process memory and controlled WebGL recovery; owner-verified audio, minimize and sleep/wake      | Additional DPI/work areas, resize/keyboard/reduced-motion, volume/network changes, longer suspension/forced termination, lower-end hardware and signed clean-machine release  |
 | Linux   | Untested; no VM evidence collected                                                                                                                                                                | Owner's VirtualBox guest: OS, guest additions, graphics acceleration, WebKitGTK and traces; VM results must remain distinct from physical GPU validation                      |
 | Android | Measured API 37 arm64 emulator: standalone APK, routes/offline assets, orientation/Back, 30 launches and 20-minute capture soak; owner-confirmed audio                                            | Physical GPU/thermal/audio focus, system volume, minimum OS/WebView, large screens, signed AAB/store/CI and wider device matrix                                               |
 
